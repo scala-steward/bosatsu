@@ -32,7 +32,7 @@
 <span class="home-icon">⌂</span>Bosatsu Documentation
 </a>
 <div class="version-number">
-0.0.0+1-bd104afb*
+0.0.0+1-347f8157*
 </div>
 </div>
 <div class="nav-toc">
@@ -83,7 +83,7 @@ C16.952,7,17,6.553,17,6c0-0.553-0.048-1-0.6-1H3.6C3.048,5,3,5.447,3,6C3,6.553,3.
 <span class="home-icon">⌂</span>Bosatsu Documentation
 </a>
 <div class="version-number">
-0.0.0+1-bd104afb*
+0.0.0+1-347f8157*
 </div>
 </div>
 <div class="nav-toc">
@@ -134,6 +134,9 @@ C16.952,7,17,6.553,17,6c0-0.553-0.048-1-0.6-1H3.6C3.048,5,3,5.447,3,6C3,6.553,3.
   <li><code>encode_&lt;Message&gt;: &lt;Message&gt; -&gt; Bosatsu/Bytes::Bytes</code></li>
   <li><code>decode_&lt;Message&gt;: Bosatsu/Bytes::Bytes -&gt; Option[&lt;Message&gt;]</code></li>
 </ul>
+<p>The generated packages export the message constructors, enum variants and oneof cases. Import them to build messages and pattern match decoded values.</p>
+<p>Type and constructor names use PascalCase. Nested names include their owner, so the <code>text</code> case of <code>oneof body</code> in <code>Payload</code> becomes <code>PayloadBodyText</code>. An enum value already prefixed with its enum name uses that prefix once, so <code>Mode.MODE_ACTIVE</code> becomes <code>ModeActive</code>. When names collide in a package, the generator adds a numeric suffix starting at <code>2</code>. Field names use snake case.</p>
+<p>With Bazel, <code>bosatsu_protobuf</code> generates one Bosatsu package per logical proto import path. For example, <code>demo/v1/user_profile.proto</code> becomes <code>Proto/Demo/V1/UserProfile</code>. The standalone plugin below continues to use the protobuf package name.</p>
 <p>The generated codecs use <code>Bosatsu/Proto/Wire</code>, so they run in JVM eval, Python transpile, and C transpile flows without linking protobuf runtime libraries in those targets.</p>
 <h2><a href="#quick-start" name="quick-start" class="anchor"><span class="anchor-link"></span></a>Quick Start</h2>
 <ol>
@@ -151,7 +154,7 @@ protoc \
   --proto_path=. \
   core/src/test/resources/protobuf/config_v1.proto
 </code></pre>
-<p>The wrapper runs <code>./bosatsuj tool protoc-plugin</code>. The Node CLI also supports <code>./bosatsu_node tool protoc-plugin</code>. The protobuf package <code>config.v1</code> becomes <code>Proto/Config/V1</code>. Regenerate existing clients when upgrading to core_alpha 10 so their imports refer to <code>Bosatsu/Bytes</code> and the new UTF-8 conversions.</p>
+<p>The wrapper runs <code>./bosatsuj tool protoc-plugin</code>. The Node CLI also supports <code>./bosatsu_node tool protoc-plugin</code>. The protobuf package <code>config.v1</code> becomes <code>Proto/Config/V1</code>. Regenerate existing clients when upgrading to core_alpha 10 to pick up the new byte conversions and fixed-width integer types.</p>
 <ol>
   <li>Check the generated package against the local library sources.</li>
 </ol>
@@ -174,12 +177,68 @@ roundtrip_ok = match decode_AppConfig(payload):
 
 test = Assertion(roundtrip_ok, &quot;replicas round trip&quot;)
 </code></pre>
+<h2><a href="#numeric-fields" name="numeric-fields" class="anchor"><span class="anchor-link"></span></a>Numeric fields</h2>
+<p>The generated models and <code>Bosatsu/Proto/Wire</code> use <code>Bosatsu/Num/Int64</code> for integer values, including enum numbers and raw numeric bits. Field numbers, lengths and byte offsets still use <code>Int</code>.</p>
+<table>
+  <thead>
+    <tr>
+      <th>Protobuf type </th>
+      <th>Bosatsu type </th>
+      <th>Conversion </th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>int64</code>, <code>sint64</code>, <code>sfixed64</code> </td>
+      <td><code>Int64</code> </td>
+      <td>Signed 64-bit value </td>
+    </tr>
+    <tr>
+      <td><code>uint64</code>, <code>fixed64</code> </td>
+      <td><code>Int64</code> </td>
+      <td>All 64 bits, including the sign bit </td>
+    </tr>
+    <tr>
+      <td><code>int32</code>, <code>sint32</code>, <code>sfixed32</code>, enum numbers </td>
+      <td><code>Int64</code> </td>
+      <td>Write the low 32 bits and sign-extend on read </td>
+    </tr>
+    <tr>
+      <td><code>uint32</code>, <code>fixed32</code> </td>
+      <td><code>Int64</code> </td>
+      <td>Write the low 32 bits and zero-extend on read </td>
+    </tr>
+    <tr>
+      <td><code>float</code> </td>
+      <td><code>Float64</code> </td>
+      <td>Round to binary32 on write and widen on read </td>
+    </tr>
+    <tr>
+      <td><code>double</code> </td>
+      <td><code>Float64</code> </td>
+      <td>Binary64 </td>
+    </tr>
+  </tbody>
+</table>
+<p>Use <code>int_to_Int64</code> for a checked signed conversion. For an unsigned 64-bit quantity, check that the input is in range before using <code>int_low_bits_to_Int64</code>. For example, the largest <code>uint64</code> has the same bits as signed <code>-1</code>. Mask the signed result to recover the unsigned magnitude.</p>
+<pre class="prettyprint"><code class="language-bosatsu">from Bosatsu/Num/Int64 import int_low_bits_to_Int64, int64_to_Int
+from Bosatsu/Proto/Wire import encode_varint_u64, decode_packed_varints
+
+maximum = 18446744073709551615
+encoded = encode_varint_u64(int_low_bits_to_Int64(maximum))
+test = Assertion(
+  match decode_packed_varints(encoded):
+    case Some([bits]): eq_Int(and_Int(int64_to_Int(bits), maximum), maximum)
+    case _: False,
+  &quot;uint64 maximum&quot;
+)
+</code></pre>
+<p>A varint can occupy at most ten bytes. If there is a tenth byte, it must be <code>0x00</code> or <code>0x01</code>. Both packed and ordinary field decoders return <code>None</code> on overflow or truncation. Repeated numeric fields accept packed and unpacked records in input order, regardless of the schema&rsquo;s write setting.</p>
 <h2><a href="#notes" name="notes" class="anchor"><span class="anchor-link"></span></a>Notes</h2>
 <ul>
   <li>Phase 1 supports <code>proto3</code> only.</li>
   <li>Unknown fields are skipped while decoding.</li>
   <li>Map fields are represented as <code>List[(K, V)]</code> in generated Bosatsu.</li>
-  <li>Both protobuf <code>float</code> and <code>double</code> map to Bosatsu <code>Float64</code> in generated APIs.</li>
 </ul>
 <div class="source-github">
 The source code for this page can be found <a href="https://github.com/johnynek/bosatsu/tree/master/docs/src/main/paradox/generating_protobuf.md">here</a>.
@@ -262,7 +321,7 @@ The source code for this page can be found <a href="https://github.com/johnynek/
 <script type="text/javascript" src="lib/prettify/prettify.js"></script>
 <script type="text/javascript" src="lib/prettify/lang-scala.js"></script>
 <script type="text/javascript">jQuery(function(){window.prettyPrint && prettyPrint()});</script>
-<script type="text/javascript">jQuery(function(jq){initOldVersionWarnings(jq, '0.0.0+1-bd104afb-SNAPSHOT', 'https://github.com/johnynek/bosatsu')});</script>
+<script type="text/javascript">jQuery(function(jq){initOldVersionWarnings(jq, '0.0.0+1-347f8157-SNAPSHOT', 'https://github.com/johnynek/bosatsu')});</script>
 
 
 </html>
