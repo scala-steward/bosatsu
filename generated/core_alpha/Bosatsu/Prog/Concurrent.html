@@ -1,133 +1,211 @@
-<!DOCTYPE html>
-<html class="no-js" lang="en">
-
+<!doctype html>
+<html lang="en">
 <head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bosatsu/Prog/Concurrent · Bosatsu Documentation</title>
-<meta charset="utf-8"/>
-<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<meta name="description" content='paradox docs'/>
-<link rel="canonical" href="https://github.com/johnynek/bosatsugenerated/core_alpha/Bosatsu/Prog/Concurrent.html"/>
-<link href="https://fonts.googleapis.com/css?family=Roboto:100normal,100italic,300normal,300italic,400normal,400italic,500normal,500italic,700normal,700italic,900normal,900italicc" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="../../../../lib/jquery/jquery.min.js"></script>
-<script type="text/javascript" src="../../../../js/page.js"></script>
-<script type="text/javascript" src="../../../../js/warnOldVersion.js"></script>
-<script type="text/javascript" src="../../../../js/groups.js"></script>
-<script type="text/javascript" src="../../../../js/snippets.js"></script>
-<link rel="stylesheet" type="text/css" href="../../../../lib/foundation/dist/foundation.min.css"/>
-<link rel="stylesheet" type="text/css" href="../../../../css/page.css"/>
-
-<!--
-<link rel="shortcut icon" href="../../../../images/favicon.ico" />
--->
+<meta name="description" content="Learn Bosatsu, build a project and browse the language and core library reference.">
+<link rel="canonical" href="https://johnynek.github.io/bosatsu/generated/core_alpha/Bosatsu/Prog/Concurrent.html">
+<link rel="stylesheet" href="../../../../css/bosatsu.css">
+<script defer src="../../../../lib/prettify/prettify.js"></script>
+<script defer src="../../../../lib/prettify/lang-scala.js"></script>
+<script defer src="../../../../js/bosatsu.js"></script>
+<script defer src="../../../../js/search.js"></script>
 </head>
-
 <body>
-<div class="off-canvas-wrapper">
-<div class="off-canvas-wrapper-inner" data-off-canvas-wrapper>
-
-<div class="off-canvas position-left" id="off-canvas-menu" data-off-canvas>
-<nav class="off-canvas-nav">
-<div class="nav-home">
-<a href="../../../../index.html" >
-<span class="home-icon">⌂</span>Bosatsu Documentation
+<a class="skip" href="#docs">Skip to content</a>
+<header>
+<div class="masthead">
+<a class="brand" href="../../../../index.html">
+<svg width="36" height="32" viewBox="0 0 36 32" fill="currentColor" aria-hidden="true">
+<path d="M18 1Q8 12 18 24Q28 12 18 1Z"/>
+<path d="M2 9Q3 27 18 30Q15 14 2 9M34 9Q33 27 18 30Q21 14 34 9Z"/>
+</svg>
+Bosatsu
 </a>
-<div class="version-number">
-0.0.0+1-7dfbae84*
-</div>
-</div>
-<div class="nav-toc">
-<ul>
-  <li><a href="../../../../design.html" class="page">Bosatsu Design Philosophy and Goals</a></li>
-  <li><a href="../../../../design-docs/index.html" class="page">Design Docs</a></li>
-  <li><a href="../../../../getting_started.html" class="page">Getting started (new repo)</a></li>
-  <li><a href="../../../../writing_bosatsu_5_minutes.html" class="page">Writing Bosatsu in 5 minutes</a></li>
-  <li><a href="../../../../language_guide.html" class="page">Language Guide</a></li>
-  <li><a href="../../../../naming_conventions.html" class="page">Naming Bosatsu APIs</a></li>
-  <li><a href="../../../../recursion.html" class="page">Recursion in Bosatsu</a></li>
-  <li><a href="../../../../generating_json.html" class="page">Generating JSON from Bosatsu Values</a></li>
-  <li><a href="../../../../generating_protobuf.html" class="page">Generating Protobuf from Bosatsu Values</a></li>
-  <li><a href="../../../../debugging_with_eval.html" class="page">Debugging with <code>eval</code></a></li>
-  <li><a href="../../../../debugging_with_show.html" class="page">Inspecting Compiled Output with <code>show</code></a></li>
-  <li><a href="../../../../transpile_python.html" class="page">Compiling to Python</a></li>
-  <li><a href="../../../../files_and_directories.html" class="page">Files and directories in core_alpha 10</a></li>
-  <li><a href="../../../../core_alpha_10.html" class="page">Migrating to core_alpha 10</a></li>
-  <li><a href="../../../../generated/core_alpha/index.html" class="page">Core Alpha API</a></li>
-</ul>
-</div>
-
+<span class="version">Development (main)</span>
+<nav aria-label="Quick links">
+<button id="search-open" type="button" aria-label="Search documentation" aria-haspopup="dialog" aria-keyshortcuts="/" hidden>
+<svg width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+<circle cx="8" cy="8" r="6"/><path d="m13 13 5 5"/>
+</svg>
+<span>Search docs</span><kbd>/</kbd>
+</button>
+<a href="../../../../generated/core_alpha/index.html">Core API</a>
+<a class="github" href="https://github.com/johnynek/bosatsu">GitHub</a>
+<a class="try" href="https://johnynek.github.io/bosatsu/compiler/">Try Bosatsu</a>
 </nav>
-</div>
-
-<div class="off-canvas-content" data-off-canvas-content>
-
-<header class="site-header expanded row">
-<div class="small-12 column">
-<a href="#" class="off-canvas-toggle hide-for-medium" data-toggle="off-canvas-menu"><svg class="svg-icon svg-icon-menu" version="1.1" id="Menu" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="0 0 20 20" enable-background="new 0 0 20 20" xml:space="preserve"> <path class="svg-icon-menu-path" fill="#53CDEC" d="M16.4,9H3.6C3.048,9,3,9.447,3,10c0,0.553,0.048,1,0.6,1H16.4c0.552,0,0.6-0.447,0.6-1C17,9.447,16.952,9,16.4,9z M16.4,13
-H3.6C3.048,13,3,13.447,3,14c0,0.553,0.048,1,0.6,1H16.4c0.552,0,0.6-0.447,0.6-1C17,13.447,16.952,13,16.4,13z M3.6,7H16.4
-C16.952,7,17,6.553,17,6c0-0.553-0.048-1-0.6-1H3.6C3.048,5,3,5.447,3,6C3,6.553,3.048,7,3.6,7z"/></svg>
-</a>
-<div class="title"><a href="../../../../index.html">Bosatsu Documentation</a></div>
-
-<!--
-<a href="https://www.example.com" class="logo show-for-medium">logo</a>
--->
 </div>
 </header>
-
-<div class="expanded row">
-
-<div class="medium-3 large-2 show-for-medium column">
-<nav class="site-nav">
-<div class="nav-home">
-<a href="../../../../index.html" >
-<span class="home-icon">⌂</span>Bosatsu Documentation
-</a>
-<div class="version-number">
-0.0.0+1-7dfbae84*
+<dialog id="search" aria-label="Search documentation">
+<div class="search-box">
+<input type="search" aria-label="Search guides, errors and the Core API" placeholder="Search documentation" autocomplete="off" spellcheck="false" autofocus>
+<button type="button" aria-label="Close search">Esc</button>
 </div>
+<div class="search-examples">
+Try
+<button type="button">pattern matching</button>
+<button type="button">map_List</button>
+<button type="button">unused value</button>
 </div>
-<div class="nav-toc">
+<div role="status"></div>
+<ul aria-label="Search results"></ul>
+<div class="search-keys" aria-hidden="true">
+<kbd>↑</kbd> <kbd>↓</kbd> Navigate
+<kbd>Enter</kbd> Open
+<kbd>Esc</kbd> Close
+</div>
+</dialog>
+<div class="layout">
+<nav class="sections" aria-label="Documentation">
+<details open>
+<summary>Documentation</summary>
 <ul>
-  <li><a href="../../../../design.html" class="page">Bosatsu Design Philosophy and Goals</a></li>
-  <li><a href="../../../../design-docs/index.html" class="page">Design Docs</a></li>
-  <li><a href="../../../../getting_started.html" class="page">Getting started (new repo)</a></li>
-  <li><a href="../../../../writing_bosatsu_5_minutes.html" class="page">Writing Bosatsu in 5 minutes</a></li>
-  <li><a href="../../../../language_guide.html" class="page">Language Guide</a></li>
-  <li><a href="../../../../naming_conventions.html" class="page">Naming Bosatsu APIs</a></li>
-  <li><a href="../../../../recursion.html" class="page">Recursion in Bosatsu</a></li>
-  <li><a href="../../../../generating_json.html" class="page">Generating JSON from Bosatsu Values</a></li>
-  <li><a href="../../../../generating_protobuf.html" class="page">Generating Protobuf from Bosatsu Values</a></li>
-  <li><a href="../../../../debugging_with_eval.html" class="page">Debugging with <code>eval</code></a></li>
-  <li><a href="../../../../debugging_with_show.html" class="page">Inspecting Compiled Output with <code>show</code></a></li>
-  <li><a href="../../../../transpile_python.html" class="page">Compiling to Python</a></li>
-  <li><a href="../../../../files_and_directories.html" class="page">Files and directories in core_alpha 10</a></li>
-  <li><a href="../../../../core_alpha_10.html" class="page">Migrating to core_alpha 10</a></li>
-  <li><a href="../../../../generated/core_alpha/index.html" class="page">Core Alpha API</a></li>
+  <li><a href="../../../../start.html" class="page">Start here</a>
+  <ul>
+    <li><a href="../../../../why_bosatsu.html" class="page">Why Bosatsu?</a></li>
+    <li><a href="../../../../getting_started.html" class="page">Getting started</a></li>
+    <li><a href="../../../../faq.html" class="page">Frequently asked questions</a></li>
+  </ul></li>
+  <li><a href="../../../../learn.html" class="page">Learn</a>
+  <ul>
+    <li><a href="../../../../pythonistas.html" class="page">Bosatsu for Pythonistas</a></li>
+    <li><a href="../../../../already_functional.html" class="page">Already Functional?</a></li>
+    <li><a href="../../../../writing_bosatsu_5_minutes.html" class="page">Writing Bosatsu in 5 minutes</a></li>
+    <li><a href="../../../../language_guide.html" class="page">Language Guide</a>
+    <ul>
+      <li><a href="../../../../language_values.html" class="page">Values and bindings</a></li>
+      <li><a href="../../../../language_functions.html" class="page">Functions and calls</a></li>
+      <li><a href="../../../../language_data.html" class="page">Data types and records</a></li>
+      <li><a href="../../../../language_patterns.html" class="page">Pattern matching</a></li>
+      <li><a href="../../../../language_recursion.html" class="page">Loops and recursion</a></li>
+      <li><a href="../../../../language_packages.html" class="page">Packages</a></li>
+      <li><a href="../../../../language_testing.html" class="page">Tests and effects</a></li>
+      <li><a href="../../../../language_types.html" class="page">Advanced types</a></li>
+    </ul></li>
+    <li><a href="../../../../idiomatic_bosatsu.html" class="page">Idiomatic Bosatsu</a></li>
+    <li><a href="../../../../naming_conventions.html" class="page">Naming Bosatsu APIs</a></li>
+    <li><a href="../../../../recursion.html" class="page">Recursion in Bosatsu</a></li>
+  </ul></li>
+  <li><a href="../../../../projects.html" class="page">Build projects</a>
+  <ul>
+    <li><a href="../../../../library.html" class="page">Build a library</a></li>
+    <li><a href="../../../../dependencies.html" class="page">Use a dependency</a></li>
+    <li><a href="../../../../publishing.html" class="page">Publish on GitHub</a></li>
+    <li><a href="../../../../bazel.html" class="page">Build with Bazel</a></li>
+    <li><a href="../../../../build_tools.html" class="page">Compiler commands for build tools</a></li>
+  </ul></li>
+  <li><a href="../../../../guides.html" class="page">How-to guides</a>
+  <ul>
+    <li><a href="../../../../generating_json.html" class="page">Generating JSON and YAML</a></li>
+    <li><a href="../../../../generating_protobuf.html" class="page">Generating Protobuf from Bosatsu Values</a></li>
+    <li><a href="../../../../debugging_with_eval.html" class="page">Debugging with <code>eval</code></a></li>
+    <li><a href="../../../../files_and_directories.html" class="page">Files and directories in core_alpha 10</a></li>
+    <li><a href="../../../../transpile_python.html" class="page">Compiling to Python</a></li>
+  </ul></li>
+  <li><a href="../../../../reference.html" class="page">Reference</a>
+  <ul>
+    <li><a href="../../../../generated/core_alpha/index.html" class="page">Core Alpha API</a>
+    <ul>
+      <li><a href="../../../../generated/core_alpha/Bosatsu/Predef.html" class="page"><code>Bosatsu/Predef</code></a></li>
+      <li><a href="../../../../generated/core_alpha/Bosatsu/Array.html" class="page"><code>Bosatsu/Array</code></a></li>
+      <li><a href="../../../../generated/core_alpha/Bosatsu/Bytes.html" class="page"><code>Bosatsu/Bytes</code></a></li>
+      <li><a href="../../../../generated/core_alpha/Bosatsu/Char.html" class="page"><code>Bosatsu/Char</code></a></li>
+      <li><a href="../../../../generated/core_alpha/Bosatsu/Dict.html" class="page"><code>Bosatsu/Dict</code></a></li>
+      <li><a href="../../../../generated/core_alpha/Bosatsu/List.html" class="page"><code>Bosatsu/List</code></a></li>
+      <li><a href="../../../../generated/core_alpha/Bosatsu/Num/Float64.html" class="page"><code>Bosatsu/Num/Float64</code></a></li>
+      <li><a href="../../../../generated/core_alpha/Bosatsu/Num/Int64.html" class="page"><code>Bosatsu/Num/Int64</code></a></li>
+      <li><a href="../../../../generated/core_alpha/Bosatsu/Option.html" class="page"><code>Bosatsu/Option</code></a></li>
+      <li><a href="../../../../generated/core_alpha/Bosatsu/Set.html" class="page"><code>Bosatsu/Set</code></a></li>
+      <li><a href="../../../../generated/core_alpha/Bosatsu/Eval.html" class="page"><code>Bosatsu/Eval</code></a></li>
+      <li><a href="../../../../generated/core_alpha/Bosatsu/Lazy.html" class="page"><code>Bosatsu/Lazy</code></a></li>
+      <li><a href="../../../../generated/core_alpha/Bosatsu/Prog.html" class="page"><code>Bosatsu/Prog</code></a></li>
+      <li><a href="../../../../generated/core_alpha/Bosatsu/Prog/Concurrent.html" class="active page"><code>Bosatsu/Prog/Concurrent</code></a></li>
+      <li><a href="../../../../generated/core_alpha/Bosatsu/IO/Error.html" class="page"><code>Bosatsu/IO/Error</code></a></li>
+      <li><a href="../../../../generated/core_alpha/Bosatsu/IO/File.html" class="page"><code>Bosatsu/IO/File</code></a></li>
+      <li><a href="../../../../generated/core_alpha/Bosatsu/IO/Handle.html" class="page"><code>Bosatsu/IO/Handle</code></a></li>
+      <li><a href="../../../../generated/core_alpha/Bosatsu/IO/Path.html" class="page"><code>Bosatsu/IO/Path</code></a></li>
+      <li><a href="../../../../generated/core_alpha/Bosatsu/IO/Process.html" class="page"><code>Bosatsu/IO/Process</code></a></li>
+      <li><a href="../../../../generated/core_alpha/Bosatsu/IO/Random.html" class="page"><code>Bosatsu/IO/Random</code></a></li>
+      <li><a href="../../../../generated/core_alpha/Bosatsu/IO/Std.html" class="page"><code>Bosatsu/IO/Std</code></a></li>
+      <li><a href="../../../../generated/core_alpha/Bosatsu/IO/System.html" class="page"><code>Bosatsu/IO/System</code></a></li>
+      <li><a href="../../../../generated/core_alpha/Bosatsu/IO/Terminal.html" class="page"><code>Bosatsu/IO/Terminal</code></a></li>
+      <li><a href="../../../../generated/core_alpha/Bosatsu/IO/Time.html" class="page"><code>Bosatsu/IO/Time</code></a></li>
+      <li><a href="../../../../generated/core_alpha/Bosatsu/Json.html" class="page"><code>Bosatsu/Json</code></a></li>
+      <li><a href="../../../../generated/core_alpha/Bosatsu/Proto/Wire.html" class="page"><code>Bosatsu/Proto/Wire</code></a></li>
+    </ul></li>
+    <li><a href="../../../../compiler_errors.html" class="page">Common compiler errors</a></li>
+    <li><a href="../../../../cli.html" class="page">Command-line reference</a></li>
+    <li><a href="../../../../project_configuration.html" class="page">Project configuration</a></li>
+    <li><a href="../../../../platforms.html" class="page">Platforms and outputs</a></li>
+    <li><a href="../../../../glossary.html" class="page">Glossary</a></li>
+    <li><a href="../../../../core_alpha_10.html" class="page">Migrating to core_alpha 10</a></li>
+  </ul></li>
+  <li><a href="../../../../contribute.html" class="page">Contribute</a>
+  <ul>
+    <li><a href="../../../../design.html" class="page">Bosatsu Design Philosophy and Goals</a></li>
+    <li><a href="../../../../debugging_with_show.html" class="page">Inspecting Compiled Output with <code>show</code></a></li>
+    <li><a href="../../../../design-docs/index.html" class="page">Design Docs</a>
+    <ul>
+      <li><a href="../../../../design-docs/compiler_leveraging_type_inhabitedness.html" class="page">Compiler Leveraging Type Inhabitedness</a></li>
+      <li><a href="../../../../design-docs/pattern_guards_design.html" class="page">Pattern Guards Design</a></li>
+      <li><a href="../../../../design-docs/issue_1628_pattern_value_reuse_design.html" class="page">Issue 1628: Pattern Value Reuse in <code>TypedExprNormalization</code></a></li>
+      <li><a href="../../../../design-docs/issue_1676_default_values_struct_enum_design.html" class="page">Issue 1676: Default Values in Struct and Enum Constructors</a></li>
+      <li><a href="../../../../design-docs/issue_356_struct_update_syntax_design.html" class="page">Issue 356: Struct Update Syntax (<code>..old</code>)</a></li>
+      <li><a href="../../../../design-docs/well_typed_statement_generator_design.html" class="page">Well-Typed Statement Generator Design</a></li>
+      <li><a href="../../../../design-docs/quantifier-evidence-design.html" class="page">Quantifier Evidence on <code>TypedExpr.Annotation</code></a></li>
+      <li><a href="../../../../design-docs/issue_1718_instantiate_pushdown_unification_plan.html" class="page">Issue 1718: Instantiate/Pushdown Unification Plan</a></li>
+      <li><a href="../../../../design-docs/issue_1727_multi_parameter_group_recursion_design.html" class="page">Issue 1727: Tail-Loop Rewrite for Multi-Parameter-Group Functions</a></li>
+      <li><a href="../../../../design-docs/issue_1732_match_site_struct_scrutinee_elision_design.html" class="page">Issue 1732: Match-Site Struct/Tuple Scrutinee Elision in <code>Matchless</code></a></li>
+      <li><a href="../../../../design-docs/lexicographic_recur_design.html" class="page">Lexicographic <code>recur</code> Tuple Design</a></li>
+      <li><a href="../../../../design-docs/minimal_prog_io_tools_design.html" class="page">Minimal IO Functions for Basic Tools (<code>core_alpha</code> + <code>Prog</code>)</a></li>
+      <li><a href="../../../../design-docs/prog_concurrency_design.html" class="page">Prog Concurrency API Design</a></li>
+      <li><a href="../../../../design-docs/cli_host_io_additions_design.html" class="page">Host IO Additions for CLI Tools: Timeouts, System Info, Randomness, File Metadata and Terminals</a></li>
+      <li><a href="../../../../design-docs/recur_int_decrease_design.html" class="page"><code>recur</code> Type-Directed Decrease Design</a></li>
+    </ul></li>
+  </ul></li>
 </ul>
-</div>
-
+</details>
 </nav>
-</div>
-
-<div class="small-12 medium-9 large-10 column">
-<section class="site-content">
-
-<span id="version-warning"></span>
-
-<div class="page-header row">
-<div class="medium-12 show-for-medium column">
-<div class="nav-breadcrumbs">
+<nav class="outline" aria-label="On this page">
+<details open>
+<summary>On this page</summary>
 <ul>
+  <li><a href="../../../../generated/core_alpha/Bosatsu/Prog/Concurrent.html#bosatsu-prog-concurrent" class="header"><code>Bosatsu/Prog/Concurrent</code></a>
+  <ul>
+    <li><a href="../../../../generated/core_alpha/Bosatsu/Prog/Concurrent.html#index" class="header">Index</a></li>
+    <li><a href="../../../../generated/core_alpha/Bosatsu/Prog/Concurrent.html#types" class="header">Types</a>
+    <ul>
+      <li><a href="../../../../generated/core_alpha/Bosatsu/Prog/Concurrent.html#fiber-e-a-" class="header"><code>Fiber[e, a]</code></a></li>
+      <li><a href="../../../../generated/core_alpha/Bosatsu/Prog/Concurrent.html#joinerror" class="header"><code>JoinError</code></a></li>
+      <li><a href="../../../../generated/core_alpha/Bosatsu/Prog/Concurrent.html#outcome-e-a-" class="header"><code>Outcome[e, a]</code></a></li>
+    </ul></li>
+    <li><a href="../../../../generated/core_alpha/Bosatsu/Prog/Concurrent.html#values" class="header">Values</a>
+    <ul>
+      <li><a href="../../../../generated/core_alpha/Bosatsu/Prog/Concurrent.html#both" class="header"><code>both</code></a></li>
+      <li><a href="../../../../generated/core_alpha/Bosatsu/Prog/Concurrent.html#both-outcomes" class="header"><code>both_outcomes</code></a></li>
+      <li><a href="../../../../generated/core_alpha/Bosatsu/Prog/Concurrent.html#bracket" class="header"><code>bracket</code></a></li>
+      <li><a href="../../../../generated/core_alpha/Bosatsu/Prog/Concurrent.html#cancel" class="header"><code>cancel</code></a></li>
+      <li><a href="../../../../generated/core_alpha/Bosatsu/Prog/Concurrent.html#cancel-when" class="header"><code>cancel_when</code></a></li>
+      <li><a href="../../../../generated/core_alpha/Bosatsu/Prog/Concurrent.html#cede" class="header"><code>cede</code></a></li>
+      <li><a href="../../../../generated/core_alpha/Bosatsu/Prog/Concurrent.html#compute" class="header"><code>compute</code></a></li>
+      <li><a href="../../../../generated/core_alpha/Bosatsu/Prog/Concurrent.html#join" class="header"><code>join</code></a></li>
+      <li><a href="../../../../generated/core_alpha/Bosatsu/Prog/Concurrent.html#race" class="header"><code>race</code></a></li>
+      <li><a href="../../../../generated/core_alpha/Bosatsu/Prog/Concurrent.html#uncancelable" class="header"><code>uncancelable</code></a></li>
+      <li><a href="../../../../generated/core_alpha/Bosatsu/Prog/Concurrent.html#with-fiber" class="header"><code>with_fiber</code></a></li>
+    </ul></li>
+  </ul></li>
+</ul>
+</details>
+</nav>
+<main id="docs" tabindex="-1">
+<nav class="breadcrumbs" aria-label="Breadcrumb"><ul>
   <li><a href="../../../../index.html">Bosatsu Documentation</a></li>
+  <li><a href="../../../../reference.html">Reference</a></li>
   <li><a href="../../../../generated/core_alpha/index.html">Core Alpha API</a></li>
   <li><code>Bosatsu/Prog/Concurrent</code></li>
-</ul>
-</div>
-</div>
-</div>
-
-<div class="page-content row">
-<div class="small-12 large-9 column" id="docs">
+</ul></nav>
+<article>
 <h1><a href="#bosatsu-prog-concurrent" name="bosatsu-prog-concurrent" class="anchor"><span class="anchor-link"></span></a><code>Bosatsu/Prog/Concurrent</code></h1>
 <p>source code: - <a href="https://github.com/johnynek/bosatsu/blob/main/test_workspace/Bosatsu/Prog/Concurrent.bosatsu"><code>test_workspace/Bosatsu/Prog/Concurrent.bosatsu</code></a></p>
 <p>public dependencies: <a href="../Prog.html"><code>Bosatsu/Prog</code></a></p>
@@ -139,12 +217,24 @@ C16.952,7,17,6.553,17,6c0-0.553-0.048-1-0.6-1H3.6C3.048,5,3,5.447,3,6C3,6.553,3.
 <h2><a href="#types" name="types" class="anchor"><span class="anchor-link"></span></a>Types</h2>
 <a id="type-fiber"></a>
 <h3><a href="#fiber-e-a-" name="fiber-e-a-" class="anchor"><span class="anchor-link"></span></a><code>Fiber[e, a]</code></h3>
-<p>One execution of a Prog. A handle can outlive the execution it names.</p>
+<p>One running or finished execution of a program that can fail with <code>e</code> or succeed with <code>a</code>. <code>with_fiber</code> starts one. Pass it to <code>join</code> to wait for it or to <code>cancel</code> to stop it. A handle can outlive the execution it names.</p>
 <pre class="prettyprint"><code class="language-bosatsu">type Fiber[e: +*, a: +*]
 </code></pre>
 <a id="type-joinerror"></a>
 <h3><a href="#joinerror" name="joinerror" class="anchor"><span class="anchor-link"></span></a><code>JoinError</code></h3>
-<p>Why <code>join</code> or <code>cancel</code> refused to wait. CyclicJoin means the wait would leave a fiber waiting, directly or through other waits, for itself, so it could never end. A refused wait changes nothing, and a refused <code>cancel</code> sends no request. Pure values cannot form a cycle, and without <code>Var</code> neither could waits. A fiber&rsquo;s handle exists only after that fiber&rsquo;s program was built, so it could reach only code started later, never the fiber itself or the scopes around it. <code>Var</code> breaks that. A parent can store a child&rsquo;s handle in a <code>Var</code> the child reads, and the child can then wait for itself. Two fibers can exchange handles the same way and wait for each other. So the runtime checks each wait before parking the caller. With the check, no group of fibers can be stuck waiting only on each other, because joins are the only way one fiber waits for another. A program can still fail to finish for other reasons: a loop that polls a <code>Var</code> forever, a read from a peer that never writes, or a fiber parked until another fiber cancels it, when that fiber never does. A wait is cyclic when the target already waits for the caller: - the target is the caller, as when a fiber cancels itself, - the target is a scope the caller runs inside, since a scope waits for  its children before it finishes, - or the target waits for the caller through a chain of joins and  scopes.</p>
+<p>Why <code>join</code> or <code>cancel</code> refused to wait.</p>
+<ul>
+  <li><code>CyclicJoin</code>: the wait would leave a fiber waiting, directly or through  other waits, for itself, so it could never end.</li>
+</ul>
+<p>A refused wait changes nothing, and a refused <code>cancel</code> sends no request.</p>
+<p>Pure values cannot form a cycle, and without <code>Var</code> neither could waits. A fiber&rsquo;s handle exists only after that fiber&rsquo;s program was built, so it could reach only code started later, never the fiber itself or the scopes around it. <code>Var</code> breaks that. A parent can store a child&rsquo;s handle in a <code>Var</code> the child reads, and the child can then wait for itself. Two fibers can exchange handles the same way and wait for each other. So the runtime checks each wait before parking the caller.</p>
+<p>With the check, no group of fibers can be stuck waiting only on each other, because joins are the only way one fiber waits for another. A program can still fail to finish for other reasons: a loop that polls a <code>Var</code> forever, a read from a peer that never writes, or a fiber parked until another fiber cancels it, when that fiber never does.</p>
+<p>A wait is cyclic when the target already waits for the caller:</p>
+<ul>
+  <li>the target is the caller, as when a fiber cancels itself,</li>
+  <li>the target is a scope the caller runs inside, since a scope waits for  its children before it finishes,</li>
+  <li>or the target waits for the caller through a chain of joins and scopes.</li>
+</ul>
 <pre class="prettyprint"><code class="language-bosatsu">type JoinError
 </code></pre>
 <h4><a href="#constructors" name="constructors" class="anchor"><span class="anchor-link"></span></a>Constructors</h4>
@@ -153,7 +243,21 @@ C16.952,7,17,6.553,17,6c0-0.553-0.048-1-0.6-1H3.6C3.048,5,3,5.447,3,6C3,6.553,3.
 </ul>
 <a id="type-outcome"></a>
 <h3><a href="#outcome-e-a-" name="outcome-e-a-" class="anchor"><span class="anchor-link"></span></a><code>Outcome[e, a]</code></h3>
-<p>How one execution of a Prog ended. Cancellation is a third way for a program to end, beside a value and a typed error. It is a request to stop at the next safe point. <code>cancel</code> sends one, <code>race</code> and <code>both</code> send one to the program they no longer need, and every scope sends one to its unfinished children as it exits. Since <code>recover</code> cannot see cancellation, an acquire, <code>recover</code>, release sequence written by hand leaks its resource when a request arrives between the acquire and the release. Use <code>bracket</code> for anything that must be released. These rules hold on every backend: - A canceled program takes no further steps of its own. Cancellation  is not an error of type <code>e</code>, so no <code>recover</code> handler sees it. A  handler still runs for an error that a release raises on the way out. - The releases registered with <code>bracket</code>, and the scopes of <code>with_fiber</code>,  <code>both</code> and <code>race</code>, do run, innermost first. Then the program ends as  <code>Canceled</code>. - A request is acted on between steps: before an effect starts, when a  waiting program resumes and at <code>cede</code>. A pure function is never  interrupted, so a long one should be split with <code>cede</code>. There is no  bound on how long a request takes. - Failure takes precedence. A program that fails while it is stopping  ends as <code>Errored</code>, and a finished program keeps the outcome it has.</p>
+<p>How one execution of a Prog ended.</p>
+<ul>
+  <li><code>Canceled</code>: it was asked to stop and did, so it has no value.</li>
+  <li><code>Errored(error)</code>: it failed with this typed error.</li>
+  <li><code>Succeeded(value)</code>: it finished with this value.</li>
+</ul>
+<p>Cancellation is a third way for a program to end, beside a value and a typed error. It is a request to stop at the next safe point. <code>cancel</code> sends one, <code>race</code> and <code>both</code> send one to the program they no longer need, and every scope sends one to its unfinished children as it exits.</p>
+<p>Since <code>recover</code> cannot see cancellation, an acquire, <code>recover</code>, release sequence written by hand leaks its resource when a request arrives between the acquire and the release. Use <code>bracket</code> for anything that must be released.</p>
+<p>These rules hold on every backend:</p>
+<ul>
+  <li>A canceled program takes no further steps of its own. Cancellation is  not an error of type <code>e</code>, so no <code>recover</code> handler sees it. A handler  still runs for an error that a release raises on the way out.</li>
+  <li>The releases registered with <code>bracket</code>, and the scopes of <code>with_fiber</code>,  <code>both</code> and <code>race</code>, do run, innermost first. Then the program ends as  <code>Canceled</code>.</li>
+  <li>A request is acted on between steps: before an effect starts, when a  waiting program resumes and at <code>cede</code>. A pure function is never  interrupted, so a long one should be split with <code>cede</code>. There is no  bound on how long a request takes.</li>
+  <li>Failure takes precedence. A program that fails while it is stopping ends  as <code>Errored</code>, and a finished program keeps the outcome it has.</li>
+</ul>
 <pre class="prettyprint"><code class="language-bosatsu">type Outcome[e: +*, a: +*]
 </code></pre>
 <h4><a href="#constructors" name="constructors" class="anchor"><span class="anchor-link"></span></a>Constructors</h4>
@@ -165,7 +269,12 @@ C16.952,7,17,6.553,17,6c0-0.553-0.048-1-0.6-1H3.6C3.048,5,3,5.447,3,6C3,6.553,3.
 <h2><a href="#values" name="values" class="anchor"><span class="anchor-link"></span></a>Values</h2>
 <a id="value-both"></a>
 <h3><a href="#both" name="both" class="anchor"><span class="anchor-link"></span></a><code>both</code></h3>
-<p>Run both programs and return both values in argument order. The first failure cancels the other program, and both returns after that program has stopped and released.</p>
+<p>Runs two programs at the same time and succeeds with both values.</p>
+<ul>
+  <li><code>left</code>, <code>right</code>: the programs to run. The result is the pair of their  values, in this order.</li>
+  <li><code>combine_errors</code>: makes one error of two when both programs fail.</li>
+</ul>
+<p>The first failure cancels the other program, and <code>both</code> returns after that program has stopped and released.</p>
 <p>references: <a href="../Prog.html#type-prog"><code>Bosatsu/Prog::Prog</code></a>, <a href="../Predef.html#type-tuple2"><code>Tuple2</code></a></p>
 <pre class="prettyprint"><code class="language-bosatsu">def both[a,
     b,
@@ -174,7 +283,8 @@ C16.952,7,17,6.553,17,6c0-0.553-0.048-1-0.6-1H3.6C3.048,5,3,5.447,3,6C3,6.553,3.
 </code></pre>
 <a id="value-both-outcomes"></a>
 <h3><a href="#both-outcomes" name="both-outcomes" class="anchor"><span class="anchor-link"></span></a><code>both_outcomes</code></h3>
-<p>Run both programs and wait for both, even when one fails. Outcomes are in argument order. Each program keeps its own error type, and a failure of either one is data in its outcome. both_outcomes itself cannot fail, so it needs no way to combine errors. If both_outcomes is canceled it stops both programs, waits for them and ends as <code>Canceled</code>. Nobody receives the pair then, so a failure of either program, including a failed release, is not reported. Use <code>both</code> where such a failure must reach the caller.</p>
+<p>Runs <code>left</code> and <code>right</code> at the same time and waits for both, even when one fails. Succeeds with the pair of the outcome of <code>left</code> and the outcome of <code>right</code>. Each program keeps its own error type, and a failure of either one is data in its outcome. <code>both_outcomes</code> itself cannot fail, so it needs no way to combine errors.</p>
+<p>If <code>both_outcomes</code> is canceled it stops both programs, waits for them and ends as <code>Canceled</code>. Nobody receives the pair then, so a failure of either program, including a failed release, is not reported. Use <code>both</code> where such a failure must reach the caller.</p>
 <p>references: <a href="../Prog.html#type-prog"><code>Bosatsu/Prog::Prog</code></a>, <a href="#type-outcome"><code>Outcome</code></a>, <a href="../Predef.html#type-tuple2"><code>Tuple2</code></a></p>
 <pre class="prettyprint"><code class="language-bosatsu">def both_outcomes[a,
     b,
@@ -184,7 +294,14 @@ C16.952,7,17,6.553,17,6c0-0.553-0.048-1-0.6-1H3.6C3.048,5,3,5.447,3,6C3,6.553,3.
 </code></pre>
 <a id="value-bracket"></a>
 <h3><a href="#bracket" name="bracket" class="anchor"><span class="anchor-link"></span></a><code>bracket</code></h3>
-<p>Run use with an acquired resource and release it exactly once, whether use succeeds, fails or is canceled. Once programs can be canceled this is the only way to guarantee a release. Keep acquire short, since a protected acquire that waits cannot be canceled. Keep the resource inside use: a copy that escapes through the result or a Var is released by the time anyone reads it.</p>
+<p>Runs a program with an acquired resource and releases it exactly once, whether the program succeeds, fails or is canceled. Once programs can be canceled this is the only way to guarantee a release.</p>
+<ul>
+  <li><code>acquire</code>: makes the resource. If it fails, nothing else runs and its  error is the result.</li>
+  <li><code>use</code>: takes the resource and returns the program that needs it. Its  value is the result.</li>
+  <li><code>release</code>: takes the resource and returns the program that frees it.</li>
+  <li><code>combine_errors</code>: if <code>use</code> fails with <code>first</code> and <code>release</code> with  <code>second</code>, the error is <code>combine_errors(first, second)</code>.</li>
+</ul>
+<p>Keep <code>acquire</code> short, since a protected acquire that waits cannot be canceled. Keep the resource inside <code>use</code>: a copy that escapes through the result or a <code>Var</code> is released by the time anyone reads it.</p>
 <pre class="prettyprint"><code class="language-bosatsu">def with_reader[a](
   path: Path, use: Handle -&gt; Prog[IOError, a]
 ) -&gt; Prog[IOError, a]:
@@ -192,12 +309,19 @@ C16.952,7,17,6.553,17,6c0-0.553-0.048-1-0.6-1H3.6C3.048,5,3,5.447,3,6C3,6.553,3.
     MultipleErrors(&quot;closing handle&quot;, first, second)
   )
 </code></pre>
-<p>The sequence below is not a substitute. A request that arrives during use ends the program without running the handler or the last close:</p>
+<p>The sequence below is not a substitute. A request that arrives during <code>use</code> ends the program without running the handler or the last close:</p>
 <pre class="prettyprint"><code class="language-bosatsu">h &lt;- open_file(path, Read).await()
 result &lt;- recover(use(h), err -&gt; close(h).await(_ -&gt; raise_error(err))).await()
 _ &lt;- close(h).await()
 </code></pre>
-<p>What bracket guarantees: - acquire and release are protected. A request that arrives during  either one waits until it has finished, so a resource is never held  without its release registered and a release is never cut short. - A request already pending skips acquire, and nothing is owed. One that  arrives during acquire skips use and goes straight to release. - use is not protected, so it can be canceled at its safe points. - Nested brackets release innermost first. A failing release does not  skip the ones outside it. - If use fails with <code>first</code> and release with <code>second</code>, the result is  combine_errors(first, second). A release failure alone is raised as  it is, also when use was canceled.</p>
+<p>What <code>bracket</code> guarantees:</p>
+<ul>
+  <li><code>acquire</code> and <code>release</code> are protected. A request that arrives during  either one waits until it has finished, so a resource is never held  without its release registered and a release is never cut short.</li>
+  <li>A request already pending skips <code>acquire</code>, and nothing is owed. One that  arrives during <code>acquire</code> skips <code>use</code> and goes straight to <code>release</code>.</li>
+  <li><code>use</code> is not protected, so it can be canceled at its safe points.</li>
+  <li>Nested brackets release innermost first. A failing release does not skip  the ones outside it.</li>
+  <li>A failure of <code>release</code> alone is raised as it is, also when <code>use</code> was  canceled.</li>
+</ul>
 <p>references: <a href="../Prog.html#type-prog"><code>Bosatsu/Prog::Prog</code></a>, <a href="../Predef.html#type-unit"><code>Unit</code></a></p>
 <pre class="prettyprint"><code class="language-bosatsu">def bracket[a, b, c](
     acquire: Bosatsu/Prog::Prog[a, b],
@@ -208,13 +332,15 @@ _ &lt;- close(h).await()
 </code></pre>
 <a id="value-cancel"></a>
 <h3><a href="#cancel" name="cancel" class="anchor"><span class="anchor-link"></span></a><code>cancel</code></h3>
-<p>Ask a borrowed fiber to stop, then wait for its actual outcome, which is published only after its brackets and scopes have released. Completion may have won the race, so the outcome need not be Canceled. A cancel that fails with CyclicJoin, such as one aimed at the caller&rsquo;s own fiber, sends no request.</p>
+<p>Returns a program that asks <code>fiber</code> to stop, waits for it to end and succeeds with its actual outcome. The outcome is published only after the brackets and scopes of the fiber have released. Completion may have won the race, so the outcome need not be <code>Canceled</code>.</p>
+<p>A cancel that fails with <code>CyclicJoin</code>, such as one aimed at the caller&rsquo;s own fiber, sends no request.</p>
 <p>references: <a href="../Prog.html#type-prog"><code>Bosatsu/Prog::Prog</code></a>, <a href="#type-fiber"><code>Fiber</code></a>, <a href="#type-joinerror"><code>JoinError</code></a>, <a href="#type-outcome"><code>Outcome</code></a></p>
 <pre class="prettyprint"><code class="language-bosatsu">def cancel[a, b](fiber: Fiber[a, b]) -&gt; Bosatsu/Prog::Prog[JoinError, Outcome[a, b]]
 </code></pre>
 <a id="value-cancel-when"></a>
 <h3><a href="#cancel-when" name="cancel-when" class="anchor"><span class="anchor-link"></span></a><code>cancel_when</code></h3>
-<p>Run prog until trigger finishes. Return Some(value) if prog finishes, even if it finishes while being stopped. Return None if the trigger wins and prog is canceled. When prog finishes first, stop the trigger. Both programs have stopped and released before cancel_when returns. An error from prog, including a release failure during cancellation, takes precedence. The trigger cannot fail.</p>
+<p>Runs <code>prog</code> until it finishes or <code>trigger</code> does. Succeeds with <code>Some(value)</code> if <code>prog</code> finishes, even if it finishes while being stopped. Succeeds with <code>None</code> if <code>trigger</code> finishes first and <code>prog</code> is canceled. When <code>prog</code> finishes first, <code>trigger</code> is stopped.</p>
+<p>Both programs have stopped and released before <code>cancel_when</code> returns. An error from <code>prog</code>, including a release failure during cancellation, takes precedence. The trigger cannot fail.</p>
 <p>references: <a href="../Prog.html#type-prog"><code>Bosatsu/Prog::Prog</code></a>, <a href="../Predef.html#type-option"><code>Option</code></a>, <a href="../Predef.html#type-unit"><code>Unit</code></a></p>
 <pre class="prettyprint"><code class="language-bosatsu">def cancel_when[a,
     b
@@ -222,25 +348,33 @@ _ &lt;- close(h).await()
 </code></pre>
 <a id="value-cede"></a>
 <h3><a href="#cede" name="cede" class="anchor"><span class="anchor-link"></span></a><code>cede</code></h3>
-<p>Go to the back of the ready queue so other fibers and IO can run. A pending cancellation request is acted on here.</p>
+<p>A program that goes to the back of the ready queue so other fibers and IO can run, and then succeeds with <code>()</code>. A pending cancellation request is acted on here.</p>
 <p>references: <a href="../Prog.html#type-prog"><code>Bosatsu/Prog::Prog</code></a>, <a href="../Predef.html#type-unit"><code>Unit</code></a></p>
 <pre class="prettyprint"><code class="language-bosatsu">cede: forall e: *. Bosatsu/Prog::Prog[e, ()]
 </code></pre>
 <a id="value-compute"></a>
 <h3><a href="#compute" name="compute" class="anchor"><span class="anchor-link"></span></a><code>compute</code></h3>
-<p>Defer a pure function until the program runs. The calling fiber waits for the value. Where the backend has compute workers the thunk runs on one of them. The C runner starts up to one worker for each available CPU, or the number in the environment variable <code>BOSATSU_WORKER_THREADS</code> when that is a positive integer. The other runners evaluate the thunk on the fiber&rsquo;s own thread. A running thunk is never interrupted. A caller canceled meanwhile waits for the thunk to return, discards the value and then stops. A thunk still waiting for a worker when the request arrives never runs.</p>
+<p>Returns a program that calls <code>thunk</code> when it runs and succeeds with the result. Use it for a long pure computation. The calling fiber waits for the value while other fibers can run.</p>
+<p>Where the backend has compute workers the thunk runs on one of them. The C runner starts up to one worker for each available CPU, or the number in the environment variable <code>BOSATSU_WORKER_THREADS</code> when that is a positive integer. The other runners evaluate the thunk on the fiber&rsquo;s own thread.</p>
+<p>A running thunk is never interrupted. A caller canceled meanwhile waits for the thunk to return, discards the value and then stops. A thunk still waiting for a worker when the request arrives never runs.</p>
 <p>references: <a href="../Prog.html#type-prog"><code>Bosatsu/Prog::Prog</code></a>, <a href="../Predef.html#type-unit"><code>Unit</code></a></p>
 <pre class="prettyprint"><code class="language-bosatsu">def compute[a](thunk: () -&gt; a) -&gt; forall e: *. Bosatsu/Prog::Prog[e, a]
 </code></pre>
 <a id="value-join"></a>
 <h3><a href="#join" name="join" class="anchor"><span class="anchor-link"></span></a><code>join</code></h3>
-<p>Wait for a borrowed fiber and return its immutable outcome. A wait that would close a cycle fails with CyclicJoin and changes nothing.</p>
+<p>Returns a program that waits for <code>fiber</code> to end and succeeds with its outcome. An error in the fiber is data in the outcome and does not fail the caller. The outcome never changes, so joining a finished fiber again gives the same one at once.</p>
+<p>A wait that would close a cycle fails with <code>CyclicJoin</code> and changes nothing.</p>
 <p>references: <a href="../Prog.html#type-prog"><code>Bosatsu/Prog::Prog</code></a>, <a href="#type-fiber"><code>Fiber</code></a>, <a href="#type-joinerror"><code>JoinError</code></a>, <a href="#type-outcome"><code>Outcome</code></a></p>
 <pre class="prettyprint"><code class="language-bosatsu">def join[a, b](fiber: Fiber[a, b]) -&gt; Bosatsu/Prog::Prog[JoinError, Outcome[a, b]]
 </code></pre>
 <a id="value-race"></a>
 <h3><a href="#race" name="race" class="anchor"><span class="anchor-link"></span></a><code>race</code></h3>
-<p>Return the first published outcome, including an error, and cancel the loser. race returns after the loser has stopped and released, and an error from the loser, such as a failed release, overrides a winning success.</p>
+<p>Runs two programs at the same time and keeps the result of the one that finishes first.</p>
+<ul>
+  <li><code>left</code>, <code>right</code>: the programs to run.</li>
+  <li><code>combine_errors</code>: makes one error of two when both programs fail.</li>
+</ul>
+<p>Returns the first published outcome, including an error, and cancels the loser. <code>race</code> returns after the loser has stopped and released, and an error from the loser, such as a failed release, overrides a winning success.</p>
 <p>references: <a href="../Prog.html#type-prog"><code>Bosatsu/Prog::Prog</code></a></p>
 <pre class="prettyprint"><code class="language-bosatsu">def race[a,
     b
@@ -248,19 +382,33 @@ _ &lt;- close(h).await()
 </code></pre>
 <a id="value-uncancelable"></a>
 <h3><a href="#uncancelable" name="uncancelable" class="anchor"><span class="anchor-link"></span></a><code>uncancelable</code></h3>
-<p>Run prog without acting on cancellation inside it, so prog either does not start or runs to its end: - A request already pending skips prog, as it skips any next step. - A request that arrives while prog runs waits until prog has finished.  The value is then discarded and the caller ends as <code>Canceled</code>. - An error from prog is raised either way, since failure takes  precedence. - The request does not reach fibers started inside prog until prog has  finished. Use it for a step that must not be cut in half, such as a commit and the note that it happened. Record what a later release needs inside the block, because a canceled caller never sees the value:</p>
+<p>Runs <code>prog</code> without acting on cancellation inside it, so <code>prog</code> either does not start or runs to its end. Its value or error is the result.</p>
+<ul>
+  <li>A request already pending skips <code>prog</code>, as it skips any next step.</li>
+  <li>A request that arrives while <code>prog</code> runs waits until <code>prog</code> has  finished. The value is then discarded and the caller ends as <code>Canceled</code>.</li>
+  <li>An error from <code>prog</code> is raised either way, since failure takes  precedence.</li>
+  <li>The request does not reach fibers started inside <code>prog</code> until <code>prog</code> has  finished.</li>
+</ul>
+<p>Use it for a step that must not be cut in half, such as a commit and the note that it happened. Record what a later release needs inside the block, because a canceled caller never sees the value:</p>
 <pre class="prettyprint"><code class="language-bosatsu">uncancelable((
   _ &lt;- rename(tmp, target, ReplaceExisting).await()
   set(state, Published)
 ))
 </code></pre>
-<p>Keep prog short. Nothing inside it restores cancellation, so a block that waits forever makes its fiber impossible to stop. It releases nothing: hold a resource with <code>bracket</code>. It is the same protection as a bracket&rsquo;s acquire, with no release owed.</p>
+<p>Keep <code>prog</code> short. Nothing inside it restores cancellation, so a block that waits forever makes its fiber impossible to stop. It releases nothing: hold a resource with <code>bracket</code>. It is the same protection as a bracket&rsquo;s acquire, with no release owed.</p>
 <p>references: <a href="../Prog.html#type-prog"><code>Bosatsu/Prog::Prog</code></a></p>
 <pre class="prettyprint"><code class="language-bosatsu">def uncancelable[a, b](prog: Bosatsu/Prog::Prog[a, b]) -&gt; Bosatsu/Prog::Prog[a, b]
 </code></pre>
 <a id="value-with-fiber"></a>
 <h3><a href="#with-fiber" name="with-fiber" class="anchor"><span class="anchor-link"></span></a><code>with_fiber</code></h3>
-<p>Run child beside use, which borrows its fiber. On every exit the scope requests cancellation of unfinished work and joins the child, so the child and its brackets are finished before with_fiber returns. A failed child fails the scope even if use never joined it. A handle that escapes use stays valid and names the finished execution.</p>
+<p>Runs one program beside another.</p>
+<ul>
+  <li><code>child</code>: the program to start in a new fiber.</li>
+  <li><code>use</code>: takes the fiber of <code>child</code> and returns the program to run at the  same time. Its value is the result. It can <code>join</code> or <code>cancel</code> the fiber,  or leave it alone.</li>
+  <li><code>combine_errors</code>: makes one error of two when both programs fail.</li>
+</ul>
+<p>On every exit the scope requests cancellation of unfinished work and joins the child, so the child and its brackets are finished before <code>with_fiber</code> returns. If <code>use</code> returns first, a child that is still running is canceled. Join it inside <code>use</code> to let it finish.</p>
+<p>A failed child fails the scope even if <code>use</code> never joined it. A handle that escapes <code>use</code> stays valid and names the finished execution.</p>
 <p>references: <a href="../Prog.html#type-prog"><code>Bosatsu/Prog::Prog</code></a>, <a href="#type-fiber"><code>Fiber</code></a></p>
 <pre class="prettyprint"><code class="language-bosatsu">def with_fiber[a, b, c](
     child: Bosatsu/Prog::Prog[a, b],
@@ -268,84 +416,11 @@ _ &lt;- close(h).await()
     combine_errors: (a, a) -&gt; a
 ) -&gt; Bosatsu/Prog::Prog[a, c]
 </code></pre>
-<div class="nav-next">
-<p><strong>Next:</strong> <a href="../../../../generated/core_alpha/Bosatsu/Prog/ConcurrentTest.html"><code>Bosatsu/Prog/ConcurrentTest</code></a></p>
-</div>
-</div>
-<div class="large-3 show-for-large column" data-sticky-container>
-<nav class="sidebar sticky" data-sticky data-anchor="docs" data-sticky-on="large">
-<div class="page-nav">
-<div class="nav-title">On this page:</div>
-<div class="nav-toc">
-<ul>
-  <li><a href="../../../../generated/core_alpha/Bosatsu/Prog/Concurrent.html#bosatsu-prog-concurrent" class="header"><code>Bosatsu/Prog/Concurrent</code></a></li>
-</ul>
-</div>
-</div>
-</nav>
-</div>
-</div>
-
-</section>
-</div>
-
-</div>
-
-<footer class="site-footer">
-
-<section class="site-footer-nav">
-<div class="expanded row">
-<div class="small-12 large-offset-2 large-10 column">
-<div class="row site-footer-content">
-
-<div class="small-12 medium-4 large-3 text-center column">
-<div class="nav-links">
-<ul>
-<!-- <li><a href="https://www.example.com/products/">Products</a> -->
-</ul>
-</div>
-</div>
-
-</div>
-</div>
-</div>
-</section>
-
-<section class="site-footer-base">
-<div class="expanded row">
-<div class="small-12 large-offset-2 large-10 column">
-<div class="row site-footer-content">
-
-<div class="small-12 text-center large-9 column">
-
-<!--
-<div class="copyright">
-<span class="text">&copy; 2026</span>
-<a href="https://www.example.com" class="logo">logo</a>
-</div>
--->
-</div>
-
-</div>
-</div>
-</div>
-</section>
+</article>
+<footer>
+<span>Next <a href="../../../../generated/core_alpha/Bosatsu/IO/Error.html"><code>Bosatsu/IO/Error</code></a></span>
 </footer>
-
-</div>
-</div>
+</main>
 </div>
 </body>
-
-<script type="text/javascript" src="../../../../lib/foundation/dist/foundation.min.js"></script>
-<script type="text/javascript">jQuery(document).foundation();</script>
-<script type="text/javascript" src="../../../../js/magellan.js"></script>
-
-<style type="text/css">@import "../../../../lib/prettify/prettify.css";</style>
-<script type="text/javascript" src="../../../../lib/prettify/prettify.js"></script>
-<script type="text/javascript" src="../../../../lib/prettify/lang-scala.js"></script>
-<script type="text/javascript">jQuery(function(){window.prettyPrint && prettyPrint()});</script>
-<script type="text/javascript">jQuery(function(jq){initOldVersionWarnings(jq, '0.0.0+1-7dfbae84-SNAPSHOT', 'https://github.com/johnynek/bosatsu')});</script>
-
-
 </html>

@@ -1,435 +1,525 @@
-<!DOCTYPE html>
-<html class="no-js" lang="en">
-
+<!doctype html>
+<html lang="en">
 <head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bosatsu/Num/Float64 · Bosatsu Documentation</title>
-<meta charset="utf-8"/>
-<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<meta name="description" content='paradox docs'/>
-<link rel="canonical" href="https://github.com/johnynek/bosatsugenerated/core_alpha/Bosatsu/Num/Float64.html"/>
-<link href="https://fonts.googleapis.com/css?family=Roboto:100normal,100italic,300normal,300italic,400normal,400italic,500normal,500italic,700normal,700italic,900normal,900italicc" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="../../../../lib/jquery/jquery.min.js"></script>
-<script type="text/javascript" src="../../../../js/page.js"></script>
-<script type="text/javascript" src="../../../../js/warnOldVersion.js"></script>
-<script type="text/javascript" src="../../../../js/groups.js"></script>
-<script type="text/javascript" src="../../../../js/snippets.js"></script>
-<link rel="stylesheet" type="text/css" href="../../../../lib/foundation/dist/foundation.min.css"/>
-<link rel="stylesheet" type="text/css" href="../../../../css/page.css"/>
-
-<!--
-<link rel="shortcut icon" href="../../../../images/favicon.ico" />
--->
+<meta name="description" content="Learn Bosatsu, build a project and browse the language and core library reference.">
+<link rel="canonical" href="https://johnynek.github.io/bosatsu/generated/core_alpha/Bosatsu/Num/Float64.html">
+<link rel="stylesheet" href="../../../../css/bosatsu.css">
+<script defer src="../../../../lib/prettify/prettify.js"></script>
+<script defer src="../../../../lib/prettify/lang-scala.js"></script>
+<script defer src="../../../../js/bosatsu.js"></script>
+<script defer src="../../../../js/search.js"></script>
 </head>
-
 <body>
-<div class="off-canvas-wrapper">
-<div class="off-canvas-wrapper-inner" data-off-canvas-wrapper>
-
-<div class="off-canvas position-left" id="off-canvas-menu" data-off-canvas>
-<nav class="off-canvas-nav">
-<div class="nav-home">
-<a href="../../../../index.html" >
-<span class="home-icon">⌂</span>Bosatsu Documentation
+<a class="skip" href="#docs">Skip to content</a>
+<header>
+<div class="masthead">
+<a class="brand" href="../../../../index.html">
+<svg width="36" height="32" viewBox="0 0 36 32" fill="currentColor" aria-hidden="true">
+<path d="M18 1Q8 12 18 24Q28 12 18 1Z"/>
+<path d="M2 9Q3 27 18 30Q15 14 2 9M34 9Q33 27 18 30Q21 14 34 9Z"/>
+</svg>
+Bosatsu
 </a>
-<div class="version-number">
-0.0.0+1-7dfbae84*
-</div>
-</div>
-<div class="nav-toc">
-<ul>
-  <li><a href="../../../../design.html" class="page">Bosatsu Design Philosophy and Goals</a></li>
-  <li><a href="../../../../design-docs/index.html" class="page">Design Docs</a></li>
-  <li><a href="../../../../getting_started.html" class="page">Getting started (new repo)</a></li>
-  <li><a href="../../../../writing_bosatsu_5_minutes.html" class="page">Writing Bosatsu in 5 minutes</a></li>
-  <li><a href="../../../../language_guide.html" class="page">Language Guide</a></li>
-  <li><a href="../../../../naming_conventions.html" class="page">Naming Bosatsu APIs</a></li>
-  <li><a href="../../../../recursion.html" class="page">Recursion in Bosatsu</a></li>
-  <li><a href="../../../../generating_json.html" class="page">Generating JSON from Bosatsu Values</a></li>
-  <li><a href="../../../../generating_protobuf.html" class="page">Generating Protobuf from Bosatsu Values</a></li>
-  <li><a href="../../../../debugging_with_eval.html" class="page">Debugging with <code>eval</code></a></li>
-  <li><a href="../../../../debugging_with_show.html" class="page">Inspecting Compiled Output with <code>show</code></a></li>
-  <li><a href="../../../../transpile_python.html" class="page">Compiling to Python</a></li>
-  <li><a href="../../../../files_and_directories.html" class="page">Files and directories in core_alpha 10</a></li>
-  <li><a href="../../../../core_alpha_10.html" class="page">Migrating to core_alpha 10</a></li>
-  <li><a href="../../../../generated/core_alpha/index.html" class="page">Core Alpha API</a></li>
-</ul>
-</div>
-
+<span class="version">Development (main)</span>
+<nav aria-label="Quick links">
+<button id="search-open" type="button" aria-label="Search documentation" aria-haspopup="dialog" aria-keyshortcuts="/" hidden>
+<svg width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+<circle cx="8" cy="8" r="6"/><path d="m13 13 5 5"/>
+</svg>
+<span>Search docs</span><kbd>/</kbd>
+</button>
+<a href="../../../../generated/core_alpha/index.html">Core API</a>
+<a class="github" href="https://github.com/johnynek/bosatsu">GitHub</a>
+<a class="try" href="https://johnynek.github.io/bosatsu/compiler/">Try Bosatsu</a>
 </nav>
-</div>
-
-<div class="off-canvas-content" data-off-canvas-content>
-
-<header class="site-header expanded row">
-<div class="small-12 column">
-<a href="#" class="off-canvas-toggle hide-for-medium" data-toggle="off-canvas-menu"><svg class="svg-icon svg-icon-menu" version="1.1" id="Menu" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="0 0 20 20" enable-background="new 0 0 20 20" xml:space="preserve"> <path class="svg-icon-menu-path" fill="#53CDEC" d="M16.4,9H3.6C3.048,9,3,9.447,3,10c0,0.553,0.048,1,0.6,1H16.4c0.552,0,0.6-0.447,0.6-1C17,9.447,16.952,9,16.4,9z M16.4,13
-H3.6C3.048,13,3,13.447,3,14c0,0.553,0.048,1,0.6,1H16.4c0.552,0,0.6-0.447,0.6-1C17,13.447,16.952,13,16.4,13z M3.6,7H16.4
-C16.952,7,17,6.553,17,6c0-0.553-0.048-1-0.6-1H3.6C3.048,5,3,5.447,3,6C3,6.553,3.048,7,3.6,7z"/></svg>
-</a>
-<div class="title"><a href="../../../../index.html">Bosatsu Documentation</a></div>
-
-<!--
-<a href="https://www.example.com" class="logo show-for-medium">logo</a>
--->
 </div>
 </header>
-
-<div class="expanded row">
-
-<div class="medium-3 large-2 show-for-medium column">
-<nav class="site-nav">
-<div class="nav-home">
-<a href="../../../../index.html" >
-<span class="home-icon">⌂</span>Bosatsu Documentation
-</a>
-<div class="version-number">
-0.0.0+1-7dfbae84*
+<dialog id="search" aria-label="Search documentation">
+<div class="search-box">
+<input type="search" aria-label="Search guides, errors and the Core API" placeholder="Search documentation" autocomplete="off" spellcheck="false" autofocus>
+<button type="button" aria-label="Close search">Esc</button>
 </div>
+<div class="search-examples">
+Try
+<button type="button">pattern matching</button>
+<button type="button">map_List</button>
+<button type="button">unused value</button>
 </div>
-<div class="nav-toc">
+<div role="status"></div>
+<ul aria-label="Search results"></ul>
+<div class="search-keys" aria-hidden="true">
+<kbd>↑</kbd> <kbd>↓</kbd> Navigate
+<kbd>Enter</kbd> Open
+<kbd>Esc</kbd> Close
+</div>
+</dialog>
+<div class="layout">
+<nav class="sections" aria-label="Documentation">
+<details open>
+<summary>Documentation</summary>
 <ul>
-  <li><a href="../../../../design.html" class="page">Bosatsu Design Philosophy and Goals</a></li>
-  <li><a href="../../../../design-docs/index.html" class="page">Design Docs</a></li>
-  <li><a href="../../../../getting_started.html" class="page">Getting started (new repo)</a></li>
-  <li><a href="../../../../writing_bosatsu_5_minutes.html" class="page">Writing Bosatsu in 5 minutes</a></li>
-  <li><a href="../../../../language_guide.html" class="page">Language Guide</a></li>
-  <li><a href="../../../../naming_conventions.html" class="page">Naming Bosatsu APIs</a></li>
-  <li><a href="../../../../recursion.html" class="page">Recursion in Bosatsu</a></li>
-  <li><a href="../../../../generating_json.html" class="page">Generating JSON from Bosatsu Values</a></li>
-  <li><a href="../../../../generating_protobuf.html" class="page">Generating Protobuf from Bosatsu Values</a></li>
-  <li><a href="../../../../debugging_with_eval.html" class="page">Debugging with <code>eval</code></a></li>
-  <li><a href="../../../../debugging_with_show.html" class="page">Inspecting Compiled Output with <code>show</code></a></li>
-  <li><a href="../../../../transpile_python.html" class="page">Compiling to Python</a></li>
-  <li><a href="../../../../files_and_directories.html" class="page">Files and directories in core_alpha 10</a></li>
-  <li><a href="../../../../core_alpha_10.html" class="page">Migrating to core_alpha 10</a></li>
-  <li><a href="../../../../generated/core_alpha/index.html" class="page">Core Alpha API</a></li>
+  <li><a href="../../../../start.html" class="page">Start here</a>
+  <ul>
+    <li><a href="../../../../why_bosatsu.html" class="page">Why Bosatsu?</a></li>
+    <li><a href="../../../../getting_started.html" class="page">Getting started</a></li>
+    <li><a href="../../../../faq.html" class="page">Frequently asked questions</a></li>
+  </ul></li>
+  <li><a href="../../../../learn.html" class="page">Learn</a>
+  <ul>
+    <li><a href="../../../../pythonistas.html" class="page">Bosatsu for Pythonistas</a></li>
+    <li><a href="../../../../already_functional.html" class="page">Already Functional?</a></li>
+    <li><a href="../../../../writing_bosatsu_5_minutes.html" class="page">Writing Bosatsu in 5 minutes</a></li>
+    <li><a href="../../../../language_guide.html" class="page">Language Guide</a>
+    <ul>
+      <li><a href="../../../../language_values.html" class="page">Values and bindings</a></li>
+      <li><a href="../../../../language_functions.html" class="page">Functions and calls</a></li>
+      <li><a href="../../../../language_data.html" class="page">Data types and records</a></li>
+      <li><a href="../../../../language_patterns.html" class="page">Pattern matching</a></li>
+      <li><a href="../../../../language_recursion.html" class="page">Loops and recursion</a></li>
+      <li><a href="../../../../language_packages.html" class="page">Packages</a></li>
+      <li><a href="../../../../language_testing.html" class="page">Tests and effects</a></li>
+      <li><a href="../../../../language_types.html" class="page">Advanced types</a></li>
+    </ul></li>
+    <li><a href="../../../../idiomatic_bosatsu.html" class="page">Idiomatic Bosatsu</a></li>
+    <li><a href="../../../../naming_conventions.html" class="page">Naming Bosatsu APIs</a></li>
+    <li><a href="../../../../recursion.html" class="page">Recursion in Bosatsu</a></li>
+  </ul></li>
+  <li><a href="../../../../projects.html" class="page">Build projects</a>
+  <ul>
+    <li><a href="../../../../library.html" class="page">Build a library</a></li>
+    <li><a href="../../../../dependencies.html" class="page">Use a dependency</a></li>
+    <li><a href="../../../../publishing.html" class="page">Publish on GitHub</a></li>
+    <li><a href="../../../../bazel.html" class="page">Build with Bazel</a></li>
+    <li><a href="../../../../build_tools.html" class="page">Compiler commands for build tools</a></li>
+  </ul></li>
+  <li><a href="../../../../guides.html" class="page">How-to guides</a>
+  <ul>
+    <li><a href="../../../../generating_json.html" class="page">Generating JSON and YAML</a></li>
+    <li><a href="../../../../generating_protobuf.html" class="page">Generating Protobuf from Bosatsu Values</a></li>
+    <li><a href="../../../../debugging_with_eval.html" class="page">Debugging with <code>eval</code></a></li>
+    <li><a href="../../../../files_and_directories.html" class="page">Files and directories in core_alpha 10</a></li>
+    <li><a href="../../../../transpile_python.html" class="page">Compiling to Python</a></li>
+  </ul></li>
+  <li><a href="../../../../reference.html" class="page">Reference</a>
+  <ul>
+    <li><a href="../../../../generated/core_alpha/index.html" class="page">Core Alpha API</a>
+    <ul>
+      <li><a href="../../../../generated/core_alpha/Bosatsu/Predef.html" class="page"><code>Bosatsu/Predef</code></a></li>
+      <li><a href="../../../../generated/core_alpha/Bosatsu/Array.html" class="page"><code>Bosatsu/Array</code></a></li>
+      <li><a href="../../../../generated/core_alpha/Bosatsu/Bytes.html" class="page"><code>Bosatsu/Bytes</code></a></li>
+      <li><a href="../../../../generated/core_alpha/Bosatsu/Char.html" class="page"><code>Bosatsu/Char</code></a></li>
+      <li><a href="../../../../generated/core_alpha/Bosatsu/Dict.html" class="page"><code>Bosatsu/Dict</code></a></li>
+      <li><a href="../../../../generated/core_alpha/Bosatsu/List.html" class="page"><code>Bosatsu/List</code></a></li>
+      <li><a href="../../../../generated/core_alpha/Bosatsu/Num/Float64.html" class="active page"><code>Bosatsu/Num/Float64</code></a></li>
+      <li><a href="../../../../generated/core_alpha/Bosatsu/Num/Int64.html" class="page"><code>Bosatsu/Num/Int64</code></a></li>
+      <li><a href="../../../../generated/core_alpha/Bosatsu/Option.html" class="page"><code>Bosatsu/Option</code></a></li>
+      <li><a href="../../../../generated/core_alpha/Bosatsu/Set.html" class="page"><code>Bosatsu/Set</code></a></li>
+      <li><a href="../../../../generated/core_alpha/Bosatsu/Eval.html" class="page"><code>Bosatsu/Eval</code></a></li>
+      <li><a href="../../../../generated/core_alpha/Bosatsu/Lazy.html" class="page"><code>Bosatsu/Lazy</code></a></li>
+      <li><a href="../../../../generated/core_alpha/Bosatsu/Prog.html" class="page"><code>Bosatsu/Prog</code></a></li>
+      <li><a href="../../../../generated/core_alpha/Bosatsu/Prog/Concurrent.html" class="page"><code>Bosatsu/Prog/Concurrent</code></a></li>
+      <li><a href="../../../../generated/core_alpha/Bosatsu/IO/Error.html" class="page"><code>Bosatsu/IO/Error</code></a></li>
+      <li><a href="../../../../generated/core_alpha/Bosatsu/IO/File.html" class="page"><code>Bosatsu/IO/File</code></a></li>
+      <li><a href="../../../../generated/core_alpha/Bosatsu/IO/Handle.html" class="page"><code>Bosatsu/IO/Handle</code></a></li>
+      <li><a href="../../../../generated/core_alpha/Bosatsu/IO/Path.html" class="page"><code>Bosatsu/IO/Path</code></a></li>
+      <li><a href="../../../../generated/core_alpha/Bosatsu/IO/Process.html" class="page"><code>Bosatsu/IO/Process</code></a></li>
+      <li><a href="../../../../generated/core_alpha/Bosatsu/IO/Random.html" class="page"><code>Bosatsu/IO/Random</code></a></li>
+      <li><a href="../../../../generated/core_alpha/Bosatsu/IO/Std.html" class="page"><code>Bosatsu/IO/Std</code></a></li>
+      <li><a href="../../../../generated/core_alpha/Bosatsu/IO/System.html" class="page"><code>Bosatsu/IO/System</code></a></li>
+      <li><a href="../../../../generated/core_alpha/Bosatsu/IO/Terminal.html" class="page"><code>Bosatsu/IO/Terminal</code></a></li>
+      <li><a href="../../../../generated/core_alpha/Bosatsu/IO/Time.html" class="page"><code>Bosatsu/IO/Time</code></a></li>
+      <li><a href="../../../../generated/core_alpha/Bosatsu/Json.html" class="page"><code>Bosatsu/Json</code></a></li>
+      <li><a href="../../../../generated/core_alpha/Bosatsu/Proto/Wire.html" class="page"><code>Bosatsu/Proto/Wire</code></a></li>
+    </ul></li>
+    <li><a href="../../../../compiler_errors.html" class="page">Common compiler errors</a></li>
+    <li><a href="../../../../cli.html" class="page">Command-line reference</a></li>
+    <li><a href="../../../../project_configuration.html" class="page">Project configuration</a></li>
+    <li><a href="../../../../platforms.html" class="page">Platforms and outputs</a></li>
+    <li><a href="../../../../glossary.html" class="page">Glossary</a></li>
+    <li><a href="../../../../core_alpha_10.html" class="page">Migrating to core_alpha 10</a></li>
+  </ul></li>
+  <li><a href="../../../../contribute.html" class="page">Contribute</a>
+  <ul>
+    <li><a href="../../../../design.html" class="page">Bosatsu Design Philosophy and Goals</a></li>
+    <li><a href="../../../../debugging_with_show.html" class="page">Inspecting Compiled Output with <code>show</code></a></li>
+    <li><a href="../../../../design-docs/index.html" class="page">Design Docs</a>
+    <ul>
+      <li><a href="../../../../design-docs/compiler_leveraging_type_inhabitedness.html" class="page">Compiler Leveraging Type Inhabitedness</a></li>
+      <li><a href="../../../../design-docs/pattern_guards_design.html" class="page">Pattern Guards Design</a></li>
+      <li><a href="../../../../design-docs/issue_1628_pattern_value_reuse_design.html" class="page">Issue 1628: Pattern Value Reuse in <code>TypedExprNormalization</code></a></li>
+      <li><a href="../../../../design-docs/issue_1676_default_values_struct_enum_design.html" class="page">Issue 1676: Default Values in Struct and Enum Constructors</a></li>
+      <li><a href="../../../../design-docs/issue_356_struct_update_syntax_design.html" class="page">Issue 356: Struct Update Syntax (<code>..old</code>)</a></li>
+      <li><a href="../../../../design-docs/well_typed_statement_generator_design.html" class="page">Well-Typed Statement Generator Design</a></li>
+      <li><a href="../../../../design-docs/quantifier-evidence-design.html" class="page">Quantifier Evidence on <code>TypedExpr.Annotation</code></a></li>
+      <li><a href="../../../../design-docs/issue_1718_instantiate_pushdown_unification_plan.html" class="page">Issue 1718: Instantiate/Pushdown Unification Plan</a></li>
+      <li><a href="../../../../design-docs/issue_1727_multi_parameter_group_recursion_design.html" class="page">Issue 1727: Tail-Loop Rewrite for Multi-Parameter-Group Functions</a></li>
+      <li><a href="../../../../design-docs/issue_1732_match_site_struct_scrutinee_elision_design.html" class="page">Issue 1732: Match-Site Struct/Tuple Scrutinee Elision in <code>Matchless</code></a></li>
+      <li><a href="../../../../design-docs/lexicographic_recur_design.html" class="page">Lexicographic <code>recur</code> Tuple Design</a></li>
+      <li><a href="../../../../design-docs/minimal_prog_io_tools_design.html" class="page">Minimal IO Functions for Basic Tools (<code>core_alpha</code> + <code>Prog</code>)</a></li>
+      <li><a href="../../../../design-docs/prog_concurrency_design.html" class="page">Prog Concurrency API Design</a></li>
+      <li><a href="../../../../design-docs/cli_host_io_additions_design.html" class="page">Host IO Additions for CLI Tools: Timeouts, System Info, Randomness, File Metadata and Terminals</a></li>
+      <li><a href="../../../../design-docs/recur_int_decrease_design.html" class="page"><code>recur</code> Type-Directed Decrease Design</a></li>
+    </ul></li>
+  </ul></li>
 </ul>
-</div>
-
+</details>
 </nav>
-</div>
-
-<div class="small-12 medium-9 large-10 column">
-<section class="site-content">
-
-<span id="version-warning"></span>
-
-<div class="page-header row">
-<div class="medium-12 show-for-medium column">
-<div class="nav-breadcrumbs">
+<nav class="outline" aria-label="On this page">
+<details open>
+<summary>On this page</summary>
 <ul>
+  <li><a href="../../../../generated/core_alpha/Bosatsu/Num/Float64.html#bosatsu-num-float64" class="header"><code>Bosatsu/Num/Float64</code></a>
+  <ul>
+    <li><a href="../../../../generated/core_alpha/Bosatsu/Num/Float64.html#index" class="header">Index</a></li>
+    <li><a href="../../../../generated/core_alpha/Bosatsu/Num/Float64.html#values" class="header">Values</a>
+    <ul>
+      <li><a href="../../../../generated/core_alpha/Bosatsu/Num/Float64.html#abs" class="header"><code>abs</code></a></li>
+      <li><a href="../../../../generated/core_alpha/Bosatsu/Num/Float64.html#acos" class="header"><code>acos</code></a></li>
+      <li><a href="../../../../generated/core_alpha/Bosatsu/Num/Float64.html#addf" class="header"><code>addf</code></a></li>
+      <li><a href="../../../../generated/core_alpha/Bosatsu/Num/Float64.html#asin" class="header"><code>asin</code></a></li>
+      <li><a href="../../../../generated/core_alpha/Bosatsu/Num/Float64.html#atan" class="header"><code>atan</code></a></li>
+      <li><a href="../../../../generated/core_alpha/Bosatsu/Num/Float64.html#atan2" class="header"><code>atan2</code></a></li>
+      <li><a href="../../../../generated/core_alpha/Bosatsu/Num/Float64.html#ceil" class="header"><code>ceil</code></a></li>
+      <li><a href="../../../../generated/core_alpha/Bosatsu/Num/Float64.html#cmp-float64" class="header"><code>cmp_Float64</code></a></li>
+      <li><a href="../../../../generated/core_alpha/Bosatsu/Num/Float64.html#copy-sign" class="header"><code>copy_sign</code></a></li>
+      <li><a href="../../../../generated/core_alpha/Bosatsu/Num/Float64.html#cos" class="header"><code>cos</code></a></li>
+      <li><a href="../../../../generated/core_alpha/Bosatsu/Num/Float64.html#cosh" class="header"><code>cosh</code></a></li>
+      <li><a href="../../../../generated/core_alpha/Bosatsu/Num/Float64.html#divf" class="header"><code>divf</code></a></li>
+      <li><a href="../../../../generated/core_alpha/Bosatsu/Num/Float64.html#eq-float64" class="header"><code>eq_Float64</code></a></li>
+      <li><a href="../../../../generated/core_alpha/Bosatsu/Num/Float64.html#exp" class="header"><code>exp</code></a></li>
+      <li><a href="../../../../generated/core_alpha/Bosatsu/Num/Float64.html#float32-bits-to-float64" class="header"><code>float32_bits_to_Float64</code></a></li>
+      <li><a href="../../../../generated/core_alpha/Bosatsu/Num/Float64.html#float64-dict" class="header"><code>float64_Dict</code></a></li>
+      <li><a href="../../../../generated/core_alpha/Bosatsu/Num/Float64.html#float64-set" class="header"><code>float64_Set</code></a></li>
+      <li><a href="../../../../generated/core_alpha/Bosatsu/Num/Float64.html#float64-bits-to-int" class="header"><code>float64_bits_to_Int</code></a></li>
+      <li><a href="../../../../generated/core_alpha/Bosatsu/Num/Float64.html#float64-to-int" class="header"><code>float64_to_Int</code></a></li>
+      <li><a href="../../../../generated/core_alpha/Bosatsu/Num/Float64.html#float64-to-string" class="header"><code>float64_to_String</code></a></li>
+      <li><a href="../../../../generated/core_alpha/Bosatsu/Num/Float64.html#float64-to-float32-bits" class="header"><code>float64_to_float32_bits</code></a></li>
+      <li><a href="../../../../generated/core_alpha/Bosatsu/Num/Float64.html#floor" class="header"><code>floor</code></a></li>
+      <li><a href="../../../../generated/core_alpha/Bosatsu/Num/Float64.html#hypot" class="header"><code>hypot</code></a></li>
+      <li><a href="../../../../generated/core_alpha/Bosatsu/Num/Float64.html#inf" class="header"><code>inf</code></a></li>
+      <li><a href="../../../../generated/core_alpha/Bosatsu/Num/Float64.html#int-bits-to-float64" class="header"><code>int_bits_to_Float64</code></a></li>
+      <li><a href="../../../../generated/core_alpha/Bosatsu/Num/Float64.html#int-to-float64" class="header"><code>int_to_Float64</code></a></li>
+      <li><a href="../../../../generated/core_alpha/Bosatsu/Num/Float64.html#is-finite" class="header"><code>is_finite</code></a></li>
+      <li><a href="../../../../generated/core_alpha/Bosatsu/Num/Float64.html#is-infinite" class="header"><code>is_infinite</code></a></li>
+      <li><a href="../../../../generated/core_alpha/Bosatsu/Num/Float64.html#is-nan" class="header"><code>is_nan</code></a></li>
+      <li><a href="../../../../generated/core_alpha/Bosatsu/Num/Float64.html#log" class="header"><code>log</code></a></li>
+      <li><a href="../../../../generated/core_alpha/Bosatsu/Num/Float64.html#log10" class="header"><code>log10</code></a></li>
+      <li><a href="../../../../generated/core_alpha/Bosatsu/Num/Float64.html#mulf" class="header"><code>mulf</code></a></li>
+      <li><a href="../../../../generated/core_alpha/Bosatsu/Num/Float64.html#neg-inf" class="header"><code>neg_inf</code></a></li>
+      <li><a href="../../../../generated/core_alpha/Bosatsu/Num/Float64.html#operator-" class="header"><code>operator *</code></a></li>
+      <li><a href="../../../../generated/core_alpha/Bosatsu/Num/Float64.html#operator-" class="header"><code>operator +</code></a></li>
+      <li><a href="../../../../generated/core_alpha/Bosatsu/Num/Float64.html#operator-" class="header"><code>operator -</code></a></li>
+      <li><a href="../../../../generated/core_alpha/Bosatsu/Num/Float64.html#operator-" class="header"><code>operator /</code></a></li>
+      <li><a href="../../../../generated/core_alpha/Bosatsu/Num/Float64.html#pow" class="header"><code>pow</code></a></li>
+      <li><a href="../../../../generated/core_alpha/Bosatsu/Num/Float64.html#sin" class="header"><code>sin</code></a></li>
+      <li><a href="../../../../generated/core_alpha/Bosatsu/Num/Float64.html#sinh" class="header"><code>sinh</code></a></li>
+      <li><a href="../../../../generated/core_alpha/Bosatsu/Num/Float64.html#sqrt" class="header"><code>sqrt</code></a></li>
+      <li><a href="../../../../generated/core_alpha/Bosatsu/Num/Float64.html#string-to-float64" class="header"><code>string_to_Float64</code></a></li>
+      <li><a href="../../../../generated/core_alpha/Bosatsu/Num/Float64.html#subf" class="header"><code>subf</code></a></li>
+      <li><a href="../../../../generated/core_alpha/Bosatsu/Num/Float64.html#tan" class="header"><code>tan</code></a></li>
+      <li><a href="../../../../generated/core_alpha/Bosatsu/Num/Float64.html#tanh" class="header"><code>tanh</code></a></li>
+    </ul></li>
+  </ul></li>
+</ul>
+</details>
+</nav>
+<main id="docs" tabindex="-1">
+<nav class="breadcrumbs" aria-label="Breadcrumb"><ul>
   <li><a href="../../../../index.html">Bosatsu Documentation</a></li>
+  <li><a href="../../../../reference.html">Reference</a></li>
   <li><a href="../../../../generated/core_alpha/index.html">Core Alpha API</a></li>
   <li><code>Bosatsu/Num/Float64</code></li>
-</ul>
-</div>
-</div>
-</div>
-
-<div class="page-content row">
-<div class="small-12 large-9 column" id="docs">
+</ul></nav>
+<article>
 <h1><a href="#bosatsu-num-float64" name="bosatsu-num-float64" class="anchor"><span class="anchor-link"></span></a><code>Bosatsu/Num/Float64</code></h1>
 <p>source code: - <a href="https://github.com/johnynek/bosatsu/blob/main/test_workspace/Float64.bosatsu"><code>test_workspace/Float64.bosatsu</code></a></p>
 <h2><a href="#index" name="index" class="anchor"><span class="anchor-link"></span></a>Index</h2>
 <ul>
-  <li>Values: <a href="#value-abs"><code>abs</code></a>, <a href="#value-acos"><code>acos</code></a>, <a href="#value-addf"><code>addf</code></a>, <a href="#value-asin"><code>asin</code></a>, <a href="#value-atan"><code>atan</code></a>, <a href="#value-atan2"><code>atan2</code></a>, <a href="#value-ceil"><code>ceil</code></a>, <a href="#value-cmp-float64"><code>cmp_Float64</code></a>, <a href="#value-copy-sign"><code>copy_sign</code></a>, <a href="#value-cos"><code>cos</code></a>, <a href="#value-cosh"><code>cosh</code></a>, <a href="#value-divf"><code>divf</code></a>, <a href="#value-eq-float64"><code>eq_Float64</code></a>, <a href="#value-exp"><code>exp</code></a>, <a href="#value-float32-bits-to-float64"><code>float32_bits_to_Float64</code></a>, <a href="#value-float64-bits-to-int"><code>float64_bits_to_Int</code></a>, <a href="#value-float64-to-int"><code>float64_to_Int</code></a>, <a href="#value-float64-to-string"><code>float64_to_String</code></a>, <a href="#value-float64-to-float32-bits"><code>float64_to_float32_bits</code></a>, <a href="#value-floor"><code>floor</code></a>, <a href="#value-hypot"><code>hypot</code></a>, <a href="#value-inf"><code>inf</code></a>, <a href="#value-int-bits-to-float64"><code>int_bits_to_Float64</code></a>, <a href="#value-int-to-float64"><code>int_to_Float64</code></a>, <a href="#value-is-finite"><code>is_finite</code></a>, <a href="#value-is-infinite"><code>is_infinite</code></a>, <a href="#value-is-nan"><code>is_nan</code></a>, <a href="#value-log"><code>log</code></a>, <a href="#value-log10"><code>log10</code></a>, <a href="#value-mulf"><code>mulf</code></a>, <a href="#value-neg-inf"><code>neg_inf</code></a>, <a href="#value-operator"><code>operator *</code></a>, <a href="#value-operator"><code>operator +</code></a>, <a href="#value-operator"><code>operator -</code></a>, <a href="#value-operator"><code>operator /</code></a>, <a href="#value-pow"><code>pow</code></a>, <a href="#value-sin"><code>sin</code></a>, <a href="#value-sinh"><code>sinh</code></a>, <a href="#value-sqrt"><code>sqrt</code></a>, <a href="#value-string-to-float64"><code>string_to_Float64</code></a>, <a href="#value-subf"><code>subf</code></a>, <a href="#value-tan"><code>tan</code></a>, <a href="#value-tanh"><code>tanh</code></a></li>
+  <li>Values: <a href="#value-abs"><code>abs</code></a>, <a href="#value-acos"><code>acos</code></a>, <a href="#value-addf"><code>addf</code></a>, <a href="#value-asin"><code>asin</code></a>, <a href="#value-atan"><code>atan</code></a>, <a href="#value-atan2"><code>atan2</code></a>, <a href="#value-ceil"><code>ceil</code></a>, <a href="#value-cmp-float64"><code>cmp_Float64</code></a>, <a href="#value-copy-sign"><code>copy_sign</code></a>, <a href="#value-cos"><code>cos</code></a>, <a href="#value-cosh"><code>cosh</code></a>, <a href="#value-divf"><code>divf</code></a>, <a href="#value-eq-float64"><code>eq_Float64</code></a>, <a href="#value-exp"><code>exp</code></a>, <a href="#value-float32-bits-to-float64"><code>float32_bits_to_Float64</code></a>, <a href="#value-float64-dict"><code>float64_Dict</code></a>, <a href="#value-float64-set"><code>float64_Set</code></a>, <a href="#value-float64-bits-to-int"><code>float64_bits_to_Int</code></a>, <a href="#value-float64-to-int"><code>float64_to_Int</code></a>, <a href="#value-float64-to-string"><code>float64_to_String</code></a>, <a href="#value-float64-to-float32-bits"><code>float64_to_float32_bits</code></a>, <a href="#value-floor"><code>floor</code></a>, <a href="#value-hypot"><code>hypot</code></a>, <a href="#value-inf"><code>inf</code></a>, <a href="#value-int-bits-to-float64"><code>int_bits_to_Float64</code></a>, <a href="#value-int-to-float64"><code>int_to_Float64</code></a>, <a href="#value-is-finite"><code>is_finite</code></a>, <a href="#value-is-infinite"><code>is_infinite</code></a>, <a href="#value-is-nan"><code>is_nan</code></a>, <a href="#value-log"><code>log</code></a>, <a href="#value-log10"><code>log10</code></a>, <a href="#value-mulf"><code>mulf</code></a>, <a href="#value-neg-inf"><code>neg_inf</code></a>, <a href="#value-operator-2a"><code>operator *</code></a>, <a href="#value-operator-2b"><code>operator +</code></a>, <a href="#value-operator-2d"><code>operator -</code></a>, <a href="#value-operator-2f"><code>operator /</code></a>, <a href="#value-pow"><code>pow</code></a>, <a href="#value-sin"><code>sin</code></a>, <a href="#value-sinh"><code>sinh</code></a>, <a href="#value-sqrt"><code>sqrt</code></a>, <a href="#value-string-to-float64"><code>string_to_Float64</code></a>, <a href="#value-subf"><code>subf</code></a>, <a href="#value-tan"><code>tan</code></a>, <a href="#value-tanh"><code>tanh</code></a></li>
 </ul>
 <h2><a href="#values" name="values" class="anchor"><span class="anchor-link"></span></a>Values</h2>
 <a id="value-abs"></a>
 <h3><a href="#abs" name="abs" class="anchor"><span class="anchor-link"></span></a><code>abs</code></h3>
+<p>Returns the absolute value of <code>x</code>: <code>x</code> with its sign removed. <code>abs(-0.0)</code> is <code>0.0</code>, <code>abs(-∞)</code> is <code>∞</code> and <code>abs(.NaN)</code> is <code>.NaN</code>.</p>
 <p>references: <a href="../Predef.html#type-float64"><code>Float64</code></a></p>
 <pre class="prettyprint"><code class="language-bosatsu">def abs(x: Float64) -&gt; Float64
 </code></pre>
 <a id="value-acos"></a>
 <h3><a href="#acos" name="acos" class="anchor"><span class="anchor-link"></span></a><code>acos</code></h3>
+<p>Returns the arc cosine of <code>x</code>: the angle in radians, from 0 through π, whose cosine is <code>x</code>. Returns <code>.NaN</code> if <code>x</code> is less than -1 or greater than 1.</p>
 <p>references: <a href="../Predef.html#type-float64"><code>Float64</code></a></p>
 <pre class="prettyprint"><code class="language-bosatsu">def acos(x: Float64) -&gt; Float64
 </code></pre>
 <a id="value-addf"></a>
 <h3><a href="#addf" name="addf" class="anchor"><span class="anchor-link"></span></a><code>addf</code></h3>
+<p>Returns the floating-point sum of <code>a</code> and <code>b</code>, rounded to the nearest <code>Float64</code>. This is <code>addf</code> from Predef.</p>
 <p>references: <a href="../Predef.html#type-float64"><code>Float64</code></a></p>
 <pre class="prettyprint"><code class="language-bosatsu">def addf(a: Float64, b: Float64) -&gt; Float64
 </code></pre>
 <a id="value-asin"></a>
 <h3><a href="#asin" name="asin" class="anchor"><span class="anchor-link"></span></a><code>asin</code></h3>
+<p>Returns the arc sine of <code>x</code>: the angle in radians, from -π/2 through π/2, whose sine is <code>x</code>. Returns <code>.NaN</code> if <code>x</code> is less than -1 or greater than 1.</p>
 <p>references: <a href="../Predef.html#type-float64"><code>Float64</code></a></p>
 <pre class="prettyprint"><code class="language-bosatsu">def asin(x: Float64) -&gt; Float64
 </code></pre>
 <a id="value-atan"></a>
 <h3><a href="#atan" name="atan" class="anchor"><span class="anchor-link"></span></a><code>atan</code></h3>
+<p>Returns the arc tangent of <code>x</code>: the angle in radians, from -π/2 through π/2, whose tangent is <code>x</code>. Use <code>atan2</code> to get the angle of a point.</p>
 <p>references: <a href="../Predef.html#type-float64"><code>Float64</code></a></p>
 <pre class="prettyprint"><code class="language-bosatsu">def atan(x: Float64) -&gt; Float64
 </code></pre>
 <a id="value-atan2"></a>
 <h3><a href="#atan2" name="atan2" class="anchor"><span class="anchor-link"></span></a><code>atan2</code></h3>
+<p>Returns the angle in radians, from -π through π, between the positive x axis and the point <code>(x, y)</code>. Note that <code>y</code> is the first argument. The signs of <code>y</code> and <code>x</code> select the quadrant, so <code>atan2(1.0, 1.0)</code> is π/4 and <code>atan2(-1.0, -1.0)</code> is -3π/4.</p>
 <p>references: <a href="../Predef.html#type-float64"><code>Float64</code></a></p>
 <pre class="prettyprint"><code class="language-bosatsu">def atan2(y: Float64, x: Float64) -&gt; Float64
 </code></pre>
 <a id="value-ceil"></a>
 <h3><a href="#ceil" name="ceil" class="anchor"><span class="anchor-link"></span></a><code>ceil</code></h3>
+<p>Returns the smallest integer that is not less than <code>x</code>, as a <code>Float64</code>: <code>ceil(1.2)</code> is <code>2.0</code> and <code>ceil(-1.2)</code> is <code>-1.0</code>. NaN and the infinities are returned unchanged.</p>
 <p>references: <a href="../Predef.html#type-float64"><code>Float64</code></a></p>
 <pre class="prettyprint"><code class="language-bosatsu">def ceil(x: Float64) -&gt; Float64
 </code></pre>
 <a id="value-cmp-float64"></a>
 <h3><a href="#cmp-float64" name="cmp-float64" class="anchor"><span class="anchor-link"></span></a><code>cmp_Float64</code></h3>
+<p>Compares <code>a</code> with <code>b</code> in a total order, so it can sort values and order a <code>Dict</code>. All NaN values are equal and come before every other value, and <code>-0.0</code> equals <code>0.0</code>. This is <code>cmp_Float64</code> from Predef.</p>
 <p>references: <a href="../Predef.html#type-comparison"><code>Comparison</code></a>, <a href="../Predef.html#type-float64"><code>Float64</code></a></p>
 <pre class="prettyprint"><code class="language-bosatsu">def cmp_Float64(a: Float64, b: Float64) -&gt; Comparison
 </code></pre>
 <a id="value-copy-sign"></a>
 <h3><a href="#copy-sign" name="copy-sign" class="anchor"><span class="anchor-link"></span></a><code>copy_sign</code></h3>
+<p>Returns a number with the magnitude of <code>x</code> and the sign of <code>sign</code>. The sign of a zero counts, so <code>copy_sign(3.0, -0.0)</code> is <code>-3.0</code>.</p>
 <p>references: <a href="../Predef.html#type-float64"><code>Float64</code></a></p>
 <pre class="prettyprint"><code class="language-bosatsu">def copy_sign(x: Float64, sign: Float64) -&gt; Float64
 </code></pre>
 <a id="value-cos"></a>
 <h3><a href="#cos" name="cos" class="anchor"><span class="anchor-link"></span></a><code>cos</code></h3>
+<p>Returns the cosine of the angle <code>x</code>, which is in radians. The result is from -1 through 1, or <code>.NaN</code> if <code>x</code> is NaN or an infinity.</p>
 <p>references: <a href="../Predef.html#type-float64"><code>Float64</code></a></p>
 <pre class="prettyprint"><code class="language-bosatsu">def cos(x: Float64) -&gt; Float64
 </code></pre>
 <a id="value-cosh"></a>
 <h3><a href="#cosh" name="cosh" class="anchor"><span class="anchor-link"></span></a><code>cosh</code></h3>
+<p>Returns the hyperbolic cosine of <code>x</code>, which is <code>(exp(x) + exp(-x)) / 2</code>. The result is at least 1, or <code>.NaN</code> if <code>x</code> is NaN. It is <code>∞</code> if the exact result is too large for a <code>Float64</code>.</p>
 <p>references: <a href="../Predef.html#type-float64"><code>Float64</code></a></p>
 <pre class="prettyprint"><code class="language-bosatsu">def cosh(x: Float64) -&gt; Float64
 </code></pre>
 <a id="value-divf"></a>
 <h3><a href="#divf" name="divf" class="anchor"><span class="anchor-link"></span></a><code>divf</code></h3>
+<p>Returns <code>a</code> divided by <code>b</code> in floating point, rounded to the nearest <code>Float64</code>. Dividing by <code>0.0</code> gives <code>∞</code>, <code>-∞</code> or <code>.NaN</code>, as IEEE 754 requires. This is <code>divf</code> from Predef.</p>
 <p>references: <a href="../Predef.html#type-float64"><code>Float64</code></a></p>
 <pre class="prettyprint"><code class="language-bosatsu">def divf(a: Float64, b: Float64) -&gt; Float64
 </code></pre>
 <a id="value-eq-float64"></a>
 <h3><a href="#eq-float64" name="eq-float64" class="anchor"><span class="anchor-link"></span></a><code>eq_Float64</code></h3>
+<p>Returns <code>True</code> if <code>a</code> and <code>b</code> are equal in the order of <code>cmp_Float64</code>. So <code>-0.0</code> equals <code>0.0</code>, and unlike in IEEE 754 all NaN values are equal. This is <code>eq_Float64</code> from Predef.</p>
 <p>references: <a href="../Predef.html#type-bool"><code>Bool</code></a>, <a href="../Predef.html#type-float64"><code>Float64</code></a></p>
 <pre class="prettyprint"><code class="language-bosatsu">def eq_Float64(a: Float64, b: Float64) -&gt; Bool
 </code></pre>
 <a id="value-exp"></a>
 <h3><a href="#exp" name="exp" class="anchor"><span class="anchor-link"></span></a><code>exp</code></h3>
+<p>Returns e to the power <code>x</code>. The result is never negative. It is <code>∞</code> if the exact result is too large for a <code>Float64</code> and <code>0.0</code> if it is too small.</p>
 <p>references: <a href="../Predef.html#type-float64"><code>Float64</code></a></p>
 <pre class="prettyprint"><code class="language-bosatsu">def exp(x: Float64) -&gt; Float64
 </code></pre>
 <a id="value-float32-bits-to-float64"></a>
 <h3><a href="#float32-bits-to-float64" name="float32-bits-to-float64" class="anchor"><span class="anchor-link"></span></a><code>float32_bits_to_Float64</code></h3>
+<p>Returns the number whose IEEE 754 binary32 form is the low 32 bits of <code>x</code>. Higher bits of <code>x</code> are ignored. Every binary32 number is also a <code>Float64</code>, so nothing is rounded. The result does not depend on the byte order of the machine.</p>
 <p>references: <a href="../Predef.html#type-float64"><code>Float64</code></a>, <a href="../Predef.html#type-int"><code>Int</code></a></p>
 <pre class="prettyprint"><code class="language-bosatsu">def float32_bits_to_Float64(x: Int) -&gt; Float64
 </code></pre>
+<a id="value-float64-dict"></a>
+<h3><a href="#float64-dict" name="float64-dict" class="anchor"><span class="anchor-link"></span></a><code>float64_Dict</code></h3>
+<p>An empty dictionary with <code>Float64</code> keys, ordered by <code>cmp_Float64</code>. All NaN values are one key, and so are <code>-0.0</code> and <code>0.0</code>.</p>
+<p>references: <a href="../Predef.html#type-dict"><code>Dict</code></a>, <a href="../Predef.html#type-float64"><code>Float64</code></a></p>
+<pre class="prettyprint"><code class="language-bosatsu">float64_Dict: forall a: *. Dict[Float64, a]
+</code></pre>
+<a id="value-float64-set"></a>
+<h3><a href="#float64-set" name="float64-set" class="anchor"><span class="anchor-link"></span></a><code>float64_Set</code></h3>
+<p>An empty set of <code>Float64</code> items, ordered by <code>cmp_Float64</code>. All NaN values are one item, and so are <code>-0.0</code> and <code>0.0</code>.</p>
+<p>references: <a href="../Predef.html#type-float64"><code>Float64</code></a>, <a href="../Predef.html#type-set"><code>Set</code></a></p>
+<pre class="prettyprint"><code class="language-bosatsu">float64_Set: Set[Float64]
+</code></pre>
 <a id="value-float64-bits-to-int"></a>
 <h3><a href="#float64-bits-to-int" name="float64-bits-to-int" class="anchor"><span class="anchor-link"></span></a><code>float64_bits_to_Int</code></h3>
-<p>These functions convert between Float64 values and IEEE754 bit patterns in Int. Endianness is handled when bytes are written/read in wire codecs; these are pure bit-pattern conversions and are stable across machine endianness.</p>
+<p>Returns the 64 bits of the IEEE 754 binary64 form of <code>x</code> as an unsigned number, from 0 through 2^64 - 1. Bit 63, the highest, is the sign. <code>int_bits_to_Float64</code> converts back.</p>
+<p>This is about bits and not about bytes, so the result does not depend on the byte order of the machine. <code>float64_bits_to_Int64</code> in <code>Bosatsu/Num/Int64</code> returns the same bits as an <code>Int64</code>.</p>
 <p>references: <a href="../Predef.html#type-float64"><code>Float64</code></a>, <a href="../Predef.html#type-int"><code>Int</code></a></p>
 <pre class="prettyprint"><code class="language-bosatsu">def float64_bits_to_Int(x: Float64) -&gt; Int
 </code></pre>
 <a id="value-float64-to-int"></a>
 <h3><a href="#float64-to-int" name="float64-to-int" class="anchor"><span class="anchor-link"></span></a><code>float64_to_Int</code></h3>
+<p>Returns <code>Some</code> of the integer nearest to <code>f</code>, or <code>None</code> if <code>f</code> is NaN or an infinity. A tie goes to the even integer: 2.5 gives 2 and 3.5 gives 4. To round down or up, apply <code>floor</code> or <code>ceil</code> first.</p>
 <p>references: <a href="../Predef.html#type-float64"><code>Float64</code></a>, <a href="../Predef.html#type-int"><code>Int</code></a>, <a href="../Predef.html#type-option"><code>Option</code></a></p>
 <pre class="prettyprint"><code class="language-bosatsu">def float64_to_Int(f: Float64) -&gt; Option[Int]
 </code></pre>
 <a id="value-float64-to-string"></a>
 <h3><a href="#float64-to-string" name="float64-to-string" class="anchor"><span class="anchor-link"></span></a><code>float64_to_String</code></h3>
+<p>Returns <code>x</code> as decimal text. <code>string_to_Float64</code> turns the text back into the same number.</p>
+<p>A finite number always has a decimal point or an exponent, so <code>1.0</code> never prints as <code>1</code>. The number of digits can differ between backends, so do not compare the text to test for equality. The infinities print as <code>∞</code> and <code>-∞</code>. NaN prints as <code>NaN:0x</code> and the 16 hex digits of its bits.</p>
 <p>references: <a href="../Predef.html#type-float64"><code>Float64</code></a>, <a href="../Predef.html#type-string"><code>String</code></a></p>
 <pre class="prettyprint"><code class="language-bosatsu">def float64_to_String(x: Float64) -&gt; String
 </code></pre>
 <a id="value-float64-to-float32-bits"></a>
 <h3><a href="#float64-to-float32-bits" name="float64-to-float32-bits" class="anchor"><span class="anchor-link"></span></a><code>float64_to_float32_bits</code></h3>
+<p>Rounds <code>x</code> to the nearest binary32 number and returns the 32 bits of its IEEE 754 form as an unsigned number, from 0 through 2^32 - 1. A finite <code>x</code> too large for binary32 rounds to the infinity of the same sign. The result does not depend on the byte order of the machine.</p>
 <p>references: <a href="../Predef.html#type-float64"><code>Float64</code></a>, <a href="../Predef.html#type-int"><code>Int</code></a></p>
 <pre class="prettyprint"><code class="language-bosatsu">def float64_to_float32_bits(x: Float64) -&gt; Int
 </code></pre>
 <a id="value-floor"></a>
 <h3><a href="#floor" name="floor" class="anchor"><span class="anchor-link"></span></a><code>floor</code></h3>
+<p>Returns the largest integer that is not greater than <code>x</code>, as a <code>Float64</code>: <code>floor(1.8)</code> is <code>1.0</code> and <code>floor(-1.2)</code> is <code>-2.0</code>. NaN and the infinities are returned unchanged.</p>
 <p>references: <a href="../Predef.html#type-float64"><code>Float64</code></a></p>
 <pre class="prettyprint"><code class="language-bosatsu">def floor(x: Float64) -&gt; Float64
 </code></pre>
 <a id="value-hypot"></a>
 <h3><a href="#hypot" name="hypot" class="anchor"><span class="anchor-link"></span></a><code>hypot</code></h3>
+<p>Returns the square root of <code>x * x + y * y</code>, which is the length of the vector <code>(x, y)</code>. It avoids the overflow that computing the squares could cause. The result is never negative, and it is <code>∞</code> if either argument is an infinity, even if the other is NaN.</p>
 <p>references: <a href="../Predef.html#type-float64"><code>Float64</code></a></p>
 <pre class="prettyprint"><code class="language-bosatsu">def hypot(x: Float64, y: Float64) -&gt; Float64
 </code></pre>
 <a id="value-inf"></a>
 <h3><a href="#inf" name="inf" class="anchor"><span class="anchor-link"></span></a><code>inf</code></h3>
+<p>Positive infinity, which is also written <code>∞</code>. It is greater than every other <code>Float64</code>.</p>
 <p>references: <a href="../Predef.html#type-float64"><code>Float64</code></a></p>
 <pre class="prettyprint"><code class="language-bosatsu">inf: Float64
 </code></pre>
 <a id="value-int-bits-to-float64"></a>
 <h3><a href="#int-bits-to-float64" name="int-bits-to-float64" class="anchor"><span class="anchor-link"></span></a><code>int_bits_to_Float64</code></h3>
+<p>Returns the number whose IEEE 754 binary64 form is the low 64 bits of <code>int</code>. Higher bits are ignored. It is the inverse of <code>float64_bits_to_Int</code>, except that a platform may change the bits of a NaN.</p>
 <p>references: <a href="../Predef.html#type-float64"><code>Float64</code></a>, <a href="../Predef.html#type-int"><code>Int</code></a></p>
 <pre class="prettyprint"><code class="language-bosatsu">def int_bits_to_Float64(int: Int) -&gt; Float64
 </code></pre>
 <a id="value-int-to-float64"></a>
 <h3><a href="#int-to-float64" name="int-to-float64" class="anchor"><span class="anchor-link"></span></a><code>int_to_Float64</code></h3>
+<p>Returns the <code>Float64</code> nearest to <code>i</code>, with ties going to the one whose last bit is 0. It is exact if the absolute value of <code>i</code> is at most 2^53. An <code>i</code> too large for a <code>Float64</code> gives <code>∞</code> or <code>-∞</code>.</p>
 <p>references: <a href="../Predef.html#type-float64"><code>Float64</code></a>, <a href="../Predef.html#type-int"><code>Int</code></a></p>
 <pre class="prettyprint"><code class="language-bosatsu">def int_to_Float64(i: Int) -&gt; Float64
 </code></pre>
 <a id="value-is-finite"></a>
 <h3><a href="#is-finite" name="is-finite" class="anchor"><span class="anchor-link"></span></a><code>is_finite</code></h3>
+<p>Returns <code>True</code> if <code>x</code> is neither NaN nor an infinity.</p>
 <p>references: <a href="../Predef.html#type-bool"><code>Bool</code></a>, <a href="../Predef.html#type-float64"><code>Float64</code></a></p>
 <pre class="prettyprint"><code class="language-bosatsu">def is_finite(x: Float64) -&gt; Bool
 </code></pre>
 <a id="value-is-infinite"></a>
 <h3><a href="#is-infinite" name="is-infinite" class="anchor"><span class="anchor-link"></span></a><code>is_infinite</code></h3>
+<p>Returns <code>True</code> if <code>x</code> is <code>∞</code> or <code>-∞</code>.</p>
 <p>references: <a href="../Predef.html#type-bool"><code>Bool</code></a>, <a href="../Predef.html#type-float64"><code>Float64</code></a></p>
 <pre class="prettyprint"><code class="language-bosatsu">def is_infinite(x: Float64) -&gt; Bool
 </code></pre>
 <a id="value-is-nan"></a>
 <h3><a href="#is-nan" name="is-nan" class="anchor"><span class="anchor-link"></span></a><code>is_nan</code></h3>
+<p>Returns <code>True</code> if <code>x</code> is not-a-number. <code>eq_Float64(x, .NaN)</code> returns the same.</p>
 <p>references: <a href="../Predef.html#type-bool"><code>Bool</code></a>, <a href="../Predef.html#type-float64"><code>Float64</code></a></p>
 <pre class="prettyprint"><code class="language-bosatsu">def is_nan(x: Float64) -&gt; Bool
 </code></pre>
 <a id="value-log"></a>
 <h3><a href="#log" name="log" class="anchor"><span class="anchor-link"></span></a><code>log</code></h3>
+<p>Returns the natural logarithm of <code>x</code>. Returns <code>-∞</code> if <code>x</code> is zero and <code>.NaN</code> if <code>x</code> is negative.</p>
 <p>references: <a href="../Predef.html#type-float64"><code>Float64</code></a></p>
 <pre class="prettyprint"><code class="language-bosatsu">def log(x: Float64) -&gt; Float64
 </code></pre>
 <a id="value-log10"></a>
 <h3><a href="#log10" name="log10" class="anchor"><span class="anchor-link"></span></a><code>log10</code></h3>
+<p>Returns the base-10 logarithm of <code>x</code>. Returns <code>-∞</code> if <code>x</code> is zero and <code>.NaN</code> if <code>x</code> is negative.</p>
 <p>references: <a href="../Predef.html#type-float64"><code>Float64</code></a></p>
 <pre class="prettyprint"><code class="language-bosatsu">def log10(x: Float64) -&gt; Float64
 </code></pre>
 <a id="value-mulf"></a>
 <h3><a href="#mulf" name="mulf" class="anchor"><span class="anchor-link"></span></a><code>mulf</code></h3>
+<p>Returns the floating-point product of <code>a</code> and <code>b</code>, rounded to the nearest <code>Float64</code>. This is <code>mulf</code> from Predef.</p>
 <p>references: <a href="../Predef.html#type-float64"><code>Float64</code></a></p>
 <pre class="prettyprint"><code class="language-bosatsu">def mulf(a: Float64, b: Float64) -&gt; Float64
 </code></pre>
 <a id="value-neg-inf"></a>
 <h3><a href="#neg-inf" name="neg-inf" class="anchor"><span class="anchor-link"></span></a><code>neg_inf</code></h3>
+<p>Negative infinity, which is also written <code>-∞</code>. It is less than every other <code>Float64</code> except NaN, which <code>cmp_Float64</code> puts first.</p>
 <p>references: <a href="../Predef.html#type-float64"><code>Float64</code></a></p>
 <pre class="prettyprint"><code class="language-bosatsu">neg_inf: Float64
 </code></pre>
-<a id="value-operator"></a>
+<a id="value-operator-2a"></a>
 <h3><a href="#operator-" name="operator-" class="anchor"><span class="anchor-link"></span></a><code>operator *</code></h3>
+<p>Returns <code>mulf(a, b)</code>.</p>
 <p>references: <a href="../Predef.html#type-float64"><code>Float64</code></a></p>
 <pre class="prettyprint"><code class="language-bosatsu">def operator *(a: Float64, b: Float64) -&gt; Float64
 </code></pre>
-<a id="value-operator"></a>
+<a id="value-operator-2b"></a>
 <h3><a href="#operator-" name="operator-" class="anchor"><span class="anchor-link"></span></a><code>operator +</code></h3>
+<p>Returns <code>addf(a, b)</code>.</p>
 <p>references: <a href="../Predef.html#type-float64"><code>Float64</code></a></p>
 <pre class="prettyprint"><code class="language-bosatsu">def operator +(a: Float64, b: Float64) -&gt; Float64
 </code></pre>
-<a id="value-operator"></a>
+<a id="value-operator-2d"></a>
 <h3><a href="#operator-" name="operator-" class="anchor"><span class="anchor-link"></span></a><code>operator -</code></h3>
+<p>Returns <code>subf(a, b)</code>.</p>
 <p>references: <a href="../Predef.html#type-float64"><code>Float64</code></a></p>
 <pre class="prettyprint"><code class="language-bosatsu">def operator -(a: Float64, b: Float64) -&gt; Float64
 </code></pre>
-<a id="value-operator"></a>
+<a id="value-operator-2f"></a>
 <h3><a href="#operator-" name="operator-" class="anchor"><span class="anchor-link"></span></a><code>operator /</code></h3>
+<p>Returns <code>divf(a, b)</code>.</p>
 <p>references: <a href="../Predef.html#type-float64"><code>Float64</code></a></p>
 <pre class="prettyprint"><code class="language-bosatsu">def operator /(a: Float64, b: Float64) -&gt; Float64
 </code></pre>
 <a id="value-pow"></a>
 <h3><a href="#pow" name="pow" class="anchor"><span class="anchor-link"></span></a><code>pow</code></h3>
-<p>pow follows C99 (IEEE 754) on every backend: pow(1.0, y) is 1.0 for every y, .NaN and ±∞ included, pow(-1.0, ±∞) is 1.0, and pow(x, 0.0) is 1.0 for every x.</p>
+<p>Returns <code>x</code> to the power <code>y</code>. A negative finite <code>x</code> with a finite <code>y</code> that is not an integer gives <code>.NaN</code>.</p>
+<p>It follows C99 (IEEE 754) on every backend: <code>pow(1.0, y)</code> is <code>1.0</code> for every <code>y</code>, <code>.NaN</code> and <code>±∞</code> included, <code>pow(-1.0, ±∞)</code> is <code>1.0</code>, and <code>pow(x, 0.0)</code> is <code>1.0</code> for every <code>x</code>.</p>
 <p>references: <a href="../Predef.html#type-float64"><code>Float64</code></a></p>
 <pre class="prettyprint"><code class="language-bosatsu">def pow(x: Float64, y: Float64) -&gt; Float64
 </code></pre>
 <a id="value-sin"></a>
 <h3><a href="#sin" name="sin" class="anchor"><span class="anchor-link"></span></a><code>sin</code></h3>
+<p>Returns the sine of the angle <code>x</code>, which is in radians. The result is from -1 through 1, or <code>.NaN</code> if <code>x</code> is NaN or an infinity.</p>
 <p>references: <a href="../Predef.html#type-float64"><code>Float64</code></a></p>
 <pre class="prettyprint"><code class="language-bosatsu">def sin(x: Float64) -&gt; Float64
 </code></pre>
 <a id="value-sinh"></a>
 <h3><a href="#sinh" name="sinh" class="anchor"><span class="anchor-link"></span></a><code>sinh</code></h3>
+<p>Returns the hyperbolic sine of <code>x</code>, which is <code>(exp(x) - exp(-x)) / 2</code>. It is an infinity if the exact result is too large for a <code>Float64</code>.</p>
 <p>references: <a href="../Predef.html#type-float64"><code>Float64</code></a></p>
 <pre class="prettyprint"><code class="language-bosatsu">def sinh(x: Float64) -&gt; Float64
 </code></pre>
 <a id="value-sqrt"></a>
 <h3><a href="#sqrt" name="sqrt" class="anchor"><span class="anchor-link"></span></a><code>sqrt</code></h3>
+<p>Returns the square root of <code>x</code>, rounded to the nearest <code>Float64</code>. Returns <code>.NaN</code> if <code>x</code> is less than zero.</p>
 <p>references: <a href="../Predef.html#type-float64"><code>Float64</code></a></p>
 <pre class="prettyprint"><code class="language-bosatsu">def sqrt(x: Float64) -&gt; Float64
 </code></pre>
 <a id="value-string-to-float64"></a>
 <h3><a href="#string-to-float64" name="string-to-float64" class="anchor"><span class="anchor-link"></span></a><code>string_to_Float64</code></h3>
+<p>Reads all of <code>s</code> as a decimal number, such as <code>&quot;12&quot;</code>, <code>&quot;-1.5&quot;</code> or <code>&quot;6.02e23&quot;</code>. Returns <code>Some</code> of the nearest <code>Float64</code>, or <code>None</code> if <code>s</code> is not a number. A number too large for a <code>Float64</code> gives an infinity.</p>
+<p>An underscore between digits is ignored, as in a literal. It also reads everything <code>float64_to_String</code> returns, and <code>NaN</code>, <code>.NaN</code>, <code>Infinity</code> and <code>∞</code>. Whether it accepts spaces around the number or other host spellings depends on the backend.</p>
 <p>references: <a href="../Predef.html#type-float64"><code>Float64</code></a>, <a href="../Predef.html#type-option"><code>Option</code></a>, <a href="../Predef.html#type-string"><code>String</code></a></p>
 <pre class="prettyprint"><code class="language-bosatsu">def string_to_Float64(s: String) -&gt; Option[Float64]
 </code></pre>
 <a id="value-subf"></a>
 <h3><a href="#subf" name="subf" class="anchor"><span class="anchor-link"></span></a><code>subf</code></h3>
+<p>Returns <code>a</code> minus <code>b</code> in floating point, rounded to the nearest <code>Float64</code>. This is <code>subf</code> from Predef.</p>
 <p>references: <a href="../Predef.html#type-float64"><code>Float64</code></a></p>
 <pre class="prettyprint"><code class="language-bosatsu">def subf(a: Float64, b: Float64) -&gt; Float64
 </code></pre>
 <a id="value-tan"></a>
 <h3><a href="#tan" name="tan" class="anchor"><span class="anchor-link"></span></a><code>tan</code></h3>
+<p>Returns the tangent of the angle <code>x</code>, which is in radians. Returns <code>.NaN</code> if <code>x</code> is NaN or an infinity.</p>
 <p>references: <a href="../Predef.html#type-float64"><code>Float64</code></a></p>
 <pre class="prettyprint"><code class="language-bosatsu">def tan(x: Float64) -&gt; Float64
 </code></pre>
 <a id="value-tanh"></a>
 <h3><a href="#tanh" name="tanh" class="anchor"><span class="anchor-link"></span></a><code>tanh</code></h3>
+<p>Returns the hyperbolic tangent of <code>x</code>, which is <code>sinh(x) / cosh(x)</code>. The result is from -1 through 1, or <code>.NaN</code> if <code>x</code> is NaN.</p>
 <p>references: <a href="../Predef.html#type-float64"><code>Float64</code></a></p>
 <pre class="prettyprint"><code class="language-bosatsu">def tanh(x: Float64) -&gt; Float64
 </code></pre>
-<div class="nav-next">
-<p><strong>Next:</strong> <a href="../../../../generated/core_alpha/Bosatsu/Num/Int64.html"><code>Bosatsu/Num/Int64</code></a></p>
-</div>
-</div>
-<div class="large-3 show-for-large column" data-sticky-container>
-<nav class="sidebar sticky" data-sticky data-anchor="docs" data-sticky-on="large">
-<div class="page-nav">
-<div class="nav-title">On this page:</div>
-<div class="nav-toc">
-<ul>
-  <li><a href="../../../../generated/core_alpha/Bosatsu/Num/Float64.html#bosatsu-num-float64" class="header"><code>Bosatsu/Num/Float64</code></a></li>
-</ul>
-</div>
-</div>
-</nav>
-</div>
-</div>
-
-</section>
-</div>
-
-</div>
-
-<footer class="site-footer">
-
-<section class="site-footer-nav">
-<div class="expanded row">
-<div class="small-12 large-offset-2 large-10 column">
-<div class="row site-footer-content">
-
-<div class="small-12 medium-4 large-3 text-center column">
-<div class="nav-links">
-<ul>
-<!-- <li><a href="https://www.example.com/products/">Products</a> -->
-</ul>
-</div>
-</div>
-
-</div>
-</div>
-</div>
-</section>
-
-<section class="site-footer-base">
-<div class="expanded row">
-<div class="small-12 large-offset-2 large-10 column">
-<div class="row site-footer-content">
-
-<div class="small-12 text-center large-9 column">
-
-<!--
-<div class="copyright">
-<span class="text">&copy; 2026</span>
-<a href="https://www.example.com" class="logo">logo</a>
-</div>
--->
-</div>
-
-</div>
-</div>
-</div>
-</section>
+</article>
+<footer>
+<span>Next <a href="../../../../generated/core_alpha/Bosatsu/Num/Int64.html"><code>Bosatsu/Num/Int64</code></a></span>
 </footer>
-
-</div>
-</div>
+</main>
 </div>
 </body>
-
-<script type="text/javascript" src="../../../../lib/foundation/dist/foundation.min.js"></script>
-<script type="text/javascript">jQuery(document).foundation();</script>
-<script type="text/javascript" src="../../../../js/magellan.js"></script>
-
-<style type="text/css">@import "../../../../lib/prettify/prettify.css";</style>
-<script type="text/javascript" src="../../../../lib/prettify/prettify.js"></script>
-<script type="text/javascript" src="../../../../lib/prettify/lang-scala.js"></script>
-<script type="text/javascript">jQuery(function(){window.prettyPrint && prettyPrint()});</script>
-<script type="text/javascript">jQuery(function(jq){initOldVersionWarnings(jq, '0.0.0+1-7dfbae84-SNAPSHOT', 'https://github.com/johnynek/bosatsu')});</script>
-
-
 </html>

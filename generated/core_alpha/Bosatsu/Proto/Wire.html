@@ -1,133 +1,237 @@
-<!DOCTYPE html>
-<html class="no-js" lang="en">
-
+<!doctype html>
+<html lang="en">
 <head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bosatsu/Proto/Wire · Bosatsu Documentation</title>
-<meta charset="utf-8"/>
-<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<meta name="description" content='paradox docs'/>
-<link rel="canonical" href="https://github.com/johnynek/bosatsugenerated/core_alpha/Bosatsu/Proto/Wire.html"/>
-<link href="https://fonts.googleapis.com/css?family=Roboto:100normal,100italic,300normal,300italic,400normal,400italic,500normal,500italic,700normal,700italic,900normal,900italicc" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="../../../../lib/jquery/jquery.min.js"></script>
-<script type="text/javascript" src="../../../../js/page.js"></script>
-<script type="text/javascript" src="../../../../js/warnOldVersion.js"></script>
-<script type="text/javascript" src="../../../../js/groups.js"></script>
-<script type="text/javascript" src="../../../../js/snippets.js"></script>
-<link rel="stylesheet" type="text/css" href="../../../../lib/foundation/dist/foundation.min.css"/>
-<link rel="stylesheet" type="text/css" href="../../../../css/page.css"/>
-
-<!--
-<link rel="shortcut icon" href="../../../../images/favicon.ico" />
--->
+<meta name="description" content="Learn Bosatsu, build a project and browse the language and core library reference.">
+<link rel="canonical" href="https://johnynek.github.io/bosatsu/generated/core_alpha/Bosatsu/Proto/Wire.html">
+<link rel="stylesheet" href="../../../../css/bosatsu.css">
+<script defer src="../../../../lib/prettify/prettify.js"></script>
+<script defer src="../../../../lib/prettify/lang-scala.js"></script>
+<script defer src="../../../../js/bosatsu.js"></script>
+<script defer src="../../../../js/search.js"></script>
 </head>
-
 <body>
-<div class="off-canvas-wrapper">
-<div class="off-canvas-wrapper-inner" data-off-canvas-wrapper>
-
-<div class="off-canvas position-left" id="off-canvas-menu" data-off-canvas>
-<nav class="off-canvas-nav">
-<div class="nav-home">
-<a href="../../../../index.html" >
-<span class="home-icon">⌂</span>Bosatsu Documentation
+<a class="skip" href="#docs">Skip to content</a>
+<header>
+<div class="masthead">
+<a class="brand" href="../../../../index.html">
+<svg width="36" height="32" viewBox="0 0 36 32" fill="currentColor" aria-hidden="true">
+<path d="M18 1Q8 12 18 24Q28 12 18 1Z"/>
+<path d="M2 9Q3 27 18 30Q15 14 2 9M34 9Q33 27 18 30Q21 14 34 9Z"/>
+</svg>
+Bosatsu
 </a>
-<div class="version-number">
-0.0.0+1-7dfbae84*
-</div>
-</div>
-<div class="nav-toc">
-<ul>
-  <li><a href="../../../../design.html" class="page">Bosatsu Design Philosophy and Goals</a></li>
-  <li><a href="../../../../design-docs/index.html" class="page">Design Docs</a></li>
-  <li><a href="../../../../getting_started.html" class="page">Getting started (new repo)</a></li>
-  <li><a href="../../../../writing_bosatsu_5_minutes.html" class="page">Writing Bosatsu in 5 minutes</a></li>
-  <li><a href="../../../../language_guide.html" class="page">Language Guide</a></li>
-  <li><a href="../../../../naming_conventions.html" class="page">Naming Bosatsu APIs</a></li>
-  <li><a href="../../../../recursion.html" class="page">Recursion in Bosatsu</a></li>
-  <li><a href="../../../../generating_json.html" class="page">Generating JSON from Bosatsu Values</a></li>
-  <li><a href="../../../../generating_protobuf.html" class="page">Generating Protobuf from Bosatsu Values</a></li>
-  <li><a href="../../../../debugging_with_eval.html" class="page">Debugging with <code>eval</code></a></li>
-  <li><a href="../../../../debugging_with_show.html" class="page">Inspecting Compiled Output with <code>show</code></a></li>
-  <li><a href="../../../../transpile_python.html" class="page">Compiling to Python</a></li>
-  <li><a href="../../../../files_and_directories.html" class="page">Files and directories in core_alpha 10</a></li>
-  <li><a href="../../../../core_alpha_10.html" class="page">Migrating to core_alpha 10</a></li>
-  <li><a href="../../../../generated/core_alpha/index.html" class="page">Core Alpha API</a></li>
-</ul>
-</div>
-
+<span class="version">Development (main)</span>
+<nav aria-label="Quick links">
+<button id="search-open" type="button" aria-label="Search documentation" aria-haspopup="dialog" aria-keyshortcuts="/" hidden>
+<svg width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+<circle cx="8" cy="8" r="6"/><path d="m13 13 5 5"/>
+</svg>
+<span>Search docs</span><kbd>/</kbd>
+</button>
+<a href="../../../../generated/core_alpha/index.html">Core API</a>
+<a class="github" href="https://github.com/johnynek/bosatsu">GitHub</a>
+<a class="try" href="https://johnynek.github.io/bosatsu/compiler/">Try Bosatsu</a>
 </nav>
-</div>
-
-<div class="off-canvas-content" data-off-canvas-content>
-
-<header class="site-header expanded row">
-<div class="small-12 column">
-<a href="#" class="off-canvas-toggle hide-for-medium" data-toggle="off-canvas-menu"><svg class="svg-icon svg-icon-menu" version="1.1" id="Menu" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="0 0 20 20" enable-background="new 0 0 20 20" xml:space="preserve"> <path class="svg-icon-menu-path" fill="#53CDEC" d="M16.4,9H3.6C3.048,9,3,9.447,3,10c0,0.553,0.048,1,0.6,1H16.4c0.552,0,0.6-0.447,0.6-1C17,9.447,16.952,9,16.4,9z M16.4,13
-H3.6C3.048,13,3,13.447,3,14c0,0.553,0.048,1,0.6,1H16.4c0.552,0,0.6-0.447,0.6-1C17,13.447,16.952,13,16.4,13z M3.6,7H16.4
-C16.952,7,17,6.553,17,6c0-0.553-0.048-1-0.6-1H3.6C3.048,5,3,5.447,3,6C3,6.553,3.048,7,3.6,7z"/></svg>
-</a>
-<div class="title"><a href="../../../../index.html">Bosatsu Documentation</a></div>
-
-<!--
-<a href="https://www.example.com" class="logo show-for-medium">logo</a>
--->
 </div>
 </header>
-
-<div class="expanded row">
-
-<div class="medium-3 large-2 show-for-medium column">
-<nav class="site-nav">
-<div class="nav-home">
-<a href="../../../../index.html" >
-<span class="home-icon">⌂</span>Bosatsu Documentation
-</a>
-<div class="version-number">
-0.0.0+1-7dfbae84*
+<dialog id="search" aria-label="Search documentation">
+<div class="search-box">
+<input type="search" aria-label="Search guides, errors and the Core API" placeholder="Search documentation" autocomplete="off" spellcheck="false" autofocus>
+<button type="button" aria-label="Close search">Esc</button>
 </div>
+<div class="search-examples">
+Try
+<button type="button">pattern matching</button>
+<button type="button">map_List</button>
+<button type="button">unused value</button>
 </div>
-<div class="nav-toc">
+<div role="status"></div>
+<ul aria-label="Search results"></ul>
+<div class="search-keys" aria-hidden="true">
+<kbd>↑</kbd> <kbd>↓</kbd> Navigate
+<kbd>Enter</kbd> Open
+<kbd>Esc</kbd> Close
+</div>
+</dialog>
+<div class="layout">
+<nav class="sections" aria-label="Documentation">
+<details open>
+<summary>Documentation</summary>
 <ul>
-  <li><a href="../../../../design.html" class="page">Bosatsu Design Philosophy and Goals</a></li>
-  <li><a href="../../../../design-docs/index.html" class="page">Design Docs</a></li>
-  <li><a href="../../../../getting_started.html" class="page">Getting started (new repo)</a></li>
-  <li><a href="../../../../writing_bosatsu_5_minutes.html" class="page">Writing Bosatsu in 5 minutes</a></li>
-  <li><a href="../../../../language_guide.html" class="page">Language Guide</a></li>
-  <li><a href="../../../../naming_conventions.html" class="page">Naming Bosatsu APIs</a></li>
-  <li><a href="../../../../recursion.html" class="page">Recursion in Bosatsu</a></li>
-  <li><a href="../../../../generating_json.html" class="page">Generating JSON from Bosatsu Values</a></li>
-  <li><a href="../../../../generating_protobuf.html" class="page">Generating Protobuf from Bosatsu Values</a></li>
-  <li><a href="../../../../debugging_with_eval.html" class="page">Debugging with <code>eval</code></a></li>
-  <li><a href="../../../../debugging_with_show.html" class="page">Inspecting Compiled Output with <code>show</code></a></li>
-  <li><a href="../../../../transpile_python.html" class="page">Compiling to Python</a></li>
-  <li><a href="../../../../files_and_directories.html" class="page">Files and directories in core_alpha 10</a></li>
-  <li><a href="../../../../core_alpha_10.html" class="page">Migrating to core_alpha 10</a></li>
-  <li><a href="../../../../generated/core_alpha/index.html" class="page">Core Alpha API</a></li>
+  <li><a href="../../../../start.html" class="page">Start here</a>
+  <ul>
+    <li><a href="../../../../why_bosatsu.html" class="page">Why Bosatsu?</a></li>
+    <li><a href="../../../../getting_started.html" class="page">Getting started</a></li>
+    <li><a href="../../../../faq.html" class="page">Frequently asked questions</a></li>
+  </ul></li>
+  <li><a href="../../../../learn.html" class="page">Learn</a>
+  <ul>
+    <li><a href="../../../../pythonistas.html" class="page">Bosatsu for Pythonistas</a></li>
+    <li><a href="../../../../already_functional.html" class="page">Already Functional?</a></li>
+    <li><a href="../../../../writing_bosatsu_5_minutes.html" class="page">Writing Bosatsu in 5 minutes</a></li>
+    <li><a href="../../../../language_guide.html" class="page">Language Guide</a>
+    <ul>
+      <li><a href="../../../../language_values.html" class="page">Values and bindings</a></li>
+      <li><a href="../../../../language_functions.html" class="page">Functions and calls</a></li>
+      <li><a href="../../../../language_data.html" class="page">Data types and records</a></li>
+      <li><a href="../../../../language_patterns.html" class="page">Pattern matching</a></li>
+      <li><a href="../../../../language_recursion.html" class="page">Loops and recursion</a></li>
+      <li><a href="../../../../language_packages.html" class="page">Packages</a></li>
+      <li><a href="../../../../language_testing.html" class="page">Tests and effects</a></li>
+      <li><a href="../../../../language_types.html" class="page">Advanced types</a></li>
+    </ul></li>
+    <li><a href="../../../../idiomatic_bosatsu.html" class="page">Idiomatic Bosatsu</a></li>
+    <li><a href="../../../../naming_conventions.html" class="page">Naming Bosatsu APIs</a></li>
+    <li><a href="../../../../recursion.html" class="page">Recursion in Bosatsu</a></li>
+  </ul></li>
+  <li><a href="../../../../projects.html" class="page">Build projects</a>
+  <ul>
+    <li><a href="../../../../library.html" class="page">Build a library</a></li>
+    <li><a href="../../../../dependencies.html" class="page">Use a dependency</a></li>
+    <li><a href="../../../../publishing.html" class="page">Publish on GitHub</a></li>
+    <li><a href="../../../../bazel.html" class="page">Build with Bazel</a></li>
+    <li><a href="../../../../build_tools.html" class="page">Compiler commands for build tools</a></li>
+  </ul></li>
+  <li><a href="../../../../guides.html" class="page">How-to guides</a>
+  <ul>
+    <li><a href="../../../../generating_json.html" class="page">Generating JSON and YAML</a></li>
+    <li><a href="../../../../generating_protobuf.html" class="page">Generating Protobuf from Bosatsu Values</a></li>
+    <li><a href="../../../../debugging_with_eval.html" class="page">Debugging with <code>eval</code></a></li>
+    <li><a href="../../../../files_and_directories.html" class="page">Files and directories in core_alpha 10</a></li>
+    <li><a href="../../../../transpile_python.html" class="page">Compiling to Python</a></li>
+  </ul></li>
+  <li><a href="../../../../reference.html" class="page">Reference</a>
+  <ul>
+    <li><a href="../../../../generated/core_alpha/index.html" class="page">Core Alpha API</a>
+    <ul>
+      <li><a href="../../../../generated/core_alpha/Bosatsu/Predef.html" class="page"><code>Bosatsu/Predef</code></a></li>
+      <li><a href="../../../../generated/core_alpha/Bosatsu/Array.html" class="page"><code>Bosatsu/Array</code></a></li>
+      <li><a href="../../../../generated/core_alpha/Bosatsu/Bytes.html" class="page"><code>Bosatsu/Bytes</code></a></li>
+      <li><a href="../../../../generated/core_alpha/Bosatsu/Char.html" class="page"><code>Bosatsu/Char</code></a></li>
+      <li><a href="../../../../generated/core_alpha/Bosatsu/Dict.html" class="page"><code>Bosatsu/Dict</code></a></li>
+      <li><a href="../../../../generated/core_alpha/Bosatsu/List.html" class="page"><code>Bosatsu/List</code></a></li>
+      <li><a href="../../../../generated/core_alpha/Bosatsu/Num/Float64.html" class="page"><code>Bosatsu/Num/Float64</code></a></li>
+      <li><a href="../../../../generated/core_alpha/Bosatsu/Num/Int64.html" class="page"><code>Bosatsu/Num/Int64</code></a></li>
+      <li><a href="../../../../generated/core_alpha/Bosatsu/Option.html" class="page"><code>Bosatsu/Option</code></a></li>
+      <li><a href="../../../../generated/core_alpha/Bosatsu/Set.html" class="page"><code>Bosatsu/Set</code></a></li>
+      <li><a href="../../../../generated/core_alpha/Bosatsu/Eval.html" class="page"><code>Bosatsu/Eval</code></a></li>
+      <li><a href="../../../../generated/core_alpha/Bosatsu/Lazy.html" class="page"><code>Bosatsu/Lazy</code></a></li>
+      <li><a href="../../../../generated/core_alpha/Bosatsu/Prog.html" class="page"><code>Bosatsu/Prog</code></a></li>
+      <li><a href="../../../../generated/core_alpha/Bosatsu/Prog/Concurrent.html" class="page"><code>Bosatsu/Prog/Concurrent</code></a></li>
+      <li><a href="../../../../generated/core_alpha/Bosatsu/IO/Error.html" class="page"><code>Bosatsu/IO/Error</code></a></li>
+      <li><a href="../../../../generated/core_alpha/Bosatsu/IO/File.html" class="page"><code>Bosatsu/IO/File</code></a></li>
+      <li><a href="../../../../generated/core_alpha/Bosatsu/IO/Handle.html" class="page"><code>Bosatsu/IO/Handle</code></a></li>
+      <li><a href="../../../../generated/core_alpha/Bosatsu/IO/Path.html" class="page"><code>Bosatsu/IO/Path</code></a></li>
+      <li><a href="../../../../generated/core_alpha/Bosatsu/IO/Process.html" class="page"><code>Bosatsu/IO/Process</code></a></li>
+      <li><a href="../../../../generated/core_alpha/Bosatsu/IO/Random.html" class="page"><code>Bosatsu/IO/Random</code></a></li>
+      <li><a href="../../../../generated/core_alpha/Bosatsu/IO/Std.html" class="page"><code>Bosatsu/IO/Std</code></a></li>
+      <li><a href="../../../../generated/core_alpha/Bosatsu/IO/System.html" class="page"><code>Bosatsu/IO/System</code></a></li>
+      <li><a href="../../../../generated/core_alpha/Bosatsu/IO/Terminal.html" class="page"><code>Bosatsu/IO/Terminal</code></a></li>
+      <li><a href="../../../../generated/core_alpha/Bosatsu/IO/Time.html" class="page"><code>Bosatsu/IO/Time</code></a></li>
+      <li><a href="../../../../generated/core_alpha/Bosatsu/Json.html" class="page"><code>Bosatsu/Json</code></a></li>
+      <li><a href="../../../../generated/core_alpha/Bosatsu/Proto/Wire.html" class="active page"><code>Bosatsu/Proto/Wire</code></a></li>
+    </ul></li>
+    <li><a href="../../../../compiler_errors.html" class="page">Common compiler errors</a></li>
+    <li><a href="../../../../cli.html" class="page">Command-line reference</a></li>
+    <li><a href="../../../../project_configuration.html" class="page">Project configuration</a></li>
+    <li><a href="../../../../platforms.html" class="page">Platforms and outputs</a></li>
+    <li><a href="../../../../glossary.html" class="page">Glossary</a></li>
+    <li><a href="../../../../core_alpha_10.html" class="page">Migrating to core_alpha 10</a></li>
+  </ul></li>
+  <li><a href="../../../../contribute.html" class="page">Contribute</a>
+  <ul>
+    <li><a href="../../../../design.html" class="page">Bosatsu Design Philosophy and Goals</a></li>
+    <li><a href="../../../../debugging_with_show.html" class="page">Inspecting Compiled Output with <code>show</code></a></li>
+    <li><a href="../../../../design-docs/index.html" class="page">Design Docs</a>
+    <ul>
+      <li><a href="../../../../design-docs/compiler_leveraging_type_inhabitedness.html" class="page">Compiler Leveraging Type Inhabitedness</a></li>
+      <li><a href="../../../../design-docs/pattern_guards_design.html" class="page">Pattern Guards Design</a></li>
+      <li><a href="../../../../design-docs/issue_1628_pattern_value_reuse_design.html" class="page">Issue 1628: Pattern Value Reuse in <code>TypedExprNormalization</code></a></li>
+      <li><a href="../../../../design-docs/issue_1676_default_values_struct_enum_design.html" class="page">Issue 1676: Default Values in Struct and Enum Constructors</a></li>
+      <li><a href="../../../../design-docs/issue_356_struct_update_syntax_design.html" class="page">Issue 356: Struct Update Syntax (<code>..old</code>)</a></li>
+      <li><a href="../../../../design-docs/well_typed_statement_generator_design.html" class="page">Well-Typed Statement Generator Design</a></li>
+      <li><a href="../../../../design-docs/quantifier-evidence-design.html" class="page">Quantifier Evidence on <code>TypedExpr.Annotation</code></a></li>
+      <li><a href="../../../../design-docs/issue_1718_instantiate_pushdown_unification_plan.html" class="page">Issue 1718: Instantiate/Pushdown Unification Plan</a></li>
+      <li><a href="../../../../design-docs/issue_1727_multi_parameter_group_recursion_design.html" class="page">Issue 1727: Tail-Loop Rewrite for Multi-Parameter-Group Functions</a></li>
+      <li><a href="../../../../design-docs/issue_1732_match_site_struct_scrutinee_elision_design.html" class="page">Issue 1732: Match-Site Struct/Tuple Scrutinee Elision in <code>Matchless</code></a></li>
+      <li><a href="../../../../design-docs/lexicographic_recur_design.html" class="page">Lexicographic <code>recur</code> Tuple Design</a></li>
+      <li><a href="../../../../design-docs/minimal_prog_io_tools_design.html" class="page">Minimal IO Functions for Basic Tools (<code>core_alpha</code> + <code>Prog</code>)</a></li>
+      <li><a href="../../../../design-docs/prog_concurrency_design.html" class="page">Prog Concurrency API Design</a></li>
+      <li><a href="../../../../design-docs/cli_host_io_additions_design.html" class="page">Host IO Additions for CLI Tools: Timeouts, System Info, Randomness, File Metadata and Terminals</a></li>
+      <li><a href="../../../../design-docs/recur_int_decrease_design.html" class="page"><code>recur</code> Type-Directed Decrease Design</a></li>
+    </ul></li>
+  </ul></li>
 </ul>
-</div>
-
+</details>
 </nav>
-</div>
-
-<div class="small-12 medium-9 large-10 column">
-<section class="site-content">
-
-<span id="version-warning"></span>
-
-<div class="page-header row">
-<div class="medium-12 show-for-medium column">
-<div class="nav-breadcrumbs">
+<nav class="outline" aria-label="On this page">
+<details open>
+<summary>On this page</summary>
 <ul>
+  <li><a href="../../../../generated/core_alpha/Bosatsu/Proto/Wire.html#bosatsu-proto-wire" class="header"><code>Bosatsu/Proto/Wire</code></a>
+  <ul>
+    <li><a href="../../../../generated/core_alpha/Bosatsu/Proto/Wire.html#index" class="header">Index</a></li>
+    <li><a href="../../../../generated/core_alpha/Bosatsu/Proto/Wire.html#types" class="header">Types</a>
+    <ul>
+      <li><a href="../../../../generated/core_alpha/Bosatsu/Proto/Wire.html#fieldvalue" class="header"><code>FieldValue</code></a></li>
+    </ul></li>
+    <li><a href="../../../../generated/core_alpha/Bosatsu/Proto/Wire.html#values" class="header">Values</a>
+    <ul>
+      <li><a href="../../../../generated/core_alpha/Bosatsu/Proto/Wire.html#decode-bool" class="header"><code>decode_bool</code></a></li>
+      <li><a href="../../../../generated/core_alpha/Bosatsu/Proto/Wire.html#decode-double" class="header"><code>decode_double</code></a></li>
+      <li><a href="../../../../generated/core_alpha/Bosatsu/Proto/Wire.html#decode-enum" class="header"><code>decode_enum</code></a></li>
+      <li><a href="../../../../generated/core_alpha/Bosatsu/Proto/Wire.html#decode-fields" class="header"><code>decode_fields</code></a></li>
+      <li><a href="../../../../generated/core_alpha/Bosatsu/Proto/Wire.html#decode-fixed32" class="header"><code>decode_fixed32</code></a></li>
+      <li><a href="../../../../generated/core_alpha/Bosatsu/Proto/Wire.html#decode-fixed64" class="header"><code>decode_fixed64</code></a></li>
+      <li><a href="../../../../generated/core_alpha/Bosatsu/Proto/Wire.html#decode-float" class="header"><code>decode_float</code></a></li>
+      <li><a href="../../../../generated/core_alpha/Bosatsu/Proto/Wire.html#decode-int32" class="header"><code>decode_int32</code></a></li>
+      <li><a href="../../../../generated/core_alpha/Bosatsu/Proto/Wire.html#decode-int64" class="header"><code>decode_int64</code></a></li>
+      <li><a href="../../../../generated/core_alpha/Bosatsu/Proto/Wire.html#decode-packed-fixed32" class="header"><code>decode_packed_fixed32</code></a></li>
+      <li><a href="../../../../generated/core_alpha/Bosatsu/Proto/Wire.html#decode-packed-fixed64" class="header"><code>decode_packed_fixed64</code></a></li>
+      <li><a href="../../../../generated/core_alpha/Bosatsu/Proto/Wire.html#decode-packed-varints" class="header"><code>decode_packed_varints</code></a></li>
+      <li><a href="../../../../generated/core_alpha/Bosatsu/Proto/Wire.html#decode-sfixed32" class="header"><code>decode_sfixed32</code></a></li>
+      <li><a href="../../../../generated/core_alpha/Bosatsu/Proto/Wire.html#decode-sfixed64" class="header"><code>decode_sfixed64</code></a></li>
+      <li><a href="../../../../generated/core_alpha/Bosatsu/Proto/Wire.html#decode-sint32" class="header"><code>decode_sint32</code></a></li>
+      <li><a href="../../../../generated/core_alpha/Bosatsu/Proto/Wire.html#decode-sint64" class="header"><code>decode_sint64</code></a></li>
+      <li><a href="../../../../generated/core_alpha/Bosatsu/Proto/Wire.html#decode-uint32" class="header"><code>decode_uint32</code></a></li>
+      <li><a href="../../../../generated/core_alpha/Bosatsu/Proto/Wire.html#decode-uint64" class="header"><code>decode_uint64</code></a></li>
+      <li><a href="../../../../generated/core_alpha/Bosatsu/Proto/Wire.html#encode-bool" class="header"><code>encode_bool</code></a></li>
+      <li><a href="../../../../generated/core_alpha/Bosatsu/Proto/Wire.html#encode-double-bits" class="header"><code>encode_double_bits</code></a></li>
+      <li><a href="../../../../generated/core_alpha/Bosatsu/Proto/Wire.html#encode-enum" class="header"><code>encode_enum</code></a></li>
+      <li><a href="../../../../generated/core_alpha/Bosatsu/Proto/Wire.html#encode-fixed32" class="header"><code>encode_fixed32</code></a></li>
+      <li><a href="../../../../generated/core_alpha/Bosatsu/Proto/Wire.html#encode-fixed32-bits" class="header"><code>encode_fixed32_bits</code></a></li>
+      <li><a href="../../../../generated/core_alpha/Bosatsu/Proto/Wire.html#encode-fixed64" class="header"><code>encode_fixed64</code></a></li>
+      <li><a href="../../../../generated/core_alpha/Bosatsu/Proto/Wire.html#encode-fixed64-bits" class="header"><code>encode_fixed64_bits</code></a></li>
+      <li><a href="../../../../generated/core_alpha/Bosatsu/Proto/Wire.html#encode-float-bits" class="header"><code>encode_float_bits</code></a></li>
+      <li><a href="../../../../generated/core_alpha/Bosatsu/Proto/Wire.html#encode-int32" class="header"><code>encode_int32</code></a></li>
+      <li><a href="../../../../generated/core_alpha/Bosatsu/Proto/Wire.html#encode-int64" class="header"><code>encode_int64</code></a></li>
+      <li><a href="../../../../generated/core_alpha/Bosatsu/Proto/Wire.html#encode-sfixed32-bits" class="header"><code>encode_sfixed32_bits</code></a></li>
+      <li><a href="../../../../generated/core_alpha/Bosatsu/Proto/Wire.html#encode-sfixed64-bits" class="header"><code>encode_sfixed64_bits</code></a></li>
+      <li><a href="../../../../generated/core_alpha/Bosatsu/Proto/Wire.html#encode-sint32" class="header"><code>encode_sint32</code></a></li>
+      <li><a href="../../../../generated/core_alpha/Bosatsu/Proto/Wire.html#encode-sint64" class="header"><code>encode_sint64</code></a></li>
+      <li><a href="../../../../generated/core_alpha/Bosatsu/Proto/Wire.html#encode-uint32" class="header"><code>encode_uint32</code></a></li>
+      <li><a href="../../../../generated/core_alpha/Bosatsu/Proto/Wire.html#encode-uint64" class="header"><code>encode_uint64</code></a></li>
+      <li><a href="../../../../generated/core_alpha/Bosatsu/Proto/Wire.html#encode-varint-u64" class="header"><code>encode_varint_u64</code></a></li>
+      <li><a href="../../../../generated/core_alpha/Bosatsu/Proto/Wire.html#field-fixed32" class="header"><code>field_fixed32</code></a></li>
+      <li><a href="../../../../generated/core_alpha/Bosatsu/Proto/Wire.html#field-fixed64" class="header"><code>field_fixed64</code></a></li>
+      <li><a href="../../../../generated/core_alpha/Bosatsu/Proto/Wire.html#field-length-delimited" class="header"><code>field_length_delimited</code></a></li>
+      <li><a href="../../../../generated/core_alpha/Bosatsu/Proto/Wire.html#field-varint" class="header"><code>field_varint</code></a></li>
+    </ul></li>
+  </ul></li>
+</ul>
+</details>
+</nav>
+<main id="docs" tabindex="-1">
+<nav class="breadcrumbs" aria-label="Breadcrumb"><ul>
   <li><a href="../../../../index.html">Bosatsu Documentation</a></li>
+  <li><a href="../../../../reference.html">Reference</a></li>
   <li><a href="../../../../generated/core_alpha/index.html">Core Alpha API</a></li>
   <li><code>Bosatsu/Proto/Wire</code></li>
-</ul>
-</div>
-</div>
-</div>
-
-<div class="page-content row">
-<div class="small-12 large-9 column" id="docs">
+</ul></nav>
+<article>
 <h1><a href="#bosatsu-proto-wire" name="bosatsu-proto-wire" class="anchor"><span class="anchor-link"></span></a><code>Bosatsu/Proto/Wire</code></h1>
 <p>source code: - <a href="https://github.com/johnynek/bosatsu/blob/main/test_workspace/Bosatsu/Proto/Wire.bosatsu"><code>test_workspace/Bosatsu/Proto/Wire.bosatsu</code></a></p>
 <p>public dependencies: <a href="../Bytes.html"><code>Bosatsu/Bytes</code></a>, <a href="../Num/Int64.html"><code>Bosatsu/Num/Int64</code></a></p>
@@ -139,7 +243,14 @@ C16.952,7,17,6.553,17,6c0-0.553-0.048-1-0.6-1H3.6C3.048,5,3,5.447,3,6C3,6.553,3.
 <h2><a href="#types" name="types" class="anchor"><span class="anchor-link"></span></a>Types</h2>
 <a id="type-fieldvalue"></a>
 <h3><a href="#fieldvalue" name="fieldvalue" class="anchor"><span class="anchor-link"></span></a><code>FieldValue</code></h3>
-<p>Numeric wire values carry bit patterns. In particular uint64 and fixed64 use the high bit of Int64 too. Field numbers are Int. Byte offsets are Int64, as Bytes indexes are, so the readers below build no Int per byte.</p>
+<p>The value of one field of an encoded Protobuf message. The case tells how the field was written, which is its wire type.</p>
+<ul>
+  <li><code>Varint(bits)</code>: a variable-length integer, used for <code>int32</code>, <code>int64</code>,  <code>uint32</code>, <code>uint64</code>, <code>sint32</code>, <code>sint64</code>, <code>bool</code> and enums.</li>
+  <li><code>Fixed64(bits)</code>: eight bytes, used for <code>fixed64</code>, <code>sfixed64</code> and  <code>double</code>.</li>
+  <li><code>LengthDelimited(payload)</code>: a count of bytes and then the bytes, used  for strings, bytes, nested messages and packed repeated fields.</li>
+  <li><code>Fixed32(bits)</code>: four bytes, used for <code>fixed32</code>, <code>sfixed32</code> and <code>float</code>.  The value is from 0 through 0xffffffff.</li>
+</ul>
+<p>The wire type does not say which of those types the schema has. Pass <code>bits</code> to the function for that type, such as <code>decode_sint32</code>. The bits are a pattern and not a signed number: <code>uint64</code> and <code>fixed64</code> use the high bit of the <code>Int64</code> too.</p>
 <pre class="prettyprint"><code class="language-bosatsu">type FieldValue
 </code></pre>
 <h4><a href="#constructors" name="constructors" class="anchor"><span class="anchor-link"></span></a>Constructors</h4>
@@ -152,278 +263,262 @@ C16.952,7,17,6.553,17,6c0-0.553-0.048-1-0.6-1H3.6C3.048,5,3,5.447,3,6C3,6.553,3.
 <h2><a href="#values" name="values" class="anchor"><span class="anchor-link"></span></a>Values</h2>
 <a id="value-decode-bool"></a>
 <h3><a href="#decode-bool" name="decode-bool" class="anchor"><span class="anchor-link"></span></a><code>decode_bool</code></h3>
+<p>Returns the <code>bool</code> that the <code>Varint</code> value <code>bits</code> encodes: <code>False</code> if <code>bits</code> is 0 and <code>True</code> for anything else.</p>
 <p>references: <a href="../Predef.html#type-bool"><code>Bool</code></a>, <a href="../Num/Int64.html#type-int64"><code>Bosatsu/Num/Int64::Int64</code></a></p>
 <pre class="prettyprint"><code class="language-bosatsu">def decode_bool(bits: Bosatsu/Num/Int64::Int64) -&gt; Bool
 </code></pre>
 <a id="value-decode-double"></a>
 <h3><a href="#decode-double" name="decode-double" class="anchor"><span class="anchor-link"></span></a><code>decode_double</code></h3>
+<p>Returns the <code>double</code> that the <code>Fixed64</code> value <code>bits</code> encodes, reading <code>bits</code> as an IEEE 754 binary64 number.</p>
 <p>references: <a href="../Num/Int64.html#type-int64"><code>Bosatsu/Num/Int64::Int64</code></a>, <a href="../Predef.html#type-float64"><code>Float64</code></a></p>
 <pre class="prettyprint"><code class="language-bosatsu">def decode_double(bits: Bosatsu/Num/Int64::Int64) -&gt; Float64
 </code></pre>
 <a id="value-decode-enum"></a>
 <h3><a href="#decode-enum" name="decode-enum" class="anchor"><span class="anchor-link"></span></a><code>decode_enum</code></h3>
+<p>Returns the number of the enum case that the <code>Varint</code> value <code>bits</code> encodes, as <code>decode_int32</code> does. The number need not be one that the schema names.</p>
 <p>references: <a href="../Num/Int64.html#type-int64"><code>Bosatsu/Num/Int64::Int64</code></a></p>
 <pre class="prettyprint"><code class="language-bosatsu">def decode_enum(bits: Bosatsu/Num/Int64::Int64) -&gt; Bosatsu/Num/Int64::Int64
 </code></pre>
 <a id="value-decode-fields"></a>
 <h3><a href="#decode-fields" name="decode-fields" class="anchor"><span class="anchor-link"></span></a><code>decode_fields</code></h3>
+<p>Splits an encoded message into its fields. Returns <code>Some</code> of the number and value of each field, in the order they were written. Repeated fields and fields the schema does not know are all kept.</p>
+<p>Returns <code>None</code> if <code>bytes</code> is not a valid message: it ends in the middle of a field, a field number is not from 1 through 0x1fffffff, a variable-length integer does not fit in 64 bits, or a field uses a wire type that <code>FieldValue</code> does not have. Those include the deprecated groups.</p>
+<p>An empty <code>bytes</code> is a message with no fields. Each <code>LengthDelimited</code> payload shares the storage of <code>bytes</code>.</p>
 <p>references: <a href="../Bytes.html#type-bytes"><code>Bosatsu/Bytes::Bytes</code></a>, <a href="#type-fieldvalue"><code>FieldValue</code></a>, <a href="../Predef.html#type-int"><code>Int</code></a>, <a href="../Predef.html#type-list"><code>List</code></a>, <a href="../Predef.html#type-option"><code>Option</code></a>, <a href="../Predef.html#type-tuple2"><code>Tuple2</code></a></p>
 <pre class="prettyprint"><code class="language-bosatsu">def decode_fields(bytes: Bosatsu/Bytes::Bytes) -&gt; Option[List[(Int, FieldValue)]]
 </code></pre>
 <a id="value-decode-fixed32"></a>
 <h3><a href="#decode-fixed32" name="decode-fixed32" class="anchor"><span class="anchor-link"></span></a><code>decode_fixed32</code></h3>
+<p>Returns the <code>fixed32</code> that the <code>Fixed32</code> value <code>bits</code> encodes: its low 32 bits, from 0 through 0xffffffff.</p>
 <p>references: <a href="../Num/Int64.html#type-int64"><code>Bosatsu/Num/Int64::Int64</code></a></p>
 <pre class="prettyprint"><code class="language-bosatsu">def decode_fixed32(bits: Bosatsu/Num/Int64::Int64) -&gt; Bosatsu/Num/Int64::Int64
 </code></pre>
 <a id="value-decode-fixed64"></a>
 <h3><a href="#decode-fixed64" name="decode-fixed64" class="anchor"><span class="anchor-link"></span></a><code>decode_fixed64</code></h3>
+<p>Returns the <code>fixed64</code> that the <code>Fixed64</code> value <code>bits</code> encodes, which is <code>bits</code> itself. A number of 2^63 or more is a negative <code>Int64</code> with the same bits.</p>
 <p>references: <a href="../Num/Int64.html#type-int64"><code>Bosatsu/Num/Int64::Int64</code></a></p>
 <pre class="prettyprint"><code class="language-bosatsu">def decode_fixed64(bits: Bosatsu/Num/Int64::Int64) -&gt; Bosatsu/Num/Int64::Int64
 </code></pre>
 <a id="value-decode-float"></a>
 <h3><a href="#decode-float" name="decode-float" class="anchor"><span class="anchor-link"></span></a><code>decode_float</code></h3>
+<p>Returns the <code>float</code> that the <code>Fixed32</code> value <code>bits</code> encodes, reading its low 32 bits as an IEEE 754 binary32 number. Every <code>float</code> is also a <code>Float64</code>, so nothing is rounded.</p>
 <p>references: <a href="../Num/Int64.html#type-int64"><code>Bosatsu/Num/Int64::Int64</code></a>, <a href="../Predef.html#type-float64"><code>Float64</code></a></p>
 <pre class="prettyprint"><code class="language-bosatsu">def decode_float(bits: Bosatsu/Num/Int64::Int64) -&gt; Float64
 </code></pre>
 <a id="value-decode-int32"></a>
 <h3><a href="#decode-int32" name="decode-int32" class="anchor"><span class="anchor-link"></span></a><code>decode_int32</code></h3>
+<p>Returns the <code>int32</code> that the <code>Varint</code> value <code>bits</code> encodes: its low 32 bits as a signed number, from -2^31 through 2^31 - 1.</p>
 <p>references: <a href="../Num/Int64.html#type-int64"><code>Bosatsu/Num/Int64::Int64</code></a></p>
 <pre class="prettyprint"><code class="language-bosatsu">def decode_int32(bits: Bosatsu/Num/Int64::Int64) -&gt; Bosatsu/Num/Int64::Int64
 </code></pre>
 <a id="value-decode-int64"></a>
 <h3><a href="#decode-int64" name="decode-int64" class="anchor"><span class="anchor-link"></span></a><code>decode_int64</code></h3>
+<p>Returns the <code>int64</code> that the <code>Varint</code> value <code>bits</code> encodes, which is <code>bits</code> itself.</p>
 <p>references: <a href="../Num/Int64.html#type-int64"><code>Bosatsu/Num/Int64::Int64</code></a></p>
 <pre class="prettyprint"><code class="language-bosatsu">def decode_int64(bits: Bosatsu/Num/Int64::Int64) -&gt; Bosatsu/Num/Int64::Int64
 </code></pre>
 <a id="value-decode-packed-fixed32"></a>
 <h3><a href="#decode-packed-fixed32" name="decode-packed-fixed32" class="anchor"><span class="anchor-link"></span></a><code>decode_packed_fixed32</code></h3>
+<p>Reads the payload of a packed repeated field of four-byte items. Returns <code>Some</code> of the bits of each item, in order, each from 0 through 0xffffffff. Returns <code>None</code> if the length of <code>bytes</code> is not a multiple of 4. Pass each item to the function for its type, such as <code>decode_float</code>.</p>
 <p>references: <a href="../Bytes.html#type-bytes"><code>Bosatsu/Bytes::Bytes</code></a>, <a href="../Num/Int64.html#type-int64"><code>Bosatsu/Num/Int64::Int64</code></a>, <a href="../Predef.html#type-list"><code>List</code></a>, <a href="../Predef.html#type-option"><code>Option</code></a></p>
 <pre class="prettyprint"><code class="language-bosatsu">def decode_packed_fixed32(bytes: Bosatsu/Bytes::Bytes) -&gt; Option[List[Bosatsu/Num/Int64::Int64]]
 </code></pre>
 <a id="value-decode-packed-fixed64"></a>
 <h3><a href="#decode-packed-fixed64" name="decode-packed-fixed64" class="anchor"><span class="anchor-link"></span></a><code>decode_packed_fixed64</code></h3>
+<p>Reads the payload of a packed repeated field of eight-byte items. Returns <code>Some</code> of the bits of each item, in order, or <code>None</code> if the length of <code>bytes</code> is not a multiple of 8. Pass each item to the function for its type, such as <code>decode_double</code>.</p>
 <p>references: <a href="../Bytes.html#type-bytes"><code>Bosatsu/Bytes::Bytes</code></a>, <a href="../Num/Int64.html#type-int64"><code>Bosatsu/Num/Int64::Int64</code></a>, <a href="../Predef.html#type-list"><code>List</code></a>, <a href="../Predef.html#type-option"><code>Option</code></a></p>
 <pre class="prettyprint"><code class="language-bosatsu">def decode_packed_fixed64(bytes: Bosatsu/Bytes::Bytes) -&gt; Option[List[Bosatsu/Num/Int64::Int64]]
 </code></pre>
 <a id="value-decode-packed-varints"></a>
 <h3><a href="#decode-packed-varints" name="decode-packed-varints" class="anchor"><span class="anchor-link"></span></a><code>decode_packed_varints</code></h3>
+<p>Reads the payload of a packed repeated field of variable-length integers. Returns <code>Some</code> of the bits of each item, in order, or <code>None</code> if <code>bytes</code> ends in the middle of an item or an item does not fit in 64 bits. Pass each item to the function for its type, such as <code>decode_int32</code>.</p>
 <p>references: <a href="../Bytes.html#type-bytes"><code>Bosatsu/Bytes::Bytes</code></a>, <a href="../Num/Int64.html#type-int64"><code>Bosatsu/Num/Int64::Int64</code></a>, <a href="../Predef.html#type-list"><code>List</code></a>, <a href="../Predef.html#type-option"><code>Option</code></a></p>
 <pre class="prettyprint"><code class="language-bosatsu">def decode_packed_varints(bytes: Bosatsu/Bytes::Bytes) -&gt; Option[List[Bosatsu/Num/Int64::Int64]]
 </code></pre>
 <a id="value-decode-sfixed32"></a>
 <h3><a href="#decode-sfixed32" name="decode-sfixed32" class="anchor"><span class="anchor-link"></span></a><code>decode_sfixed32</code></h3>
+<p>Returns the <code>sfixed32</code> that the <code>Fixed32</code> value <code>bits</code> encodes: its low 32 bits as a signed number, from -2^31 through 2^31 - 1.</p>
 <p>references: <a href="../Num/Int64.html#type-int64"><code>Bosatsu/Num/Int64::Int64</code></a></p>
 <pre class="prettyprint"><code class="language-bosatsu">def decode_sfixed32(bits: Bosatsu/Num/Int64::Int64) -&gt; Bosatsu/Num/Int64::Int64
 </code></pre>
 <a id="value-decode-sfixed64"></a>
 <h3><a href="#decode-sfixed64" name="decode-sfixed64" class="anchor"><span class="anchor-link"></span></a><code>decode_sfixed64</code></h3>
+<p>Returns the <code>sfixed64</code> that the <code>Fixed64</code> value <code>bits</code> encodes, which is <code>bits</code> itself.</p>
 <p>references: <a href="../Num/Int64.html#type-int64"><code>Bosatsu/Num/Int64::Int64</code></a></p>
 <pre class="prettyprint"><code class="language-bosatsu">def decode_sfixed64(bits: Bosatsu/Num/Int64::Int64) -&gt; Bosatsu/Num/Int64::Int64
 </code></pre>
 <a id="value-decode-sint32"></a>
 <h3><a href="#decode-sint32" name="decode-sint32" class="anchor"><span class="anchor-link"></span></a><code>decode_sint32</code></h3>
+<p>Returns the <code>sint32</code> that the <code>Varint</code> value <code>bits</code> encodes, by undoing the ZigZag code of <code>encode_sint32</code> on its low 32 bits. The result is from -2^31 through 2^31 - 1.</p>
 <p>references: <a href="../Num/Int64.html#type-int64"><code>Bosatsu/Num/Int64::Int64</code></a></p>
 <pre class="prettyprint"><code class="language-bosatsu">def decode_sint32(bits: Bosatsu/Num/Int64::Int64) -&gt; Bosatsu/Num/Int64::Int64
 </code></pre>
 <a id="value-decode-sint64"></a>
 <h3><a href="#decode-sint64" name="decode-sint64" class="anchor"><span class="anchor-link"></span></a><code>decode_sint64</code></h3>
+<p>Returns the <code>sint64</code> that the <code>Varint</code> value <code>bits</code> encodes, by undoing the ZigZag code of <code>encode_sint64</code>.</p>
 <p>references: <a href="../Num/Int64.html#type-int64"><code>Bosatsu/Num/Int64::Int64</code></a></p>
 <pre class="prettyprint"><code class="language-bosatsu">def decode_sint64(bits: Bosatsu/Num/Int64::Int64) -&gt; Bosatsu/Num/Int64::Int64
 </code></pre>
 <a id="value-decode-uint32"></a>
 <h3><a href="#decode-uint32" name="decode-uint32" class="anchor"><span class="anchor-link"></span></a><code>decode_uint32</code></h3>
+<p>Returns the <code>uint32</code> that the <code>Varint</code> value <code>bits</code> encodes: its low 32 bits, from 0 through 0xffffffff.</p>
 <p>references: <a href="../Num/Int64.html#type-int64"><code>Bosatsu/Num/Int64::Int64</code></a></p>
 <pre class="prettyprint"><code class="language-bosatsu">def decode_uint32(bits: Bosatsu/Num/Int64::Int64) -&gt; Bosatsu/Num/Int64::Int64
 </code></pre>
 <a id="value-decode-uint64"></a>
 <h3><a href="#decode-uint64" name="decode-uint64" class="anchor"><span class="anchor-link"></span></a><code>decode_uint64</code></h3>
+<p>Returns the <code>uint64</code> that the <code>Varint</code> value <code>bits</code> encodes, which is <code>bits</code> itself. A number of 2^63 or more is a negative <code>Int64</code> with the same bits.</p>
 <p>references: <a href="../Num/Int64.html#type-int64"><code>Bosatsu/Num/Int64::Int64</code></a></p>
 <pre class="prettyprint"><code class="language-bosatsu">def decode_uint64(bits: Bosatsu/Num/Int64::Int64) -&gt; Bosatsu/Num/Int64::Int64
 </code></pre>
 <a id="value-encode-bool"></a>
 <h3><a href="#encode-bool" name="encode-bool" class="anchor"><span class="anchor-link"></span></a><code>encode_bool</code></h3>
+<p>Returns the bits for <code>field_varint</code> that encode <code>value</code> as a <code>bool</code>: 1 for <code>True</code> and 0 for <code>False</code>.</p>
 <p>references: <a href="../Predef.html#type-bool"><code>Bool</code></a>, <a href="../Num/Int64.html#type-int64"><code>Bosatsu/Num/Int64::Int64</code></a></p>
 <pre class="prettyprint"><code class="language-bosatsu">def encode_bool(value: Bool) -&gt; Bosatsu/Num/Int64::Int64
 </code></pre>
 <a id="value-encode-double-bits"></a>
 <h3><a href="#encode-double-bits" name="encode-double-bits" class="anchor"><span class="anchor-link"></span></a><code>encode_double_bits</code></h3>
+<p>Returns the bits for <code>field_fixed64</code> that encode <code>value</code> as a <code>double</code>: its IEEE 754 binary64 form.</p>
 <p>references: <a href="../Num/Int64.html#type-int64"><code>Bosatsu/Num/Int64::Int64</code></a>, <a href="../Predef.html#type-float64"><code>Float64</code></a></p>
 <pre class="prettyprint"><code class="language-bosatsu">def encode_double_bits(value: Float64) -&gt; Bosatsu/Num/Int64::Int64
 </code></pre>
 <a id="value-encode-enum"></a>
 <h3><a href="#encode-enum" name="encode-enum" class="anchor"><span class="anchor-link"></span></a><code>encode_enum</code></h3>
+<p>Returns the bits for <code>field_varint</code> that encode the number <code>value</code> of an enum case. Protobuf writes an enum as an <code>int32</code>, so this is <code>encode_int32</code>.</p>
 <p>references: <a href="../Num/Int64.html#type-int64"><code>Bosatsu/Num/Int64::Int64</code></a></p>
 <pre class="prettyprint"><code class="language-bosatsu">def encode_enum(value: Bosatsu/Num/Int64::Int64) -&gt; Bosatsu/Num/Int64::Int64
 </code></pre>
 <a id="value-encode-fixed32"></a>
 <h3><a href="#encode-fixed32" name="encode-fixed32" class="anchor"><span class="anchor-link"></span></a><code>encode_fixed32</code></h3>
+<p>Returns the low 32 bits of <code>value</code> as four bytes, the least significant first. Higher bits are ignored.</p>
 <p>references: <a href="../Bytes.html#type-bytes"><code>Bosatsu/Bytes::Bytes</code></a>, <a href="../Num/Int64.html#type-int64"><code>Bosatsu/Num/Int64::Int64</code></a></p>
 <pre class="prettyprint"><code class="language-bosatsu">def encode_fixed32(value: Bosatsu/Num/Int64::Int64) -&gt; Bosatsu/Bytes::Bytes
 </code></pre>
 <a id="value-encode-fixed32-bits"></a>
 <h3><a href="#encode-fixed32-bits" name="encode-fixed32-bits" class="anchor"><span class="anchor-link"></span></a><code>encode_fixed32_bits</code></h3>
+<p>Returns the bits for <code>field_fixed32</code> that encode <code>value</code> as a <code>fixed32</code>: its low 32 bits, from 0 through 0xffffffff.</p>
 <p>references: <a href="../Num/Int64.html#type-int64"><code>Bosatsu/Num/Int64::Int64</code></a></p>
 <pre class="prettyprint"><code class="language-bosatsu">def encode_fixed32_bits(value: Bosatsu/Num/Int64::Int64) -&gt; Bosatsu/Num/Int64::Int64
 </code></pre>
 <a id="value-encode-fixed64"></a>
 <h3><a href="#encode-fixed64" name="encode-fixed64" class="anchor"><span class="anchor-link"></span></a><code>encode_fixed64</code></h3>
+<p>Returns <code>value</code> as eight bytes, the least significant first.</p>
 <p>references: <a href="../Bytes.html#type-bytes"><code>Bosatsu/Bytes::Bytes</code></a>, <a href="../Num/Int64.html#type-int64"><code>Bosatsu/Num/Int64::Int64</code></a></p>
 <pre class="prettyprint"><code class="language-bosatsu">def encode_fixed64(value: Bosatsu/Num/Int64::Int64) -&gt; Bosatsu/Bytes::Bytes
 </code></pre>
 <a id="value-encode-fixed64-bits"></a>
 <h3><a href="#encode-fixed64-bits" name="encode-fixed64-bits" class="anchor"><span class="anchor-link"></span></a><code>encode_fixed64_bits</code></h3>
+<p>Returns the bits for <code>field_fixed64</code> that encode <code>value</code> as a <code>fixed64</code>, which are <code>value</code> itself. A number of 2^63 or more is a negative <code>Int64</code> with the same bits.</p>
 <p>references: <a href="../Num/Int64.html#type-int64"><code>Bosatsu/Num/Int64::Int64</code></a></p>
 <pre class="prettyprint"><code class="language-bosatsu">def encode_fixed64_bits(value: Bosatsu/Num/Int64::Int64) -&gt; Bosatsu/Num/Int64::Int64
 </code></pre>
 <a id="value-encode-float-bits"></a>
 <h3><a href="#encode-float-bits" name="encode-float-bits" class="anchor"><span class="anchor-link"></span></a><code>encode_float_bits</code></h3>
+<p>Returns the bits for <code>field_fixed32</code> that encode <code>value</code> as a <code>float</code>: the IEEE 754 binary32 form of the nearest binary32 number, from 0 through 0xffffffff. A finite <code>value</code> too large for a <code>float</code> becomes an infinity.</p>
 <p>references: <a href="../Num/Int64.html#type-int64"><code>Bosatsu/Num/Int64::Int64</code></a>, <a href="../Predef.html#type-float64"><code>Float64</code></a></p>
 <pre class="prettyprint"><code class="language-bosatsu">def encode_float_bits(value: Float64) -&gt; Bosatsu/Num/Int64::Int64
 </code></pre>
 <a id="value-encode-int32"></a>
 <h3><a href="#encode-int32" name="encode-int32" class="anchor"><span class="anchor-link"></span></a><code>encode_int32</code></h3>
+<p>Returns the bits for <code>field_varint</code> that encode <code>value</code> as an <code>int32</code>. They are the low 32 bits of <code>value</code> with the sign extended to 64 bits, as Protobuf requires, so a negative number takes ten bytes. <code>encode_sint32</code> is shorter for those.</p>
 <p>references: <a href="../Num/Int64.html#type-int64"><code>Bosatsu/Num/Int64::Int64</code></a></p>
 <pre class="prettyprint"><code class="language-bosatsu">def encode_int32(value: Bosatsu/Num/Int64::Int64) -&gt; Bosatsu/Num/Int64::Int64
 </code></pre>
 <a id="value-encode-int64"></a>
 <h3><a href="#encode-int64" name="encode-int64" class="anchor"><span class="anchor-link"></span></a><code>encode_int64</code></h3>
+<p>Returns the bits for <code>field_varint</code> that encode <code>value</code> as an <code>int64</code>, which are <code>value</code> itself. A negative number takes ten bytes. <code>encode_sint64</code> is shorter for those.</p>
 <p>references: <a href="../Num/Int64.html#type-int64"><code>Bosatsu/Num/Int64::Int64</code></a></p>
 <pre class="prettyprint"><code class="language-bosatsu">def encode_int64(value: Bosatsu/Num/Int64::Int64) -&gt; Bosatsu/Num/Int64::Int64
 </code></pre>
 <a id="value-encode-sfixed32-bits"></a>
 <h3><a href="#encode-sfixed32-bits" name="encode-sfixed32-bits" class="anchor"><span class="anchor-link"></span></a><code>encode_sfixed32_bits</code></h3>
+<p>Returns the bits for <code>field_fixed32</code> that encode <code>value</code> as an <code>sfixed32</code>: its low 32 bits, from 0 through 0xffffffff.</p>
 <p>references: <a href="../Num/Int64.html#type-int64"><code>Bosatsu/Num/Int64::Int64</code></a></p>
 <pre class="prettyprint"><code class="language-bosatsu">def encode_sfixed32_bits(value: Bosatsu/Num/Int64::Int64) -&gt; Bosatsu/Num/Int64::Int64
 </code></pre>
 <a id="value-encode-sfixed64-bits"></a>
 <h3><a href="#encode-sfixed64-bits" name="encode-sfixed64-bits" class="anchor"><span class="anchor-link"></span></a><code>encode_sfixed64_bits</code></h3>
+<p>Returns the bits for <code>field_fixed64</code> that encode <code>value</code> as an <code>sfixed64</code>, which are <code>value</code> itself.</p>
 <p>references: <a href="../Num/Int64.html#type-int64"><code>Bosatsu/Num/Int64::Int64</code></a></p>
 <pre class="prettyprint"><code class="language-bosatsu">def encode_sfixed64_bits(value: Bosatsu/Num/Int64::Int64) -&gt; Bosatsu/Num/Int64::Int64
 </code></pre>
 <a id="value-encode-sint32"></a>
 <h3><a href="#encode-sint32" name="encode-sint32" class="anchor"><span class="anchor-link"></span></a><code>encode_sint32</code></h3>
+<p>Returns the bits for <code>field_varint</code> that encode <code>value</code> as a <code>sint32</code>. It uses the ZigZag code on the low 32 bits of <code>value</code>: 0, -1, 1 and -2 become 0, 1, 2 and 3. A number near zero is then short, whatever its sign. The result is from 0 through 0xffffffff.</p>
 <p>references: <a href="../Num/Int64.html#type-int64"><code>Bosatsu/Num/Int64::Int64</code></a></p>
 <pre class="prettyprint"><code class="language-bosatsu">def encode_sint32(value: Bosatsu/Num/Int64::Int64) -&gt; Bosatsu/Num/Int64::Int64
 </code></pre>
 <a id="value-encode-sint64"></a>
 <h3><a href="#encode-sint64" name="encode-sint64" class="anchor"><span class="anchor-link"></span></a><code>encode_sint64</code></h3>
+<p>Returns the bits for <code>field_varint</code> that encode <code>value</code> as a <code>sint64</code>. It uses the ZigZag code: 0, -1, 1 and -2 become 0, 1, 2 and 3. A number near zero is then short, whatever its sign.</p>
 <p>references: <a href="../Num/Int64.html#type-int64"><code>Bosatsu/Num/Int64::Int64</code></a></p>
 <pre class="prettyprint"><code class="language-bosatsu">def encode_sint64(value: Bosatsu/Num/Int64::Int64) -&gt; Bosatsu/Num/Int64::Int64
 </code></pre>
 <a id="value-encode-uint32"></a>
 <h3><a href="#encode-uint32" name="encode-uint32" class="anchor"><span class="anchor-link"></span></a><code>encode_uint32</code></h3>
+<p>Returns the bits for <code>field_varint</code> that encode <code>value</code> as a <code>uint32</code>: its low 32 bits, from 0 through 0xffffffff.</p>
 <p>references: <a href="../Num/Int64.html#type-int64"><code>Bosatsu/Num/Int64::Int64</code></a></p>
 <pre class="prettyprint"><code class="language-bosatsu">def encode_uint32(value: Bosatsu/Num/Int64::Int64) -&gt; Bosatsu/Num/Int64::Int64
 </code></pre>
 <a id="value-encode-uint64"></a>
 <h3><a href="#encode-uint64" name="encode-uint64" class="anchor"><span class="anchor-link"></span></a><code>encode_uint64</code></h3>
+<p>Returns the bits for <code>field_varint</code> that encode <code>value</code> as a <code>uint64</code>, which are <code>value</code> itself. A number of 2^63 or more is a negative <code>Int64</code> with the same bits.</p>
 <p>references: <a href="../Num/Int64.html#type-int64"><code>Bosatsu/Num/Int64::Int64</code></a></p>
 <pre class="prettyprint"><code class="language-bosatsu">def encode_uint64(value: Bosatsu/Num/Int64::Int64) -&gt; Bosatsu/Num/Int64::Int64
 </code></pre>
 <a id="value-encode-varint-u64"></a>
 <h3><a href="#encode-varint-u64" name="encode-varint-u64" class="anchor"><span class="anchor-link"></span></a><code>encode_varint_u64</code></h3>
+<p>Returns <code>value</code> as a variable-length integer: seven bits to a byte, the least significant first. It reads <code>value</code> as unsigned, so the result has from 1 through 10 bytes, and always 10 if <code>value</code> is negative.</p>
 <p>references: <a href="../Bytes.html#type-bytes"><code>Bosatsu/Bytes::Bytes</code></a>, <a href="../Num/Int64.html#type-int64"><code>Bosatsu/Num/Int64::Int64</code></a></p>
 <pre class="prettyprint"><code class="language-bosatsu">def encode_varint_u64(value: Bosatsu/Num/Int64::Int64) -&gt; Bosatsu/Bytes::Bytes
 </code></pre>
 <a id="value-field-fixed32"></a>
 <h3><a href="#field-fixed32" name="field-fixed32" class="anchor"><span class="anchor-link"></span></a><code>field_fixed32</code></h3>
+<p>Returns one encoded field that holds four bytes: the key and then <code>encode_fixed32(value)</code>.</p>
+<ul>
+  <li><code>field_number</code>: the number of the field in the schema. It must be from 1  through 0x1fffffff, which is not checked.</li>
+  <li><code>value</code>: the bits to write, such as the result of <code>encode_float_bits</code>.</li>
+</ul>
 <p>references: <a href="../Bytes.html#type-bytes"><code>Bosatsu/Bytes::Bytes</code></a>, <a href="../Num/Int64.html#type-int64"><code>Bosatsu/Num/Int64::Int64</code></a>, <a href="../Predef.html#type-int"><code>Int</code></a></p>
 <pre class="prettyprint"><code class="language-bosatsu">def field_fixed32(field_number: Int, value: Bosatsu/Num/Int64::Int64) -&gt; Bosatsu/Bytes::Bytes
 </code></pre>
 <a id="value-field-fixed64"></a>
 <h3><a href="#field-fixed64" name="field-fixed64" class="anchor"><span class="anchor-link"></span></a><code>field_fixed64</code></h3>
+<p>Returns one encoded field that holds eight bytes: the key and then <code>encode_fixed64(value)</code>.</p>
+<ul>
+  <li><code>field_number</code>: the number of the field in the schema. It must be from 1  through 0x1fffffff, which is not checked.</li>
+  <li><code>value</code>: the bits to write, such as the result of <code>encode_double_bits</code>.</li>
+</ul>
 <p>references: <a href="../Bytes.html#type-bytes"><code>Bosatsu/Bytes::Bytes</code></a>, <a href="../Num/Int64.html#type-int64"><code>Bosatsu/Num/Int64::Int64</code></a>, <a href="../Predef.html#type-int"><code>Int</code></a></p>
 <pre class="prettyprint"><code class="language-bosatsu">def field_fixed64(field_number: Int, value: Bosatsu/Num/Int64::Int64) -&gt; Bosatsu/Bytes::Bytes
 </code></pre>
 <a id="value-field-length-delimited"></a>
 <h3><a href="#field-length-delimited" name="field-length-delimited" class="anchor"><span class="anchor-link"></span></a><code>field_length_delimited</code></h3>
-<p>An unrepresentable field fails before concatenation. Emitting an empty result would silently drop the field from the enclosing message.</p>
+<p>Returns one encoded field that holds a sequence of bytes: the key, the length of <code>payload</code> and then <code>payload</code>.</p>
+<ul>
+  <li><code>field_number</code>: the number of the field in the schema. It must be from 1  through 0x1fffffff, which is not checked.</li>
+  <li><code>payload</code>: the UTF-8 bytes of a string, plain bytes, an encoded message,  or the joined values of a packed repeated field.</li>
+</ul>
+<p>Protobuf limits a payload to 0x7fffffff bytes. A longer one fails at runtime, because returning an empty result would silently drop the field from its message.</p>
 <p>references: <a href="../Bytes.html#type-bytes"><code>Bosatsu/Bytes::Bytes</code></a>, <a href="../Predef.html#type-int"><code>Int</code></a></p>
 <pre class="prettyprint"><code class="language-bosatsu">def field_length_delimited(field_number: Int, payload: Bosatsu/Bytes::Bytes) -&gt; Bosatsu/Bytes::Bytes
 </code></pre>
 <a id="value-field-varint"></a>
 <h3><a href="#field-varint" name="field-varint" class="anchor"><span class="anchor-link"></span></a><code>field_varint</code></h3>
+<p>Returns one encoded field that holds a variable-length integer: the key and then <code>encode_varint_u64(value)</code>.</p>
+<ul>
+  <li><code>field_number</code>: the number of the field in the schema. It must be from 1  through 0x1fffffff, which is not checked.</li>
+  <li><code>value</code>: the bits to write. Get them from the function for the type of  the field, such as <code>encode_int32</code> or <code>encode_bool</code>.</li>
+</ul>
 <p>references: <a href="../Bytes.html#type-bytes"><code>Bosatsu/Bytes::Bytes</code></a>, <a href="../Num/Int64.html#type-int64"><code>Bosatsu/Num/Int64::Int64</code></a>, <a href="../Predef.html#type-int"><code>Int</code></a></p>
 <pre class="prettyprint"><code class="language-bosatsu">def field_varint(field_number: Int, value: Bosatsu/Num/Int64::Int64) -&gt; Bosatsu/Bytes::Bytes
 </code></pre>
-<div class="nav-next">
-<p><strong>Next:</strong> <a href="../../../../generated/core_alpha/Bosatsu/Proto/WireTest.html"><code>Bosatsu/Proto/WireTest</code></a></p>
-</div>
-</div>
-<div class="large-3 show-for-large column" data-sticky-container>
-<nav class="sidebar sticky" data-sticky data-anchor="docs" data-sticky-on="large">
-<div class="page-nav">
-<div class="nav-title">On this page:</div>
-<div class="nav-toc">
-<ul>
-  <li><a href="../../../../generated/core_alpha/Bosatsu/Proto/Wire.html#bosatsu-proto-wire" class="header"><code>Bosatsu/Proto/Wire</code></a></li>
-</ul>
-</div>
-</div>
-</nav>
-</div>
-</div>
-
-</section>
-</div>
-
-</div>
-
-<footer class="site-footer">
-
-<section class="site-footer-nav">
-<div class="expanded row">
-<div class="small-12 large-offset-2 large-10 column">
-<div class="row site-footer-content">
-
-<div class="small-12 medium-4 large-3 text-center column">
-<div class="nav-links">
-<ul>
-<!-- <li><a href="https://www.example.com/products/">Products</a> -->
-</ul>
-</div>
-</div>
-
-</div>
-</div>
-</div>
-</section>
-
-<section class="site-footer-base">
-<div class="expanded row">
-<div class="small-12 large-offset-2 large-10 column">
-<div class="row site-footer-content">
-
-<div class="small-12 text-center large-9 column">
-
-<!--
-<div class="copyright">
-<span class="text">&copy; 2026</span>
-<a href="https://www.example.com" class="logo">logo</a>
-</div>
--->
-</div>
-
-</div>
-</div>
-</div>
-</section>
+</article>
+<footer>
+<span>Next <a href="../../../../compiler_errors.html">Common compiler errors</a></span>
 </footer>
-
-</div>
-</div>
+</main>
 </div>
 </body>
-
-<script type="text/javascript" src="../../../../lib/foundation/dist/foundation.min.js"></script>
-<script type="text/javascript">jQuery(document).foundation();</script>
-<script type="text/javascript" src="../../../../js/magellan.js"></script>
-
-<style type="text/css">@import "../../../../lib/prettify/prettify.css";</style>
-<script type="text/javascript" src="../../../../lib/prettify/prettify.js"></script>
-<script type="text/javascript" src="../../../../lib/prettify/lang-scala.js"></script>
-<script type="text/javascript">jQuery(function(){window.prettyPrint && prettyPrint()});</script>
-<script type="text/javascript">jQuery(function(jq){initOldVersionWarnings(jq, '0.0.0+1-7dfbae84-SNAPSHOT', 'https://github.com/johnynek/bosatsu')});</script>
-
-
 </html>

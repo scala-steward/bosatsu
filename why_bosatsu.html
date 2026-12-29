@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why Bosatsu? · Bosatsu Documentation</title>
+<meta name="description" content="Learn Bosatsu, build a project and browse the language and core library reference.">
+<link rel="canonical" href="https://johnynek.github.io/bosatsu/why_bosatsu.html">
+<link rel="stylesheet" href="css/bosatsu.css">
+<script defer src="lib/prettify/prettify.js"></script>
+<script defer src="lib/prettify/lang-scala.js"></script>
+<script defer src="js/bosatsu.js"></script>
+<script defer src="js/search.js"></script>
+</head>
+<body>
+<a class="skip" href="#docs">Skip to content</a>
+<header>
+<div class="masthead">
+<a class="brand" href="index.html">
+<svg width="36" height="32" viewBox="0 0 36 32" fill="currentColor" aria-hidden="true">
+<path d="M18 1Q8 12 18 24Q28 12 18 1Z"/>
+<path d="M2 9Q3 27 18 30Q15 14 2 9M34 9Q33 27 18 30Q21 14 34 9Z"/>
+</svg>
+Bosatsu
+</a>
+<span class="version">Development (main)</span>
+<nav aria-label="Quick links">
+<button id="search-open" type="button" aria-label="Search documentation" aria-haspopup="dialog" aria-keyshortcuts="/" hidden>
+<svg width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+<circle cx="8" cy="8" r="6"/><path d="m13 13 5 5"/>
+</svg>
+<span>Search docs</span><kbd>/</kbd>
+</button>
+<a href="generated/core_alpha/index.html">Core API</a>
+<a class="github" href="https://github.com/johnynek/bosatsu">GitHub</a>
+<a class="try" href="https://johnynek.github.io/bosatsu/compiler/">Try Bosatsu</a>
+</nav>
+</div>
+</header>
+<dialog id="search" aria-label="Search documentation">
+<div class="search-box">
+<input type="search" aria-label="Search guides, errors and the Core API" placeholder="Search documentation" autocomplete="off" spellcheck="false" autofocus>
+<button type="button" aria-label="Close search">Esc</button>
+</div>
+<div class="search-examples">
+Try
+<button type="button">pattern matching</button>
+<button type="button">map_List</button>
+<button type="button">unused value</button>
+</div>
+<div role="status"></div>
+<ul aria-label="Search results"></ul>
+<div class="search-keys" aria-hidden="true">
+<kbd>↑</kbd> <kbd>↓</kbd> Navigate
+<kbd>Enter</kbd> Open
+<kbd>Esc</kbd> Close
+</div>
+</dialog>
+<div class="layout">
+<nav class="sections" aria-label="Documentation">
+<details open>
+<summary>Documentation</summary>
+<ul>
+  <li><a href="start.html" class="page">Start here</a>
+  <ul>
+    <li><a href="why_bosatsu.html" class="active page">Why Bosatsu?</a></li>
+    <li><a href="getting_started.html" class="page">Getting started</a></li>
+    <li><a href="faq.html" class="page">Frequently asked questions</a></li>
+  </ul></li>
+  <li><a href="learn.html" class="page">Learn</a>
+  <ul>
+    <li><a href="pythonistas.html" class="page">Bosatsu for Pythonistas</a></li>
+    <li><a href="already_functional.html" class="page">Already Functional?</a></li>
+    <li><a href="writing_bosatsu_5_minutes.html" class="page">Writing Bosatsu in 5 minutes</a></li>
+    <li><a href="language_guide.html" class="page">Language Guide</a>
+    <ul>
+      <li><a href="language_values.html" class="page">Values and bindings</a></li>
+      <li><a href="language_functions.html" class="page">Functions and calls</a></li>
+      <li><a href="language_data.html" class="page">Data types and records</a></li>
+      <li><a href="language_patterns.html" class="page">Pattern matching</a></li>
+      <li><a href="language_recursion.html" class="page">Loops and recursion</a></li>
+      <li><a href="language_packages.html" class="page">Packages</a></li>
+      <li><a href="language_testing.html" class="page">Tests and effects</a></li>
+      <li><a href="language_types.html" class="page">Advanced types</a></li>
+    </ul></li>
+    <li><a href="idiomatic_bosatsu.html" class="page">Idiomatic Bosatsu</a></li>
+    <li><a href="naming_conventions.html" class="page">Naming Bosatsu APIs</a></li>
+    <li><a href="recursion.html" class="page">Recursion in Bosatsu</a></li>
+  </ul></li>
+  <li><a href="projects.html" class="page">Build projects</a>
+  <ul>
+    <li><a href="library.html" class="page">Build a library</a></li>
+    <li><a href="dependencies.html" class="page">Use a dependency</a></li>
+    <li><a href="publishing.html" class="page">Publish on GitHub</a></li>
+    <li><a href="bazel.html" class="page">Build with Bazel</a></li>
+    <li><a href="build_tools.html" class="page">Compiler commands for build tools</a></li>
+  </ul></li>
+  <li><a href="guides.html" class="page">How-to guides</a>
+  <ul>
+    <li><a href="generating_json.html" class="page">Generating JSON and YAML</a></li>
+    <li><a href="generating_protobuf.html" class="page">Generating Protobuf from Bosatsu Values</a></li>
+    <li><a href="debugging_with_eval.html" class="page">Debugging with <code>eval</code></a></li>
+    <li><a href="files_and_directories.html" class="page">Files and directories in core_alpha 10</a></li>
+    <li><a href="transpile_python.html" class="page">Compiling to Python</a></li>
+  </ul></li>
+  <li><a href="reference.html" class="page">Reference</a>
+  <ul>
+    <li><a href="generated/core_alpha/index.html" class="page">Core Alpha API</a>
+    <ul>
+      <li><a href="generated/core_alpha/Bosatsu/Predef.html" class="page"><code>Bosatsu/Predef</code></a></li>
+      <li><a href="generated/core_alpha/Bosatsu/Array.html" class="page"><code>Bosatsu/Array</code></a></li>
+      <li><a href="generated/core_alpha/Bosatsu/Bytes.html" class="page"><code>Bosatsu/Bytes</code></a></li>
+      <li><a href="generated/core_alpha/Bosatsu/Char.html" class="page"><code>Bosatsu/Char</code></a></li>
+      <li><a href="generated/core_alpha/Bosatsu/Dict.html" class="page"><code>Bosatsu/Dict</code></a></li>
+      <li><a href="generated/core_alpha/Bosatsu/List.html" class="page"><code>Bosatsu/List</code></a></li>
+      <li><a href="generated/core_alpha/Bosatsu/Num/Float64.html" class="page"><code>Bosatsu/Num/Float64</code></a></li>
+      <li><a href="generated/core_alpha/Bosatsu/Num/Int64.html" class="page"><code>Bosatsu/Num/Int64</code></a></li>
+      <li><a href="generated/core_alpha/Bosatsu/Option.html" class="page"><code>Bosatsu/Option</code></a></li>
+      <li><a href="generated/core_alpha/Bosatsu/Set.html" class="page"><code>Bosatsu/Set</code></a></li>
+      <li><a href="generated/core_alpha/Bosatsu/Eval.html" class="page"><code>Bosatsu/Eval</code></a></li>
+      <li><a href="generated/core_alpha/Bosatsu/Lazy.html" class="page"><code>Bosatsu/Lazy</code></a></li>
+      <li><a href="generated/core_alpha/Bosatsu/Prog.html" class="page"><code>Bosatsu/Prog</code></a></li>
+      <li><a href="generated/core_alpha/Bosatsu/Prog/Concurrent.html" class="page"><code>Bosatsu/Prog/Concurrent</code></a></li>
+      <li><a href="generated/core_alpha/Bosatsu/IO/Error.html" class="page"><code>Bosatsu/IO/Error</code></a></li>
+      <li><a href="generated/core_alpha/Bosatsu/IO/File.html" class="page"><code>Bosatsu/IO/File</code></a></li>
+      <li><a href="generated/core_alpha/Bosatsu/IO/Handle.html" class="page"><code>Bosatsu/IO/Handle</code></a></li>
+      <li><a href="generated/core_alpha/Bosatsu/IO/Path.html" class="page"><code>Bosatsu/IO/Path</code></a></li>
+      <li><a href="generated/core_alpha/Bosatsu/IO/Process.html" class="page"><code>Bosatsu/IO/Process</code></a></li>
+      <li><a href="generated/core_alpha/Bosatsu/IO/Random.html" class="page"><code>Bosatsu/IO/Random</code></a></li>
+      <li><a href="generated/core_alpha/Bosatsu/IO/Std.html" class="page"><code>Bosatsu/IO/Std</code></a></li>
+      <li><a href="generated/core_alpha/Bosatsu/IO/System.html" class="page"><code>Bosatsu/IO/System</code></a></li>
+      <li><a href="generated/core_alpha/Bosatsu/IO/Terminal.html" class="page"><code>Bosatsu/IO/Terminal</code></a></li>
+      <li><a href="generated/core_alpha/Bosatsu/IO/Time.html" class="page"><code>Bosatsu/IO/Time</code></a></li>
+      <li><a href="generated/core_alpha/Bosatsu/Json.html" class="page"><code>Bosatsu/Json</code></a></li>
+      <li><a href="generated/core_alpha/Bosatsu/Proto/Wire.html" class="page"><code>Bosatsu/Proto/Wire</code></a></li>
+    </ul></li>
+    <li><a href="compiler_errors.html" class="page">Common compiler errors</a></li>
+    <li><a href="cli.html" class="page">Command-line reference</a></li>
+    <li><a href="project_configuration.html" class="page">Project configuration</a></li>
+    <li><a href="platforms.html" class="page">Platforms and outputs</a></li>
+    <li><a href="glossary.html" class="page">Glossary</a></li>
+    <li><a href="core_alpha_10.html" class="page">Migrating to core_alpha 10</a></li>
+  </ul></li>
+  <li><a href="contribute.html" class="page">Contribute</a>
+  <ul>
+    <li><a href="design.html" class="page">Bosatsu Design Philosophy and Goals</a></li>
+    <li><a href="debugging_with_show.html" class="page">Inspecting Compiled Output with <code>show</code></a></li>
+    <li><a href="design-docs/index.html" class="page">Design Docs</a>
+    <ul>
+      <li><a href="design-docs/compiler_leveraging_type_inhabitedness.html" class="page">Compiler Leveraging Type Inhabitedness</a></li>
+      <li><a href="design-docs/pattern_guards_design.html" class="page">Pattern Guards Design</a></li>
+      <li><a href="design-docs/issue_1628_pattern_value_reuse_design.html" class="page">Issue 1628: Pattern Value Reuse in <code>TypedExprNormalization</code></a></li>
+      <li><a href="design-docs/issue_1676_default_values_struct_enum_design.html" class="page">Issue 1676: Default Values in Struct and Enum Constructors</a></li>
+      <li><a href="design-docs/issue_356_struct_update_syntax_design.html" class="page">Issue 356: Struct Update Syntax (<code>..old</code>)</a></li>
+      <li><a href="design-docs/well_typed_statement_generator_design.html" class="page">Well-Typed Statement Generator Design</a></li>
+      <li><a href="design-docs/quantifier-evidence-design.html" class="page">Quantifier Evidence on <code>TypedExpr.Annotation</code></a></li>
+      <li><a href="design-docs/issue_1718_instantiate_pushdown_unification_plan.html" class="page">Issue 1718: Instantiate/Pushdown Unification Plan</a></li>
+      <li><a href="design-docs/issue_1727_multi_parameter_group_recursion_design.html" class="page">Issue 1727: Tail-Loop Rewrite for Multi-Parameter-Group Functions</a></li>
+      <li><a href="design-docs/issue_1732_match_site_struct_scrutinee_elision_design.html" class="page">Issue 1732: Match-Site Struct/Tuple Scrutinee Elision in <code>Matchless</code></a></li>
+      <li><a href="design-docs/lexicographic_recur_design.html" class="page">Lexicographic <code>recur</code> Tuple Design</a></li>
+      <li><a href="design-docs/minimal_prog_io_tools_design.html" class="page">Minimal IO Functions for Basic Tools (<code>core_alpha</code> + <code>Prog</code>)</a></li>
+      <li><a href="design-docs/prog_concurrency_design.html" class="page">Prog Concurrency API Design</a></li>
+      <li><a href="design-docs/cli_host_io_additions_design.html" class="page">Host IO Additions for CLI Tools: Timeouts, System Info, Randomness, File Metadata and Terminals</a></li>
+      <li><a href="design-docs/recur_int_decrease_design.html" class="page"><code>recur</code> Type-Directed Decrease Design</a></li>
+    </ul></li>
+  </ul></li>
+</ul>
+</details>
+</nav>
+<nav class="outline" aria-label="On this page">
+<details open>
+<summary>On this page</summary>
+<ul>
+  <li><a href="why_bosatsu.html#why-bosatsu-" class="header">Why Bosatsu?</a>
+  <ul>
+    <li><a href="why_bosatsu.html#try-changing-a-rule" class="header">Try changing a rule</a></li>
+    <li><a href="why_bosatsu.html#where-do-errors-go-" class="header">Where do errors go?</a></li>
+    <li><a href="why_bosatsu.html#use-the-result" class="header">Use the result</a></li>
+    <li><a href="why_bosatsu.html#what-can-i-tell-from-one-file-" class="header">What can I tell from one file?</a></li>
+    <li><a href="why_bosatsu.html#safe-composition" class="header">Safe composition</a></li>
+    <li><a href="why_bosatsu.html#substitution-and-evaluation-order" class="header">Substitution and evaluation order</a></li>
+    <li><a href="why_bosatsu.html#how-does-bosatsu-compare-" class="header">How does Bosatsu compare?</a></li>
+    <li><a href="why_bosatsu.html#how-fast-is-the-generated-c-" class="header">How fast is the generated C?</a></li>
+    <li><a href="why_bosatsu.html#when-is-bosatsu-a-poor-fit-" class="header">When is Bosatsu a poor fit?</a></li>
+  </ul></li>
+</ul>
+</details>
+</nav>
+<main id="docs" tabindex="-1">
+<nav class="breadcrumbs" aria-label="Breadcrumb"><ul>
+  <li><a href="index.html">Bosatsu Documentation</a></li>
+  <li><a href="start.html">Start here</a></li>
+  <li>Why Bosatsu?</li>
+</ul></nav>
+<article>
+<h1><a href="#why-bosatsu-" name="why-bosatsu-" class="anchor"><span class="anchor-link"></span></a>Why Bosatsu?</h1>
+<p><strong>What can go wrong when you call a function you&rsquo;ve never read?</strong> Suppose a library offers <code>replicas: Environment -&gt; Int</code>. In Bosatsu, you can rely on getting an integer for every environment, even if the implementation calls a hundred other functions.</p>
+<p>Two guarantees work together. <strong>Type soundness</strong> means the result has the promised type. <strong>Totality</strong> means the function must produce that result. Pure Bosatsu has no panics, exceptions or casts, and the compiler rejects recursion that it can&rsquo;t prove terminates.</p>
+<p>That leaves <a href="faq.html#can-a-terminating-function-still-run-out-of-resources-"><strong>resource exhaustion</strong></a>. A computation can run out of memory (OOM), including stack space, or exceed a runtime size limit. The guarantee assumes a working compiler and runtime and that any external implementations honor their contracts. It gives no deadline and can&rsquo;t tell you whether the integer is the right one.</p>
+<p>Bosatsu <a href="platforms.html#run-the-same-program-two-ways">compiles to C</a>. In a <a href="#how-fast-is-the-generated-c-">JSON parsing benchmark</a>, the generated code took roughly <strong>2–3× as long as hand-tuned C</strong> on three files from the repository.</p>
+<h2><a href="#try-changing-a-rule" name="try-changing-a-rule" class="anchor"><span class="anchor-link"></span></a>Try changing a rule</h2>
+<p>Suppose a shop runs one copy of its service in preview and three in production. What does the compiler check about that rule?</p>
+<p>Paste this package into the <a href="https://johnynek.github.io/bosatsu/compiler/">browser compiler</a> and click <strong>evaluate</strong>. Look for <code>name: &#39;shop&#39;</code> and <code>replicas: 3</code>.</p>
+<pre class="prettyprint"><button class="snippet-button copy-snippet" title="Copy snippet to clipboard">copy</button><a class="snippet-button go-to-source" href="https://github.com/johnynek/bosatsu/tree/main/docs/examples/config/Config.bosatsu" target="_blank" title="Go to snippet source">source</a><code class="language-bosatsu">package MyLib/Config
+
+export (Config(), production)
+
+enum Environment: Preview, Production
+struct Config(name: String, replicas: Int)
+
+def replicas(env: Environment) -&gt; Int:
+  match env:
+    case Preview: 1
+    case Production: 3
+
+test = Assertion(
+  replicas(Production) matches 3,
+  &quot;production needs three copies&quot;
+)
+
+production = Config { name: &quot;shop&quot;, replicas: replicas(Production) }</code></pre>
+<p>Try these three changes in order.</p>
+<ol>
+  <li><strong>Make the function call itself forever.</strong> Replace <code>match env:</code>  with <code>loop env:</code> and <code>case Production: 3</code> with  <code>case Production: replicas(Production)</code>. Every case is covered and  the recursive call promises an <code>Int</code>. Click <strong>evaluate</strong>. The compiler  rejects the call because it repeats the same input. Undo both edits.</li>
+  <li><strong>Add <code>Staging</code> to <code>Environment</code>.</strong> Click <strong>evaluate</strong> again. The  compiler reports <code>non-total match, missing: Staging</code>. Even though  the last line still asks for production, <code>replicas</code> promises an  answer for every environment. Add <code>case Staging: 2</code> to make that  decision explicit.</li>
+  <li><strong>Change the production count to <code>30</code>.</strong> Evaluation succeeds. Both  <code>3</code> and <code>30</code> are integers. Click <strong>test</strong> and the assertion catches  the extra zero. Put <code>3</code> back and run the test again.</li>
+</ol>
+<p>The compiler checks that every environment gets a count. The test records the count the shop actually wants.</p>
+<h2><a href="#where-do-errors-go-" name="where-do-errors-go-" class="anchor"><span class="anchor-link"></span></a>Where do errors go?</h2>
+<p>If a user supplies the count as text, some inputs won&rsquo;t be numbers. The built-in <a href="generated/core_alpha/Bosatsu/Predef.html#value-string-to-int"><code>string_to_Int</code></a> has type <code>String -&gt; Option[Int]</code>. It returns <code>Some(3)</code> for <code>&quot;3&quot;</code> and <code>None</code> for <code>&quot;three&quot;</code>. Both are ordinary return values.</p>
+<p>To get an <code>Int</code>, the caller must decide what to do when parsing fails. It might use a default for preview. For production it might pass <code>None</code> back to the command-line tool so the tool can reject the deployment. The type keeps that choice visible across calls.</p>
+<p>Reading a file adds another possibility. The file might be missing. <a href="language_testing.html#purity-effects-and-prog"><code>Prog[err, a]</code></a> describes an action with an explicit error type. Constructing the description terminates. <a href="faq.html#can-i-write-an-interpreter-or-a-server-loop-">Running it</a> can wait for input or keep serving requests indefinitely.</p>
+<h2><a href="#use-the-result" name="use-the-result" class="anchor"><span class="anchor-link"></span></a>Use the result</h2>
+<p>Keep the decision in <code>replicas</code> and choose the output your consumer needs.</p>
+<ul>
+  <li><a href="generating_json.html#write-json">Write JSON</a> for a service that  expects <code>{&quot;name&quot;: &quot;shop&quot;, &quot;replicas&quot;: 3}</code>.</li>
+  <li><a href="generating_json.html#write-yaml">Write YAML</a> for a deployment file  from the same <code>production</code> value.</li>
+  <li><a href="generating_protobuf.html#encode-a-message">Encode a protobuf message</a>  when another program already defines the fields in a <code>.proto</code> schema.  The example maps <code>production</code> into the generated <code>AppConfig</code> type and  checks the bytes by decoding them.</li>
+</ul>
+<p>For an executable, keep the rule pure and use <a href="already_functional.html#where-effects-run"><code>Prog</code> and <code>Main</code></a> for the part that reads input or writes a file. See how <a href="https://github.com/johnynek/zafu/blob/main/src/Zafu/Tool/JsonFormat.bosatsu">Zafu&rsquo;s JSON formatter</a> separates formatting from terminal I/O.</p>
+<h2><a href="#what-can-i-tell-from-one-file-" name="what-can-i-tell-from-one-file-" class="anchor"><span class="anchor-link"></span></a>What can I tell from one file?</h2>
+<p>Imagine reviewing a change to <code>replicas</code>. Could it read an environment variable, update a global counter or wait for a network request?</p>
+<p>The type <code>Environment -&gt; Int</code> tells you the function computes a number from its input. Values are immutable. Pure functions can&rsquo;t perform I/O or throw exceptions, and the compiler checks that recursive calls make progress. You can call the function in a test without setting up the deployment environment.</p>
+<p>You can also <a href="design.html#names-are-stricter-than-types">trace each name</a>. <code>Config</code> comes from this file. <code>Int</code> and <code>Assertion</code> come from the built-in <a href="generated/core_alpha/Bosatsu/Predef.html">Predef</a>. The <code>export</code> line lets clients use <code>production</code> and take a <code>Config</code> apart. Everything else, including <code>replicas</code>, is private by default.</p>
+<h2><a href="#safe-composition" name="safe-composition" class="anchor"><span class="anchor-link"></span></a>Safe composition</h2>
+<p>You can pass <code>replicas(Production)</code> straight to <code>Config</code> because you can trust the result type. What if another team takes over the scaling rule? Move <code>Environment</code> and <code>replicas</code> to <code>MyLib/Scaling</code> and export <code>Environment()</code> and <code>replicas</code> there. Here&rsquo;s the new header for <code>MyLib/Config</code>.</p>
+<pre class="prettyprint"><code class="language-bosatsu">package MyLib/Config
+
+from MyLib/Scaling import Production, replicas
+export (Config(), production)
+</code></pre>
+<p>The <a href="language_packages.html#public-dependencies">header</a> tells you that the dependency is private. There&rsquo;s no <code>exposes MyLib/Scaling</code>. If you add <code>default_env = Production</code> and export <code>default_env</code>, the compiler flags the missing declaration. The inferred type <code>Environment</code> would make the scaling package part of your API.</p>
+<p>With the original exports, clients can <a href="build_tools.html#separate-compilation">compile against the interface</a> of <code>MyLib/Config</code> alone. If each team publishes a library, clients can even <a href="dependencies.html#the-diamond-dependency-problem">use a different major version</a> of the scaling library in the same program. When you publish an update, Bosatsu <a href="publishing.html#check-the-next-version">checks that compatible releases preserve the public API</a>.</p>
+<h2><a href="#substitution-and-evaluation-order" name="substitution-and-evaluation-order" class="anchor"><span class="anchor-link"></span></a>Substitution and evaluation order</h2>
+<p>Suppose the shop can disable a service. Add these lines to the <a href="#try-changing-a-rule">original configuration example</a>.</p>
+<pre class="prettyprint"><code class="language-bosatsu">def count(env: Environment, enabled: Bool) -&gt; Int:
+  n = replicas(env)
+  n if enabled else 0
+
+disabled = count(Production, False)
+</code></pre>
+<p>The <strong>substitution principle</strong> lets you replace a pure expression with its value. You can also substitute <code>replicas(env)</code> for <code>n</code> and write the whole body as <code>replicas(env) if enabled else 0</code>.</p>
+<p>Both versions return <code>0</code> here. The second can skip the call to <code>replicas</code>. Purity means there&rsquo;s no side effect to lose. Totality means there&rsquo;s no exception or infinite loop that skipping the call could hide.</p>
+<p>The optimizer can use the same reasoning to move work into or out of a branch, share a repeated calculation or evaluate independent expressions in either order. These choices can change time and memory use while preserving the result.</p>
+<h2><a href="#how-does-bosatsu-compare-" name="how-does-bosatsu-compare-" class="anchor"><span class="anchor-link"></span></a>How does Bosatsu compare?</h2>
+<p>Exhaustive matching is only part of the guarantee. <a href="https://doc.rust-lang.org/book/ch06-02-match.html">Rust requires exhaustive matches</a> and <a href="https://docs.scala-lang.org/scala3/reference/error-codes/E029.html">Scala can warn about missing cases</a>. The first experiment above covers every case and still fails Bosatsu&rsquo;s termination check.</p>
+<p>In <strong>Rust</strong>, a function returning an integer can still <a href="https://doc.rust-lang.org/book/ch09-01-unrecoverable-errors-with-panic.html">panic</a> or <a href="https://doc.rust-lang.org/reference/expressions/loop-expr.html#infinite-loops">loop forever</a>. Rust also permits operations such as <a href="https://doc.rust-lang.org/std/mem/fn.transmute.html"><code>transmute</code></a> in <code>unsafe</code> code. The programmer must ensure the bits represent a valid value of the destination type.</p>
+<p>In <strong>Haskell</strong>, every type includes <a href="https://www.haskell.org/onlinereport/haskell2010/haskellch3.html">bottom (<code>⊥</code>)</a> in its semantics. An expression of type <code>Int</code> can fail with <code>error</code> or run forever when evaluated. Pure Bosatsu has no bottom. You can&rsquo;t implement <a href="language_types.html#function-types"><code>cast: forall a, b. a -&gt; b</code></a>. The caller chooses <code>b</code>. An unrelated value of type <code>a</code> gives you no way to produce a <code>b</code>. You can&rsquo;t escape that obligation by crashing or diverging.</p>
+<p>Haskell also supports substitution. Its <a href="https://www.haskell.org/onlinereport/haskell2010/haskellch6.html">non-strict evaluation</a> lets <code>const 0 loop</code> return <code>0</code> even if <code>loop</code> runs forever. Forcing that unused argument would turn a terminating program into an infinite loop. Totality rules out that possibility in pure Bosatsu.</p>
+<p>Other familiar features can help you get started.</p>
+<table>
+  <thead>
+    <tr>
+      <th>If you know </th>
+      <th>What to look for in Bosatsu </th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><a href="https://docs.python.org/3/library/typing.html">Python</a> </td>
+      <td>Indentation and comprehensions carry over. Bosatsu checks types before evaluation and can infer types you leave out. Try <a href="pythonistas.html">Bosatsu for Pythonistas</a>. </td>
+    </tr>
+    <tr>
+      <td><a href="https://bazel.build/rules/language">Starlark in Bazel</a> </td>
+      <td>Both use Python-like syntax for configuration. Bosatsu checks types statically, keeps lists immutable and allows recursion when the compiler can prove it terminates. </td>
+    </tr>
+    <tr>
+      <td><a href="https://docs.dhall-lang.org/howtos/How-to-translate-recursive-code-to-Dhall.html">Dhall</a> </td>
+      <td>Both check termination. In Bosatsu you can define a recursive tree type and use <code>recur</code> directly on its children. </td>
+    </tr>
+    <tr>
+      <td><a href="https://www.haskell.org/onlinereport/haskell2010/haskellch3.html#x8-260003.3">Haskell</a> </td>
+      <td>Pure functions and explicit effects will feel familiar. Bosatsu functions take a fixed number of arguments. To add five to each price, pass <code>n -&gt; add(n, 5)</code> to <code>map_List</code>. </td>
+    </tr>
+    <tr>
+      <td><a href="https://docs.scala-lang.org/tour/classes.html">Scala</a> </td>
+      <td>You can chain calls with dots. In Bosatsu, <code>order.price()</code> calls the function <code>price</code> in scope. The type of <code>order</code> has no methods. </td>
+    </tr>
+    <tr>
+      <td><a href="https://doc.rust-lang.org/book/ch06-02-match.html">Rust</a> </td>
+      <td>Enums and exhaustive matches work much the same way. In Bosatsu you can reuse the original value after matching on it without managing ownership. </td>
+    </tr>
+    <tr>
+      <td><a href="https://guide.elm-lang.org/architecture/">Elm</a> </td>
+      <td>You can write a pure update function that computes a new model. Where Elm applications return commands to the runtime, Bosatsu programs describe effects with <code>Prog</code>. </td>
+    </tr>
+    <tr>
+      <td><a href="https://tour.gleam.run/functions/pipelines/">Gleam</a> </td>
+      <td>A pipeline can pass its result to the next function&rsquo;s first argument. Bosatsu puts that argument before the dot, as in <code>prices.foldl_List(0, add)</code>. </td>
+    </tr>
+  </tbody>
+</table>
+<p>If you&rsquo;re comfortable with functional programming, <a href="already_functional.html">Already Functional?</a> walks through arity, sequencing and recursion in one checkout.</p>
+<h2><a href="#how-fast-is-the-generated-c-" name="how-fast-is-the-generated-c-" class="anchor"><span class="anchor-link"></span></a>How fast is the generated C?</h2>
+<p>The project compared <a href="generated/core_alpha/Bosatsu/Json.html#value-parse-json">Bosatsu&rsquo;s JSON parser</a> compiled to C with a hand-written C parser on the same inputs. The optimized build took <strong>2.35–3.45× the C reference time</strong> on three repository files. For the library configuration, the median parse took 9.19 microseconds in generated C and 3.61 in hand-written C.</p>
+<p>The ratio depends on the input. The same experiment measured 1.75× on an array of 512 short strings and 10.26× on a string with many escapes and surrogate pairs. The <a href="https://github.com/johnynek/bosatsu/blob/7dfbae842eacd2d6460a9d0b3f3b830ebac7e84a/docs/design/matchless-cursor-spike.md#end-to-end-times">measurements and reproduction steps</a> cover parsing on arm64 with Apple Clang, excluding file I/O. Benchmark your own workload when performance matters.</p>
+<h2><a href="#when-is-bosatsu-a-poor-fit-" name="when-is-bosatsu-a-poor-fit-" class="anchor"><span class="anchor-link"></span></a>When is Bosatsu a poor fit?</h2>
+<ul>
+  <li><strong>A short, static file.</strong> If you only need two literal settings,  keeping the YAML may be simpler. A generator pays off when several  files share a rule or need to change together.</li>
+  <li><strong>A project built around a specific library.</strong> Check the  <a href="generated/core_alpha/index.html">available packages</a> first. The  ecosystem is small. If a Python SDK does most of the work, keeping  that part in Python and exchanging JSON can be easier.</li>
+  <li><strong>An algorithm whose termination argument is hard to express.</strong>  The compiler can reject a function you know terminates. You may  need to change the data structure, supply a step limit or describe  an ongoing process with <code>Prog</code>.</li>
+</ul>
+<p>Try <a href="getting_started.html">running a project locally</a> or read the <a href="faq.html">FAQ</a> for the limits of the guarantees.</p>
+</article>
+<footer>
+<a href="https://github.com/johnynek/bosatsu/tree/main/docs/src/main/paradox/why_bosatsu.md">Page source</a>
+<span>Next <a href="getting_started.html">Getting started</a></span>
+</footer>
+</main>
+</div>
+</body>
+</html>

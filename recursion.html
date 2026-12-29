@@ -1,136 +1,246 @@
-<!DOCTYPE html>
-<html class="no-js" lang="en">
-
+<!doctype html>
+<html lang="en">
 <head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Recursion in Bosatsu · Bosatsu Documentation</title>
-<meta charset="utf-8"/>
-<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<meta name="description" content='paradox docs'/>
-<link rel="canonical" href="https://github.com/johnynek/bosatsurecursion.html"/>
-<link href="https://fonts.googleapis.com/css?family=Roboto:100normal,100italic,300normal,300italic,400normal,400italic,500normal,500italic,700normal,700italic,900normal,900italicc" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="lib/jquery/jquery.min.js"></script>
-<script type="text/javascript" src="js/page.js"></script>
-<script type="text/javascript" src="js/warnOldVersion.js"></script>
-<script type="text/javascript" src="js/groups.js"></script>
-<script type="text/javascript" src="js/snippets.js"></script>
-<link rel="stylesheet" type="text/css" href="lib/foundation/dist/foundation.min.css"/>
-<link rel="stylesheet" type="text/css" href="css/page.css"/>
-
-<!--
-<link rel="shortcut icon" href="images/favicon.ico" />
--->
+<meta name="description" content="Learn Bosatsu, build a project and browse the language and core library reference.">
+<link rel="canonical" href="https://johnynek.github.io/bosatsu/recursion.html">
+<link rel="stylesheet" href="css/bosatsu.css">
+<script defer src="lib/prettify/prettify.js"></script>
+<script defer src="lib/prettify/lang-scala.js"></script>
+<script defer src="js/bosatsu.js"></script>
+<script defer src="js/search.js"></script>
 </head>
-
 <body>
-<div class="off-canvas-wrapper">
-<div class="off-canvas-wrapper-inner" data-off-canvas-wrapper>
-
-<div class="off-canvas position-left" id="off-canvas-menu" data-off-canvas>
-<nav class="off-canvas-nav">
-<div class="nav-home">
-<a href="index.html" >
-<span class="home-icon">⌂</span>Bosatsu Documentation
+<a class="skip" href="#docs">Skip to content</a>
+<header>
+<div class="masthead">
+<a class="brand" href="index.html">
+<svg width="36" height="32" viewBox="0 0 36 32" fill="currentColor" aria-hidden="true">
+<path d="M18 1Q8 12 18 24Q28 12 18 1Z"/>
+<path d="M2 9Q3 27 18 30Q15 14 2 9M34 9Q33 27 18 30Q21 14 34 9Z"/>
+</svg>
+Bosatsu
 </a>
-<div class="version-number">
-0.0.0+1-7dfbae84*
-</div>
-</div>
-<div class="nav-toc">
-<ul>
-  <li><a href="design.html" class="page">Bosatsu Design Philosophy and Goals</a></li>
-  <li><a href="design-docs/index.html" class="page">Design Docs</a></li>
-  <li><a href="getting_started.html" class="page">Getting started (new repo)</a></li>
-  <li><a href="writing_bosatsu_5_minutes.html" class="page">Writing Bosatsu in 5 minutes</a></li>
-  <li><a href="language_guide.html" class="page">Language Guide</a></li>
-  <li><a href="naming_conventions.html" class="page">Naming Bosatsu APIs</a></li>
-  <li><a href="recursion.html" class="active page">Recursion in Bosatsu</a></li>
-  <li><a href="generating_json.html" class="page">Generating JSON from Bosatsu Values</a></li>
-  <li><a href="generating_protobuf.html" class="page">Generating Protobuf from Bosatsu Values</a></li>
-  <li><a href="debugging_with_eval.html" class="page">Debugging with <code>eval</code></a></li>
-  <li><a href="debugging_with_show.html" class="page">Inspecting Compiled Output with <code>show</code></a></li>
-  <li><a href="transpile_python.html" class="page">Compiling to Python</a></li>
-  <li><a href="files_and_directories.html" class="page">Files and directories in core_alpha 10</a></li>
-  <li><a href="core_alpha_10.html" class="page">Migrating to core_alpha 10</a></li>
-  <li><a href="generated/core_alpha/index.html" class="page">Core Alpha API</a></li>
-</ul>
-</div>
-
+<span class="version">Development (main)</span>
+<nav aria-label="Quick links">
+<button id="search-open" type="button" aria-label="Search documentation" aria-haspopup="dialog" aria-keyshortcuts="/" hidden>
+<svg width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+<circle cx="8" cy="8" r="6"/><path d="m13 13 5 5"/>
+</svg>
+<span>Search docs</span><kbd>/</kbd>
+</button>
+<a href="generated/core_alpha/index.html">Core API</a>
+<a class="github" href="https://github.com/johnynek/bosatsu">GitHub</a>
+<a class="try" href="https://johnynek.github.io/bosatsu/compiler/">Try Bosatsu</a>
 </nav>
-</div>
-
-<div class="off-canvas-content" data-off-canvas-content>
-
-<header class="site-header expanded row">
-<div class="small-12 column">
-<a href="#" class="off-canvas-toggle hide-for-medium" data-toggle="off-canvas-menu"><svg class="svg-icon svg-icon-menu" version="1.1" id="Menu" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="0 0 20 20" enable-background="new 0 0 20 20" xml:space="preserve"> <path class="svg-icon-menu-path" fill="#53CDEC" d="M16.4,9H3.6C3.048,9,3,9.447,3,10c0,0.553,0.048,1,0.6,1H16.4c0.552,0,0.6-0.447,0.6-1C17,9.447,16.952,9,16.4,9z M16.4,13
-H3.6C3.048,13,3,13.447,3,14c0,0.553,0.048,1,0.6,1H16.4c0.552,0,0.6-0.447,0.6-1C17,13.447,16.952,13,16.4,13z M3.6,7H16.4
-C16.952,7,17,6.553,17,6c0-0.553-0.048-1-0.6-1H3.6C3.048,5,3,5.447,3,6C3,6.553,3.048,7,3.6,7z"/></svg>
-</a>
-<div class="title"><a href="index.html">Bosatsu Documentation</a></div>
-
-<!--
-<a href="https://www.example.com" class="logo show-for-medium">logo</a>
--->
 </div>
 </header>
-
-<div class="expanded row">
-
-<div class="medium-3 large-2 show-for-medium column">
-<nav class="site-nav">
-<div class="nav-home">
-<a href="index.html" >
-<span class="home-icon">⌂</span>Bosatsu Documentation
-</a>
-<div class="version-number">
-0.0.0+1-7dfbae84*
+<dialog id="search" aria-label="Search documentation">
+<div class="search-box">
+<input type="search" aria-label="Search guides, errors and the Core API" placeholder="Search documentation" autocomplete="off" spellcheck="false" autofocus>
+<button type="button" aria-label="Close search">Esc</button>
 </div>
+<div class="search-examples">
+Try
+<button type="button">pattern matching</button>
+<button type="button">map_List</button>
+<button type="button">unused value</button>
 </div>
-<div class="nav-toc">
+<div role="status"></div>
+<ul aria-label="Search results"></ul>
+<div class="search-keys" aria-hidden="true">
+<kbd>↑</kbd> <kbd>↓</kbd> Navigate
+<kbd>Enter</kbd> Open
+<kbd>Esc</kbd> Close
+</div>
+</dialog>
+<div class="layout">
+<nav class="sections" aria-label="Documentation">
+<details open>
+<summary>Documentation</summary>
 <ul>
-  <li><a href="design.html" class="page">Bosatsu Design Philosophy and Goals</a></li>
-  <li><a href="design-docs/index.html" class="page">Design Docs</a></li>
-  <li><a href="getting_started.html" class="page">Getting started (new repo)</a></li>
-  <li><a href="writing_bosatsu_5_minutes.html" class="page">Writing Bosatsu in 5 minutes</a></li>
-  <li><a href="language_guide.html" class="page">Language Guide</a></li>
-  <li><a href="naming_conventions.html" class="page">Naming Bosatsu APIs</a></li>
-  <li><a href="recursion.html" class="active page">Recursion in Bosatsu</a></li>
-  <li><a href="generating_json.html" class="page">Generating JSON from Bosatsu Values</a></li>
-  <li><a href="generating_protobuf.html" class="page">Generating Protobuf from Bosatsu Values</a></li>
-  <li><a href="debugging_with_eval.html" class="page">Debugging with <code>eval</code></a></li>
-  <li><a href="debugging_with_show.html" class="page">Inspecting Compiled Output with <code>show</code></a></li>
-  <li><a href="transpile_python.html" class="page">Compiling to Python</a></li>
-  <li><a href="files_and_directories.html" class="page">Files and directories in core_alpha 10</a></li>
-  <li><a href="core_alpha_10.html" class="page">Migrating to core_alpha 10</a></li>
-  <li><a href="generated/core_alpha/index.html" class="page">Core Alpha API</a></li>
+  <li><a href="start.html" class="page">Start here</a>
+  <ul>
+    <li><a href="why_bosatsu.html" class="page">Why Bosatsu?</a></li>
+    <li><a href="getting_started.html" class="page">Getting started</a></li>
+    <li><a href="faq.html" class="page">Frequently asked questions</a></li>
+  </ul></li>
+  <li><a href="learn.html" class="page">Learn</a>
+  <ul>
+    <li><a href="pythonistas.html" class="page">Bosatsu for Pythonistas</a></li>
+    <li><a href="already_functional.html" class="page">Already Functional?</a></li>
+    <li><a href="writing_bosatsu_5_minutes.html" class="page">Writing Bosatsu in 5 minutes</a></li>
+    <li><a href="language_guide.html" class="page">Language Guide</a>
+    <ul>
+      <li><a href="language_values.html" class="page">Values and bindings</a></li>
+      <li><a href="language_functions.html" class="page">Functions and calls</a></li>
+      <li><a href="language_data.html" class="page">Data types and records</a></li>
+      <li><a href="language_patterns.html" class="page">Pattern matching</a></li>
+      <li><a href="language_recursion.html" class="page">Loops and recursion</a></li>
+      <li><a href="language_packages.html" class="page">Packages</a></li>
+      <li><a href="language_testing.html" class="page">Tests and effects</a></li>
+      <li><a href="language_types.html" class="page">Advanced types</a></li>
+    </ul></li>
+    <li><a href="idiomatic_bosatsu.html" class="page">Idiomatic Bosatsu</a></li>
+    <li><a href="naming_conventions.html" class="page">Naming Bosatsu APIs</a></li>
+    <li><a href="recursion.html" class="active page">Recursion in Bosatsu</a></li>
+  </ul></li>
+  <li><a href="projects.html" class="page">Build projects</a>
+  <ul>
+    <li><a href="library.html" class="page">Build a library</a></li>
+    <li><a href="dependencies.html" class="page">Use a dependency</a></li>
+    <li><a href="publishing.html" class="page">Publish on GitHub</a></li>
+    <li><a href="bazel.html" class="page">Build with Bazel</a></li>
+    <li><a href="build_tools.html" class="page">Compiler commands for build tools</a></li>
+  </ul></li>
+  <li><a href="guides.html" class="page">How-to guides</a>
+  <ul>
+    <li><a href="generating_json.html" class="page">Generating JSON and YAML</a></li>
+    <li><a href="generating_protobuf.html" class="page">Generating Protobuf from Bosatsu Values</a></li>
+    <li><a href="debugging_with_eval.html" class="page">Debugging with <code>eval</code></a></li>
+    <li><a href="files_and_directories.html" class="page">Files and directories in core_alpha 10</a></li>
+    <li><a href="transpile_python.html" class="page">Compiling to Python</a></li>
+  </ul></li>
+  <li><a href="reference.html" class="page">Reference</a>
+  <ul>
+    <li><a href="generated/core_alpha/index.html" class="page">Core Alpha API</a>
+    <ul>
+      <li><a href="generated/core_alpha/Bosatsu/Predef.html" class="page"><code>Bosatsu/Predef</code></a></li>
+      <li><a href="generated/core_alpha/Bosatsu/Array.html" class="page"><code>Bosatsu/Array</code></a></li>
+      <li><a href="generated/core_alpha/Bosatsu/Bytes.html" class="page"><code>Bosatsu/Bytes</code></a></li>
+      <li><a href="generated/core_alpha/Bosatsu/Char.html" class="page"><code>Bosatsu/Char</code></a></li>
+      <li><a href="generated/core_alpha/Bosatsu/Dict.html" class="page"><code>Bosatsu/Dict</code></a></li>
+      <li><a href="generated/core_alpha/Bosatsu/List.html" class="page"><code>Bosatsu/List</code></a></li>
+      <li><a href="generated/core_alpha/Bosatsu/Num/Float64.html" class="page"><code>Bosatsu/Num/Float64</code></a></li>
+      <li><a href="generated/core_alpha/Bosatsu/Num/Int64.html" class="page"><code>Bosatsu/Num/Int64</code></a></li>
+      <li><a href="generated/core_alpha/Bosatsu/Option.html" class="page"><code>Bosatsu/Option</code></a></li>
+      <li><a href="generated/core_alpha/Bosatsu/Set.html" class="page"><code>Bosatsu/Set</code></a></li>
+      <li><a href="generated/core_alpha/Bosatsu/Eval.html" class="page"><code>Bosatsu/Eval</code></a></li>
+      <li><a href="generated/core_alpha/Bosatsu/Lazy.html" class="page"><code>Bosatsu/Lazy</code></a></li>
+      <li><a href="generated/core_alpha/Bosatsu/Prog.html" class="page"><code>Bosatsu/Prog</code></a></li>
+      <li><a href="generated/core_alpha/Bosatsu/Prog/Concurrent.html" class="page"><code>Bosatsu/Prog/Concurrent</code></a></li>
+      <li><a href="generated/core_alpha/Bosatsu/IO/Error.html" class="page"><code>Bosatsu/IO/Error</code></a></li>
+      <li><a href="generated/core_alpha/Bosatsu/IO/File.html" class="page"><code>Bosatsu/IO/File</code></a></li>
+      <li><a href="generated/core_alpha/Bosatsu/IO/Handle.html" class="page"><code>Bosatsu/IO/Handle</code></a></li>
+      <li><a href="generated/core_alpha/Bosatsu/IO/Path.html" class="page"><code>Bosatsu/IO/Path</code></a></li>
+      <li><a href="generated/core_alpha/Bosatsu/IO/Process.html" class="page"><code>Bosatsu/IO/Process</code></a></li>
+      <li><a href="generated/core_alpha/Bosatsu/IO/Random.html" class="page"><code>Bosatsu/IO/Random</code></a></li>
+      <li><a href="generated/core_alpha/Bosatsu/IO/Std.html" class="page"><code>Bosatsu/IO/Std</code></a></li>
+      <li><a href="generated/core_alpha/Bosatsu/IO/System.html" class="page"><code>Bosatsu/IO/System</code></a></li>
+      <li><a href="generated/core_alpha/Bosatsu/IO/Terminal.html" class="page"><code>Bosatsu/IO/Terminal</code></a></li>
+      <li><a href="generated/core_alpha/Bosatsu/IO/Time.html" class="page"><code>Bosatsu/IO/Time</code></a></li>
+      <li><a href="generated/core_alpha/Bosatsu/Json.html" class="page"><code>Bosatsu/Json</code></a></li>
+      <li><a href="generated/core_alpha/Bosatsu/Proto/Wire.html" class="page"><code>Bosatsu/Proto/Wire</code></a></li>
+    </ul></li>
+    <li><a href="compiler_errors.html" class="page">Common compiler errors</a></li>
+    <li><a href="cli.html" class="page">Command-line reference</a></li>
+    <li><a href="project_configuration.html" class="page">Project configuration</a></li>
+    <li><a href="platforms.html" class="page">Platforms and outputs</a></li>
+    <li><a href="glossary.html" class="page">Glossary</a></li>
+    <li><a href="core_alpha_10.html" class="page">Migrating to core_alpha 10</a></li>
+  </ul></li>
+  <li><a href="contribute.html" class="page">Contribute</a>
+  <ul>
+    <li><a href="design.html" class="page">Bosatsu Design Philosophy and Goals</a></li>
+    <li><a href="debugging_with_show.html" class="page">Inspecting Compiled Output with <code>show</code></a></li>
+    <li><a href="design-docs/index.html" class="page">Design Docs</a>
+    <ul>
+      <li><a href="design-docs/compiler_leveraging_type_inhabitedness.html" class="page">Compiler Leveraging Type Inhabitedness</a></li>
+      <li><a href="design-docs/pattern_guards_design.html" class="page">Pattern Guards Design</a></li>
+      <li><a href="design-docs/issue_1628_pattern_value_reuse_design.html" class="page">Issue 1628: Pattern Value Reuse in <code>TypedExprNormalization</code></a></li>
+      <li><a href="design-docs/issue_1676_default_values_struct_enum_design.html" class="page">Issue 1676: Default Values in Struct and Enum Constructors</a></li>
+      <li><a href="design-docs/issue_356_struct_update_syntax_design.html" class="page">Issue 356: Struct Update Syntax (<code>..old</code>)</a></li>
+      <li><a href="design-docs/well_typed_statement_generator_design.html" class="page">Well-Typed Statement Generator Design</a></li>
+      <li><a href="design-docs/quantifier-evidence-design.html" class="page">Quantifier Evidence on <code>TypedExpr.Annotation</code></a></li>
+      <li><a href="design-docs/issue_1718_instantiate_pushdown_unification_plan.html" class="page">Issue 1718: Instantiate/Pushdown Unification Plan</a></li>
+      <li><a href="design-docs/issue_1727_multi_parameter_group_recursion_design.html" class="page">Issue 1727: Tail-Loop Rewrite for Multi-Parameter-Group Functions</a></li>
+      <li><a href="design-docs/issue_1732_match_site_struct_scrutinee_elision_design.html" class="page">Issue 1732: Match-Site Struct/Tuple Scrutinee Elision in <code>Matchless</code></a></li>
+      <li><a href="design-docs/lexicographic_recur_design.html" class="page">Lexicographic <code>recur</code> Tuple Design</a></li>
+      <li><a href="design-docs/minimal_prog_io_tools_design.html" class="page">Minimal IO Functions for Basic Tools (<code>core_alpha</code> + <code>Prog</code>)</a></li>
+      <li><a href="design-docs/prog_concurrency_design.html" class="page">Prog Concurrency API Design</a></li>
+      <li><a href="design-docs/cli_host_io_additions_design.html" class="page">Host IO Additions for CLI Tools: Timeouts, System Info, Randomness, File Metadata and Terminals</a></li>
+      <li><a href="design-docs/recur_int_decrease_design.html" class="page"><code>recur</code> Type-Directed Decrease Design</a></li>
+    </ul></li>
+  </ul></li>
 </ul>
-</div>
-
+</details>
 </nav>
-</div>
-
-<div class="small-12 medium-9 large-10 column">
-<section class="site-content">
-
-<span id="version-warning"></span>
-
-<div class="page-header row">
-<div class="medium-12 show-for-medium column">
-<div class="nav-breadcrumbs">
+<nav class="outline" aria-label="On this page">
+<details open>
+<summary>On this page</summary>
 <ul>
-  <li><a href="index.html">Bosatsu Documentation</a></li>
-  <li>Recursion in Bosatsu</li>
+  <li><a href="recursion.html#recursion-in-bosatsu" class="header">Recursion in Bosatsu</a>
+  <ul>
+    <li><a href="recursion.html#stack-space-and-termination" class="header">Stack space and termination</a>
+    <ul>
+      <li><a href="recursion.html#defer-pure-recursion" class="header">Defer pure recursion</a></li>
+      <li><a href="recursion.html#sequence-effects" class="header">Sequence effects</a></li>
+    </ul></li>
+    <li><a href="recursion.html#terms-used-in-this-page" class="header">Terms Used In This Page</a></li>
+    <li><a href="recursion.html#the-recur-form" class="header">The <code>recur</code> Form</a>
+    <ul>
+      <li><a href="recursion.html#delayed-values" class="header">Delayed Values</a></li>
+      <li><a href="recursion.html#recursion-through-callbacks" class="header">Recursion Through Callbacks</a></li>
+      <li><a href="recursion.html#local-defs-in-a-recur-branch" class="header">Local Defs In A Recur Branch</a></li>
+      <li><a href="recursion.html#helpers-in-the-same-package" class="header">Helpers In The Same Package</a></li>
+    </ul></li>
+    <li><a href="recursion.html#the-loop-form" class="header">The <code>loop</code> Form</a></li>
+    <li><a href="recursion.html#pattern-1-structural-recursion-on-lists" class="header">Pattern 1: Structural Recursion On Lists</a></li>
+    <li><a href="recursion.html#pattern-2-tail-recursion-with-accumulators" class="header">Pattern 2: Tail Recursion With Accumulators</a></li>
+    <li><a href="recursion.html#pattern-3-structural-recursion-on-trees" class="header">Pattern 3: Structural Recursion On Trees</a></li>
+    <li><a href="recursion.html#pattern-4-fuel-step-indexed-recursion-on-nat" class="header">Pattern 4: Fuel / Step-Indexed Recursion On <code>Nat</code></a></li>
+    <li><a href="recursion.html#pattern-5-compute-a-size-then-recur-on-that-size" class="header">Pattern 5: Compute A Size, Then Recur On That Size</a></li>
+    <li><a href="recursion.html#pattern-6-convert-one-measure-to-another" class="header">Pattern 6: Convert One Measure To Another</a></li>
+    <li><a href="recursion.html#pattern-7-recur-directly-on-string" class="header">Pattern 7: Recur Directly On <code>String</code></a></li>
+    <li><a href="recursion.html#pattern-8-string-parsing-with-length-derived-fuel" class="header">Pattern 8: String Parsing With Length-Derived Fuel</a></li>
+    <li><a href="recursion.html#pattern-9-lexicographic-tuple-recursion-ackermann-" class="header">Pattern 9: Lexicographic Tuple Recursion (Ackermann)</a></li>
+    <li><a href="recursion.html#pattern-10-random-choice-divide-patterns-with-explicit-size-fuel" class="header">Pattern 10: Random Choice / Divide Patterns With Explicit Size Fuel</a></li>
+    <li><a href="recursion.html#int-loops" class="header">Int Loops</a></li>
+    <li><a href="recursion.html#relation-to-fuel-and-bove-capretta" class="header">Relation To Fuel And Bove-Capretta</a></li>
+    <li><a href="recursion.html#choosing-a-pattern" class="header">Choosing A Pattern</a></li>
+    <li><a href="recursion.html#references" class="header">References</a></li>
+  </ul></li>
 </ul>
-</div>
-</div>
-</div>
-
-<div class="page-content row">
-<div class="small-12 large-9 column" id="docs">
+</details>
+</nav>
+<main id="docs" tabindex="-1">
+<nav class="breadcrumbs" aria-label="Breadcrumb"><ul>
+  <li><a href="index.html">Bosatsu Documentation</a></li>
+  <li><a href="learn.html">Learn</a></li>
+  <li>Recursion in Bosatsu</li>
+</ul></nav>
+<article>
 <h1><a href="#recursion-in-bosatsu" name="recursion-in-bosatsu" class="anchor"><span class="anchor-link"></span></a>Recursion in Bosatsu</h1>
 <p>Bosatsu is a total language. Recursion is restricted so every <code>def</code> is guaranteed to terminate.</p>
 <p>Loops in Bosatsu are intentionally stricter than loops in most programming languages. We support recursive loops through <code>recur</code> and <code>loop</code>, but each loop must have a decreasing structural argument (or explicit decreasing fuel) so termination is provable. This is required for the main safety goal: a sound type system we can trust.</p>
-<p>This page expands the short notes in the language guide with concrete patterns from examples in the bosatsu compiler repository, plus background on the fuel pattern and Bove-Capretta/domain-predicate styles.</p>
+<p>This page expands <a href="language_recursion.html">Loops and recursion</a> with concrete patterns from examples in the bosatsu compiler repository, plus background on the fuel pattern and Bove-Capretta/domain-predicate styles.</p>
+<h2><a href="#stack-space-and-termination" name="stack-space-and-termination" class="anchor"><span class="anchor-link"></span></a>Stack space and termination</h2>
+<p>The compiler checks that recursive calls make progress. A terminating function can still run out of stack space. Ask how many calls can be waiting for a result <strong>at the same time</strong>.</p>
+<ul>
+  <li>Prefer <code>loop</code> when each self-call is the last thing its branch does.  Bosatsu compiles those calls into a loop that uses constant stack space.</li>
+  <li>Generally use direct non-tail <code>recur</code> only when the maximum depth is  at most logarithmic in the size of one argument. A balanced tree with  <code>n</code> nodes has depth <code>O(log n)</code>, even if you visit every node.</li>
+  <li>A list or a tree with one child per node can have depth <code>n</code>. Try a  fold or a <code>loop</code> with an accumulator first. A decreasing counter  proves termination but can still allow <code>n</code> pending calls.</li>
+</ul>
+<h3><a href="#defer-pure-recursion" name="defer-pure-recursion" class="anchor"><span class="anchor-link"></span></a>Defer pure recursion</h3>
+<p>If you need the result of a deep recursive call before you can finish the current step, <a href="generated/core_alpha/Bosatsu/Eval.html"><code>Bosatsu/Eval</code></a> can store the pending work on the heap. Here is the <a href="already_functional.html#show-what-gets-smaller">checkout sum</a> written that way in a project with the core library.</p>
+<pre class="prettyprint"><code class="language-bosatsu">package Shop/DeferredSum
+
+from Bosatsu/Eval import Eval, defer, done, eval, map
+
+def sum_later(xs: List[Int]) -&gt; Eval[Int]:
+  recur xs:
+    case []: done(0)
+    case [x, *rest]:
+      defer(() -&gt; sum_later(rest)).map(n -&gt; add(x, n))
+
+bill = eval(sum_later([17, 8]))
+</code></pre>
+<p><code>defer</code> delays the recursive call itself. <code>map</code> records what to do with the result. Call <code>eval</code> once on the outside to get <code>25</code>. Calling <code>sum_later(rest)</code> eagerly would still build up the call stack.</p>
+<p>This version uses constant call stack space but stores one pending addition per element on the heap. A <code>loop</code> is simpler for a sum. For a case where deferral helps, see how <a href="https://github.com/johnynek/bosatsu/blob/main/test_workspace/Bosatsu/Json.bosatsu"><code>json_node_count_eval</code></a> counts nodes in deeply nested JSON.</p>
+<h3><a href="#sequence-effects" name="sequence-effects" class="anchor"><span class="anchor-link"></span></a>Sequence effects</h3>
+<p>For an effectful program, use <a href="generated/core_alpha/Bosatsu/Prog.html#value-recursive"><code>recursive</code></a> from <code>Bosatsu/Prog</code>. It gives you a function that describes the next step. For example, <a href="https://github.com/johnynek/bosatsu/blob/main/test_workspace/Bosatsu/IO/Std.bosatsu"><code>read_all_stdin</code></a> uses <code>await</code> to handle each read. At end of input it returns the text. Otherwise it requests the next chunk. The runtime executes these steps without nesting a call per chunk. The program can still wait indefinitely for input.</p>
 <h2><a href="#terms-used-in-this-page" name="terms-used-in-this-page" class="anchor"><span class="anchor-link"></span></a>Terms Used In This Page</h2>
 <p>Papers in the references use a few terms repeatedly. Here is what they mean in plain language:</p>
 <ol>
@@ -151,7 +261,7 @@ C16.952,7,17,6.553,17,6c0-0.553-0.048-1-0.6-1H3.6C3.048,5,3,5.447,3,6C3,6.553,3.
     case []: 0
     case [_, *tail]: len(tail).add(1)
 </code></pre>
-<p>Use <code>recur</code> only when the recursive algorithm is genuinely non-tail. If every valid self-call is tail-position, Bosatsu warns and asks for <code>loop</code>. If there is no self-call at all, use <code>match</code> instead.</p>
+<p>This <code>len</code> example illustrates the termination rule. It uses linear stack space, so prefer a <code>loop</code> for long lists. If every valid self-call is tail-position, Bosatsu warns and asks for <code>loop</code>. If there is no self-call at all, use <code>match</code> instead.</p>
 <p>At a high level:</p>
 <ol>
   <li>
@@ -259,17 +369,19 @@ def count(t: Tree) -&gt; Int:
 </code></pre>
 <p>Every call of <code>go</code> passes a part of <code>t</code> as <code>items</code>: <code>children</code> from outside, and <code>rest</code> from inside. So <code>h</code> is a part of <code>t</code>, and <code>count(h)</code> is accepted. The checker starts with facts from the calls in the surrounding scope. It keeps the facts that also hold at every self call of the local <code>def</code>.</p>
 <h3><a href="#helpers-in-the-same-package" name="helpers-in-the-same-package" class="anchor"><span class="anchor-link"></span></a>Helpers In The Same Package</h3>
+<p>The callback check in this section was added after the 0.0.71 release.</p>
 <p>A helper written for one type has nothing in its type for the callback rule to read. Inside one package the checker reads the helper&rsquo;s body instead:</p>
-<pre class="prettyprint"><code class="language-bosatsu">def sum_over(items: List[Tree], fn: Tree -&gt; Int) -&gt; Int:
-  recur items:
-    case []: 0
-    case [h, *t]: fn(h).add(sum_over(t, fn))
+<pre class="prettyprint"><code class="language-bosatsu">def sum_over(items: List[Tree], acc: Int, fn: Tree -&gt; Int) -&gt; Int:
+  loop items:
+    case []: acc
+    case [h, *t]: sum_over(t, acc.add(fn(h)), fn)
 
 def count(t: Tree) -&gt; Int:
   recur t:
     case Leaf: 1
-    case Branch(children): sum_over(children, c -&gt; count(c)).add(1)
+    case Branch(children): sum_over(children, 1, c -&gt; count(c))
 </code></pre>
+<p>The accumulator starts at <code>1</code> for the branch itself. The loop visits siblings in constant stack space. Counting a child still adds a stack frame, so use this version for shallow or balanced trees.</p>
 <p>While <code>sum_over</code> is checked, the checker records what <code>fn</code> is applied to. Here it is only ever applied to parts of <code>items</code>. A later <code>def</code> in the package that calls <code>sum_over</code> with a part of its recur target can then treat the callback&rsquo;s parameter as smaller, as if <code>sum_over</code> had been polymorphic.</p>
 <p>A helper gets such a summary for a callback parameter when:</p>
 <ol>
@@ -281,15 +393,14 @@ def count(t: Tree) -&gt; Int:
 <p>These summaries are not part of a package&rsquo;s interface. Another package that imports the helper sees only its type, so across packages a helper needs a polymorphic type for the callback rule to apply. Changing a helper&rsquo;s body can therefore only affect the recursion check of its own package.</p>
 <h2><a href="#the-loop-form" name="the-loop-form" class="anchor"><span class="anchor-link"></span></a>The <code>loop</code> Form</h2>
 <p><code>loop</code> has the same termination checks as <code>recur</code>, and adds one extra requirement: every recursive self-call must be in tail position.</p>
-<p>Unlike <code>recur</code>, <code>loop</code> is also a stack-safety guarantee: accepted <code>loop</code> definitions are compiled to loops and run in constant stack space. If a recursive call is not in tail position, compilation fails.</p>
+<p>The compiler turns those self-calls into a loop that uses constant stack space. If a recursive call is not in tail position, compilation fails.</p>
 <pre class="prettyprint"><code class="language-bosatsu">def size1(list, acc):
   loop list:
     case []: acc
     case [_, *t]: size1(t, Succ(acc))
 </code></pre>
-<p>Prefer <code>loop</code> whenever possible so stack exhaustion is ruled out by the type checker/compiler. Use <code>recur</code> when recursion is terminating but intentionally non-tail (for example, <code>Succ(len(tail))</code> style code).</p>
 <h2><a href="#pattern-1-structural-recursion-on-lists" name="pattern-1-structural-recursion-on-lists" class="anchor"><span class="anchor-link"></span></a>Pattern 1: Structural Recursion On Lists</h2>
-<p>This is the most common pattern. Recur directly on the list when the result is built after the recursive call.</p>
+<p>Building the result after the recursive call leaves work on the stack. Compare the following definition with the accumulator in Pattern 2.</p>
 <p>In terminology above, this is structural/well-founded recursion where list shape gives the decreasing measure for free.</p>
 <p>Simple example:</p>
 <pre class="prettyprint"><code class="language-bosatsu">def size(list: List[a]) -&gt; Nat:
@@ -297,25 +408,19 @@ def count(t: Tree) -&gt; Int:
     case []: Zero
     case [_, *tail]: Succ(size(tail))
 </code></pre>
-<p>Other examples:</p>
-<ol>
-  <li><code>exists</code>, <code>eq_List</code>, <code>zip</code>, <code>size1</code> in <code>List.bosatsu</code>.</li>
-  <li><code>equal_List</code> in <code>recordset.bosatsu</code>.</li>
-</ol>
 <h2><a href="#pattern-2-tail-recursion-with-accumulators" name="pattern-2-tail-recursion-with-accumulators" class="anchor"><span class="anchor-link"></span></a>Pattern 2: Tail Recursion With Accumulators</h2>
-<p>Same structural decrease as Pattern 1, but with accumulator state for constant stack in target runtimes that optimize tail loops.</p>
-<p>From <code>List.bosatsu</code>:</p>
+<p>The list shrinks just as in Pattern 1. Updating the accumulator before the recursive call lets <code>loop</code> traverse the list in constant stack space.</p>
 <pre class="prettyprint"><code class="language-bosatsu">def size1(list, acc):
   loop list:
     case []: acc
     case [_, *t]: size1(t, Succ(acc))
 </code></pre>
-<p>Also used in <code>Nat.bosatsu</code> (<code>to_Int</code>, <code>times2</code>, <code>add</code>) and <code>FibBench.bosatsu</code> (<code>list_len</code>).</p>
+<p>For more examples, see <code>zip_List</code> in <code>List.bosatsu</code> and <code>to_Int</code>, <code>mul2</code> and <code>add</code> in <code>Nat.bosatsu</code>.</p>
 <h2><a href="#pattern-3-structural-recursion-on-trees" name="pattern-3-structural-recursion-on-trees" class="anchor"><span class="anchor-link"></span></a>Pattern 3: Structural Recursion On Trees</h2>
 <p>Recur on tree subtrees (<code>left</code>, <code>right</code>) instead of list tails.</p>
 <p>This style is especially useful when the tree-like structure is kept balanced. In that case, recursive depth is logarithmic in input size (<code>O(log n)</code>), so deep recursion risk is much lower. Many balanced tree-shaped data structures can use this pattern.</p>
 <p>This is again structural/well-founded recursion, with the tree structure supplying the decrease relation.</p>
-<p>From <code>Predef</code> (the balanced tree behind <code>Dict</code>):</p>
+<p>From <code>Predef</code> (the balanced tree behind <code>Dict</code> and <code>Set</code>):</p>
 <pre class="prettyprint"><code class="language-bosatsu">def fold_right_Tree(t: Tree[a], right_v: b, fn: (a, b) -&gt; b) -&gt; b:
   recur t:
     case Empty: right_v
@@ -346,29 +451,37 @@ def count(t: Tree) -&gt; Int:
 </code></pre>
 <p>Other examples:</p>
 <ol>
-  <li><code>run</code> in <code>Eval.bosatsu</code> (evaluation budget).</li>
   <li><code>recur_max</code> in <code>Parser.bosatsu</code> (bounded parse steps).</li>
   <li><code>rand_Queue_depth</code> and <code>geometric</code> in <code>Queue.bosatsu</code> and <code>Rand.bosatsu</code>.</li>
 </ol>
 <h2><a href="#pattern-5-compute-a-size-then-recur-on-that-size" name="pattern-5-compute-a-size-then-recur-on-that-size" class="anchor"><span class="anchor-link"></span></a>Pattern 5: Compute A Size, Then Recur On That Size</h2>
-<p>For divide-and-conquer algorithms, compute a bound first, then recurse against that bound.</p>
-<p>Why this works for sort: recursive partitioning can only go as deep as the input list length in the worst case. The function carries that maximum depth as fuel (<code>sz</code>) and consumes one unit per recursive step. Each recursive sublist is no larger than the previous bound, so by the time fuel reaches <code>Zero</code>, the remaining subproblem is already at base size (or empty), and returning it is correct.</p>
-<p>In domain-predicate terms, this bound is a concrete witness that each recursive call is still in the terminating domain. Bosatsu carries the witness as data (<code>sz</code>) rather than as an explicit proof object.</p>
-<p>From <code>List.bosatsu</code>:</p>
-<pre class="prettyprint"><code class="language-bosatsu">def sort(ord: Order[a], list: List[a]) -&gt; List[a]:
-  def loop(list: List[a], sz: Nat):
-    recur sz:
-      case Zero: list
-      case Succ(n):
-        match list:
-          case []: []
-          case [h, *t]:
-            lesser = [ta for ta in t if lt(ta, h)]
-            greater = [ta for ta in t if gteq(ta, h)]
-            [*loop(lesser, n), h, *loop(greater, n)]
-  loop(list, size(list))
+<p>In <a href="https://github.com/johnynek/bosatsu/blob/main/test_workspace/List.bosatsu"><code>Bosatsu/List</code></a>, <code>sort_List</code> measures the input once. Its helper <code>run(rest, n)</code> sorts the first <code>n</code> elements and returns the sorted list and the unconsumed tail. Read <code>run</code> first. Each recursive call handles about half as many elements, so the stack depth is logarithmic even for an already sorted input.</p>
+<pre class="prettyprint"><code class="language-bosatsu">def sort_List[a](xs: List[a], cmp: (a, a) -&gt; Comparison) -&gt; List[a]:
+  def merge(left: List[a], right: List[a], rev: List[a]) -&gt; List[a]:
+    loop (left, right):
+      case ([], _): reverse_concat(rev, right)
+      case (_, []): reverse_concat(rev, left)
+      case ([x, *xt], [y, *yt]):
+        if cmp(x, y) matches GT: merge(left, yt, [y, *rev])
+        else: merge(xt, right, [x, *rev])
+
+  def run(rest: List[a], n: Int) -&gt; (List[a], List[a]):
+    recur n:
+      if cmp_Int(n, 1) matches GT:
+        half = n.div(2)
+        (left, mid) = run(rest, half)
+        (right, tail) = run(mid, n.sub(half))
+        (merge(left, right, []), tail)
+      else:
+        match rest:
+          case []: ([], [])
+          case [h, *tail]: ([h], tail)
+  (sorted, _) = run(xs, length_List(xs))
+  sorted
+
+result = sort_List([3, 1, 2], cmp_Int)
 </code></pre>
-<p>This is the same idea called out in issue #406/#410: carry a companion value that witnesses termination.</p>
+<p>For <code>[3, 1, 2]</code> the first call sorts one item, <code>[3]</code>, and the second sorts the remaining two, <code>[1, 2]</code>. The <code>merge</code> loop combines them into <code>[1, 2, 3]</code> in constant stack space.</p>
 <h2><a href="#pattern-6-convert-one-measure-to-another" name="pattern-6-convert-one-measure-to-another" class="anchor"><span class="anchor-link"></span></a>Pattern 6: Convert One Measure To Another</h2>
 <p>Sometimes the data is not directly convenient for recursion checking, so convert to a <code>Nat</code> bound and recurse on that.</p>
 <p>From <code>BinNat.bosatsu</code>:</p>
@@ -387,11 +500,13 @@ def count(t: Tree) -&gt; Int:
 <p><code>length_String</code> is already available in <code>Bosatsu/Predef</code>, so call it directly:</p>
 <pre class="prettyprint"><code class="language-bosatsu">len = length_String(input)
 </code></pre>
-<p>From <code>PatternExamples.bosatsu</code>:</p>
-<pre class="prettyprint"><code class="language-bosatsu">def get_foos(s) -&gt; List[String]:
-  recur s:
-    case &quot;${_}foo: (${foo})${rest}&quot;: [foo, *get_foos(rest)]
-    case _: []
+<p>For a long input, collect the matches in reverse order and reverse the list once at the end. This keeps the self-call in tail position.</p>
+<pre class="prettyprint"><code class="language-bosatsu">def get_foos(s: String) -&gt; List[String]:
+  def collect(text, found):
+    loop text:
+      case &quot;${_}foo: (${foo})${rest}&quot;: collect(rest, [foo, *found])
+      else: reverse(found)
+  collect(s, [])
 </code></pre>
 <h2><a href="#pattern-8-string-parsing-with-length-derived-fuel" name="pattern-8-string-parsing-with-length-derived-fuel" class="anchor"><span class="anchor-link"></span></a>Pattern 8: String Parsing With Length-Derived Fuel</h2>
 <p>If direct string recursion is awkward, you can compute a string length, convert to <code>Nat</code>, and recurse on that <code>Nat</code> as the parse budget.</p>
@@ -431,9 +546,9 @@ def count(t: Tree) -&gt; Int:
 <p>How that maps to Bosatsu practice:</p>
 <ol>
   <li>
-  <p>Fuel pattern: add a decreasing counter, return <code>None</code> or fallback on  exhaustion (<code>Eval.run</code>, <code>Parser.recur_max</code>, <code>BinNat.fib</code>).</p></li>
+  <p>Fuel pattern: add a decreasing counter, return <code>None</code> or fallback on  exhaustion (<code>Parser.recur_max</code>, <code>BinNat.fib</code>).</p></li>
   <li>
-  <p>Domain/companion pattern (Bove-Capretta spirit): build a companion structure  that justifies recursive calls (<code>List.sort</code> with <code>size</code>, <code>Rand.one_of</code> with  list length).</p></li>
+  <p>Domain/companion pattern (Bove-Capretta spirit): build a companion structure  that justifies recursive calls (<code>sort_List</code> with <code>length_List</code>, <code>Rand.one_of</code> with  list length).</p></li>
   <li>
   <p>Bosatsu keeps these ideas at the program level (data and recursion shape)  instead of requiring explicit accessibility/domain proof terms in source  code.</p></li>
 </ol>
@@ -442,7 +557,7 @@ def count(t: Tree) -&gt; Int:
   <li>If the recursive call is on an obvious subvalue, use structural recursion.</li>
   <li>If not, compute a bound and recurse on that fuel (<code>Nat</code> is usually easiest).</li>
   <li>If recursion uses multiple arguments, prefer <code>recur (a, b, ...)</code> and check  lexicographic decrease in that order.</li>
-  <li>Prefer <code>loop</code> whenever the algorithm can be tail-recursive, so stack  exhaustion is impossible by construction. Use <code>recur</code> only when non-tail  recursion is required.</li>
+  <li>Prefer <code>loop</code> for tail recursion. Check the <a href="#stack-space-and-termination">maximum stack depth</a>  before choosing direct non-tail <code>recur</code>.</li>
   <li>Use <code>match</code> for non-recursive branching instead of <code>recur</code> or <code>loop</code>.</li>
   <li>
   <p>For parsing-like string scans, either recurse on string tail directly or use  length-derived fuel.</p></li>
@@ -466,88 +581,12 @@ def count(t: Tree) -&gt; Int:
   <li>
   <p>Related Bosatsu implementation discussion:  <a href="https://github.com/johnynek/bosatsu/pull/406">https://github.com/johnynek/bosatsu/pull/406</a></p></li>
 </ol>
-<div class="source-github">
-The source code for this page can be found <a href="https://github.com/johnynek/bosatsu/tree/master/docs/src/main/paradox/recursion.md">here</a>.
-</div>
-
-<div class="nav-next">
-<p><strong>Next:</strong> <a href="generating_json.html">Generating JSON from Bosatsu Values</a></p>
-</div>
-</div>
-<div class="large-3 show-for-large column" data-sticky-container>
-<nav class="sidebar sticky" data-sticky data-anchor="docs" data-sticky-on="large">
-<div class="page-nav">
-<div class="nav-title">On this page:</div>
-<div class="nav-toc">
-<ul>
-  <li><a href="recursion.html#recursion-in-bosatsu" class="header">Recursion in Bosatsu</a></li>
-</ul>
-</div>
-</div>
-</nav>
-</div>
-</div>
-
-</section>
-</div>
-
-</div>
-
-<footer class="site-footer">
-
-<section class="site-footer-nav">
-<div class="expanded row">
-<div class="small-12 large-offset-2 large-10 column">
-<div class="row site-footer-content">
-
-<div class="small-12 medium-4 large-3 text-center column">
-<div class="nav-links">
-<ul>
-<!-- <li><a href="https://www.example.com/products/">Products</a> -->
-</ul>
-</div>
-</div>
-
-</div>
-</div>
-</div>
-</section>
-
-<section class="site-footer-base">
-<div class="expanded row">
-<div class="small-12 large-offset-2 large-10 column">
-<div class="row site-footer-content">
-
-<div class="small-12 text-center large-9 column">
-
-<!--
-<div class="copyright">
-<span class="text">&copy; 2026</span>
-<a href="https://www.example.com" class="logo">logo</a>
-</div>
--->
-</div>
-
-</div>
-</div>
-</div>
-</section>
+</article>
+<footer>
+<a href="https://github.com/johnynek/bosatsu/tree/main/docs/src/main/paradox/recursion.md">Page source</a>
+<span>Next <a href="projects.html">Build projects</a></span>
 </footer>
-
-</div>
-</div>
+</main>
 </div>
 </body>
-
-<script type="text/javascript" src="lib/foundation/dist/foundation.min.js"></script>
-<script type="text/javascript">jQuery(document).foundation();</script>
-<script type="text/javascript" src="js/magellan.js"></script>
-
-<style type="text/css">@import "lib/prettify/prettify.css";</style>
-<script type="text/javascript" src="lib/prettify/prettify.js"></script>
-<script type="text/javascript" src="lib/prettify/lang-scala.js"></script>
-<script type="text/javascript">jQuery(function(){window.prettyPrint && prettyPrint()});</script>
-<script type="text/javascript">jQuery(function(jq){initOldVersionWarnings(jq, '0.0.0+1-7dfbae84-SNAPSHOT', 'https://github.com/johnynek/bosatsu')});</script>
-
-
 </html>
