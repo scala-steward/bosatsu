@@ -144,6 +144,7 @@ Try
   <li><a href="contribute.html" class="page">Contribute</a>
   <ul>
     <li><a href="design.html" class="page">Bosatsu Design Philosophy and Goals</a></li>
+    <li><a href="bosatsu_and_ai.html" class="page">Bosatsu and AI</a></li>
     <li><a href="debugging_with_show.html" class="page">Inspecting Compiled Output with <code>show</code></a></li>
     <li><a href="design-docs/index.html" class="page">Design Docs</a>
     <ul>
@@ -174,6 +175,7 @@ Try
   <li><a href="index.html#bosatsu-documentation" class="header">Bosatsu Documentation</a>
   <ul>
     <li><a href="index.html#can-this-call-fail-to-return-" class="header">Can this call fail to return?</a></li>
+    <li><a href="index.html#whats-inside-the-first-parcel-" class="header">What&rsquo;s inside the first parcel?</a></li>
     <li><a href="index.html#what-can-i-build-" class="header">What can I build?</a></li>
     <li><a href="index.html#which-version-am-i-reading-" class="header">Which version am I reading?</a></li>
   </ul></li>
@@ -183,8 +185,8 @@ Try
 <main id="docs" tabindex="-1" class="home">
 <article>
 <h1><a href="#bosatsu-documentation" name="bosatsu-documentation" class="anchor"><span class="anchor-link"></span></a>Bosatsu Documentation</h1>
-<p>Bosatsu is a <strong>total, statically typed functional language</strong> that compiles to C. Given enough resources, a pure function returns a value of the promised type for every input its type accepts.</p>
-<p>No call buried in that computation can panic, throw an exception, make an unchecked cast or loop forever. You can still <a href="faq.html#can-well-typed-code-crash-">run out of memory</a>. Ordinary failures are values you can handle or pass on.</p>
+<p>Bosatsu is a <strong>total, statically typed functional language</strong> that compiles to C. Every function is pure. Given enough resources, it returns a value of the promised type for every input its type accepts.</p>
+<p><a href="why_bosatsu.html#how-does-bosatsu-compare-">The same rules apply in every library</a>. No helper buried in a dependency can panic, throw an exception, make an unchecked cast or loop forever. You can still <a href="faq.html#can-well-typed-code-crash-">run out of memory</a>. Ordinary failures are values you can handle or pass on.</p>
 <p><a href="platforms.html#run-the-same-program-two-ways">Build a native executable</a> from the same code. In the <a href="why_bosatsu.html#how-fast-is-the-generated-c-">JSON parser benchmark</a>, generated C took roughly <strong>2–3× as long as hand-tuned C</strong> on three repository files.</p>
 <p class="actions">
   <a href="why_bosatsu.html">Why Bosatsu?</a>
@@ -204,10 +206,22 @@ def fee(delivery: Delivery) -&gt; Int:
 quote = fee(Shipping)
 </code></pre>
 <p>The result is <code>5</code>. What if someone implements shipping by asking for the shipping fee again? Change <code>match delivery:</code> to <code>loop delivery:</code> and <code>case Shipping: 5</code> to <code>case Shipping: fee(Shipping)</code>.</p>
-<p>The match still covers every case. The compiler rejects the call because the argument never gets smaller. A caller can rely on <code>Delivery -&gt; Int</code> even without reading the implementation.</p>
+<p>The match still covers every case. The compiler rejects the call because the argument never gets smaller.</p>
+<p>Why change <code>match</code> too? <strong>A function can&rsquo;t call itself without saying so.</strong> <code>loop</code> guarantees constant stack space for self-calls. <code>recur</code> marks recursion that can grow the stack. Both require progress. <a href="already_functional.html#show-what-gets-smaller">Try changing one keyword in a working loop</a>.</p>
 <p>If the price might be unavailable, <code>Delivery -&gt; Option[Int]</code> tells callers to <a href="faq.html#what-does-totality-buy-me-">account for that possibility</a>. To see the coverage check, <a href="start.html">add express delivery</a>.</p>
 <p>You can rely on the same type when another team publishes <code>fee</code> in a library. See how <a href="why_bosatsu.html#safe-composition">safe composition</a> lets that team change its private dependencies without changing yours.</p>
 <p>Build a checkout for the shop in <a href="pythonistas.html">Bosatsu for Pythonistas</a> or take the <a href="already_functional.html">functional programming tour</a>.</p>
+<h2><a href="#whats-inside-the-first-parcel-" name="whats-inside-the-first-parcel-" class="anchor"><span class="anchor-link"></span></a>What&rsquo;s inside the first parcel?</h2>
+<p>A packing log records each box or bag, the items inside it and the moment it&rsquo;s sealed. One pattern can search the list, pull the ID out of a string and collect everything up to the next <code>&quot;seal&quot;</code>.</p>
+<pre class="prettyprint"><button class="snippet-button copy-snippet" title="Copy snippet to clipboard">copy</button><a class="snippet-button go-to-source" href="https://github.com/johnynek/bosatsu/tree/main/docs/examples/learn/Parcels.bosatsu#L4-L10" target="_blank" title="Go to snippet source">source</a><code class="language-bosatsu">def parcel(log: List[String]) -&gt; Option[(String, List[String])]:
+  match log:
+    case [*_, &quot;box:${id}&quot; | &quot;bag:${id}&quot;, *items, &quot;seal&quot;, *_]:
+      Some((id, items))
+    else: None
+
+packed = parcel([&quot;start&quot;, &quot;box:42&quot;, &quot;tea&quot;, &quot;cake&quot;, &quot;seal&quot;, &quot;stop&quot;])</code></pre>
+<p>You get <code>Some((&quot;42&quot;, [&quot;tea&quot;, &quot;cake&quot;]))</code>. Try changing <code>&quot;box:42&quot;</code> to <code>&quot;bag:7&quot;</code> or removing <code>&quot;seal&quot;</code>. The two <code>*_</code> patterns ignore the rest of the log on either side. The <code>*items</code> between them keeps a whole list.</p>
+<p>Bosatsu checks coverage inside these patterns too. See how the compiler <a href="language_patterns.html#check-every-length-of-a-string">spots a missing one-character tracking code</a> or <a href="language_patterns.html#split-a-list-at-the-first-match">finds a gap in a list pattern</a>.</p>
 <h2><a href="#what-can-i-build-" name="what-can-i-build-" class="anchor"><span class="anchor-link"></span></a>What can I build?</h2>
 <ul>
   <li><strong>Configuration.</strong> Write a deployment rule once, then generate  <a href="generating_json.html#write-json">JSON</a>,  <a href="generating_json.html#write-yaml">YAML</a> or a  <a href="generating_protobuf.html#encode-a-message">protobuf message</a>.</li>

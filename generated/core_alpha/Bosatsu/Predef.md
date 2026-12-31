@@ -28,32 +28,32 @@ github.base_url=
 [`Tuple25`](#type-tuple25), [`Tuple26`](#type-tuple26), [`Tuple27`](#type-tuple27),
 [`Tuple28`](#type-tuple28), [`Tuple29`](#type-tuple29), [`Tuple30`](#type-tuple30),
 [`Tuple31`](#type-tuple31), [`Tuple32`](#type-tuple32), [`Unit`](#type-unit)
-- Values: [`add`](#value-add), [`add_Set`](#value-add-set), [`add_all_Dict`](#value-add-all-dict),
-[`add_all_Set`](#value-add-all-set), [`add_key`](#value-add-key), [`addf`](#value-addf),
+- Values: [`add`](#value-add), [`add_Dict`](#value-add-dict), [`add_Set`](#value-add-set),
+[`add_all_Dict`](#value-add-all-dict), [`add_all_Set`](#value-add-all-set), [`addf`](#value-addf),
 [`and`](#value-and), [`and_Int`](#value-and-int), [`build_List`](#value-build-list),
 [`char_List_to_String`](#value-char-list-to-string), [`char_to_Int`](#value-char-to-int),
 [`char_to_String`](#value-char-to-string), [`clear_Dict`](#value-clear-dict),
 [`clear_Set`](#value-clear-set), [`cmp_Bool`](#value-cmp-bool), [`cmp_Char`](#value-cmp-char),
 [`cmp_Comparison`](#value-cmp-comparison), [`cmp_Float64`](#value-cmp-float64),
-[`cmp_Int`](#value-cmp-int), [`cmp_String`](#value-cmp-string), [`concat`](#value-concat),
-[`concat_String`](#value-concat-string), [`contains_Set`](#value-contains-set), [`div`](#value-div),
-[`div_mod`](#value-div-mod), [`divf`](#value-divf), [`empty_Dict`](#value-empty-dict),
-[`empty_Set`](#value-empty-set), [`eq_Bool`](#value-eq-bool), [`eq_Char`](#value-eq-char),
-[`eq_Comparison`](#value-eq-comparison), [`eq_Float64`](#value-eq-float64),
-[`eq_Int`](#value-eq-int), [`eq_String`](#value-eq-string), [`flat_map_List`](#value-flat-map-list),
-[`foldl_List`](#value-foldl-list), [`foldr_List`](#value-foldr-list), [`gcd_Int`](#value-gcd-int),
-[`get_key`](#value-get-key), [`implies`](#value-implies), [`int_Dict`](#value-int-dict),
-[`int_Set`](#value-int-set), [`int_to_Char`](#value-int-to-char),
-[`int_to_String`](#value-int-to-string), [`items`](#value-items),
-[`length_Dict`](#value-length-dict), [`length_List`](#value-length-list),
-[`length_Set`](#value-length-set), [`length_String`](#value-length-string),
-[`map_List`](#value-map-list), [`mod_Int`](#value-mod-int), [`mul`](#value-mul),
-[`mulf`](#value-mulf), [`not`](#value-not), [`not_Int`](#value-not-int), [`or`](#value-or),
-[`or_Int`](#value-or-int), [`partition_String`](#value-partition-string),
-[`popcount_Int`](#value-popcount-int), [`range`](#value-range), [`remove_Set`](#value-remove-set),
-[`remove_all_Dict`](#value-remove-all-dict), [`remove_all_Set`](#value-remove-all-set),
-[`remove_key`](#value-remove-key), [`replicate_List`](#value-replicate-list),
-[`reverse`](#value-reverse), [`reverse_concat`](#value-reverse-concat),
+[`cmp_Int`](#value-cmp-int), [`cmp_String`](#value-cmp-string), [`concat_List`](#value-concat-list),
+[`concat_all_List`](#value-concat-all-list), [`concat_all_String`](#value-concat-all-string),
+[`contains_Set`](#value-contains-set), [`div`](#value-div), [`divf`](#value-divf),
+[`divmod`](#value-divmod), [`empty_Dict`](#value-empty-dict), [`empty_Set`](#value-empty-set),
+[`eq_Bool`](#value-eq-bool), [`eq_Char`](#value-eq-char), [`eq_Comparison`](#value-eq-comparison),
+[`eq_Float64`](#value-eq-float64), [`eq_Int`](#value-eq-int), [`eq_String`](#value-eq-string),
+[`flat_map_List`](#value-flat-map-list), [`foldl_List`](#value-foldl-list),
+[`foldr_List`](#value-foldr-list), [`gcd_Int`](#value-gcd-int), [`get_Dict`](#value-get-dict),
+[`implies`](#value-implies), [`int_Dict`](#value-int-dict), [`int_Set`](#value-int-set),
+[`int_to_Char`](#value-int-to-char), [`int_to_String`](#value-int-to-string),
+[`items_Dict`](#value-items-dict), [`length_Dict`](#value-length-dict),
+[`length_List`](#value-length-list), [`length_Set`](#value-length-set),
+[`length_String`](#value-length-string), [`map_List`](#value-map-list), [`mod_Int`](#value-mod-int),
+[`mul`](#value-mul), [`mulf`](#value-mulf), [`not`](#value-not), [`not_Int`](#value-not-int),
+[`or`](#value-or), [`or_Int`](#value-or-int), [`partition_String`](#value-partition-string),
+[`popcount_Int`](#value-popcount-int), [`range`](#value-range), [`remove_Dict`](#value-remove-dict),
+[`remove_Set`](#value-remove-set), [`remove_all_Dict`](#value-remove-all-dict),
+[`remove_all_Set`](#value-remove-all-set), [`replicate_List`](#value-replicate-list),
+[`reverse_List`](#value-reverse-list), [`reverse_concat_List`](#value-reverse-concat-list),
 [`rpartition_String`](#value-rpartition-string), [`set_to_List`](#value-set-to-list),
 [`shift_left_Int`](#value-shift-left-int), [`shift_right_Int`](#value-shift-right-int),
 [`string_Dict`](#value-string-dict), [`string_Order`](#value-string-order),
@@ -110,7 +110,7 @@ The functions named `cmp_T` return it. Test a result with a pattern, as in
 type Comparison
 ```
 
-#### Constructors
+#### Constructors <!-- type-comparison -->
 
 - `EQ`
 - `GT`
@@ -125,8 +125,8 @@ An immutable dictionary from keys of type `k` to values of type `v`.
 from `empty_Dict`.
 
 Each key appears once, and the entries are kept in the order of the
-`Order` the dictionary was made with. `add_key`, `get_key` and
-`remove_key` take time proportional to the logarithm of the number of
+`Order` the dictionary was made with. `add_Dict`, `get_Dict` and
+`remove_Dict` take time proportional to the logarithm of the number of
 entries. An update returns a new dictionary that shares most of the old
 one, which does not change.
 
@@ -1007,7 +1007,7 @@ functions on lists.
 type List[a: +*]
 ```
 
-#### Constructors
+#### Constructors <!-- type-list -->
 
 - `EmptyList`
 - `NonEmptyList(head: a, tail: List[a])`
@@ -1028,7 +1028,7 @@ conversion that can fail.
 type Option[a: +*]
 ```
 
-#### Constructors
+#### Constructors <!-- type-option -->
 
 - `None`
 - `Some(v: a)`
@@ -1050,7 +1050,7 @@ keys or items.
 type Order[a: -*]
 ```
 
-#### Constructors
+#### Constructors <!-- type-order -->
 
 - `Order(to_Fn: (a, a) -> Comparison)`
 
@@ -1108,7 +1108,7 @@ For a test that needs effects, use `ProgTest` from `Bosatsu/Prog`.
 type Test
 ```
 
-#### Constructors
+#### Constructors <!-- type-test -->
 
 - `Assertion(value: Bool, message: String)`
 - `TestSuite(name: String, tests: List[Test])`
@@ -1123,7 +1123,7 @@ A tuple of one item, written `(item1,)`.
 type Tuple1[a: +*]
 ```
 
-#### Constructors
+#### Constructors <!-- type-tuple1 -->
 
 - `Tuple1(item1: a)`
 
@@ -1138,7 +1138,7 @@ syntax, as in `(a, b) = pair`. Predef has tuples of up to 32 items.
 type Tuple2[a: +*, b: +*]
 ```
 
-#### Constructors
+#### Constructors <!-- type-tuple2 -->
 
 - `Tuple2(item1: a, item2: b)`
 
@@ -1152,7 +1152,7 @@ A tuple of 3 items, written `(item1, item2, item3)`.
 type Tuple3[a: +*, b: +*, c: +*]
 ```
 
-#### Constructors
+#### Constructors <!-- type-tuple3 -->
 
 - `Tuple3(item1: a, item2: b, item3: c)`
 
@@ -1166,7 +1166,7 @@ A tuple of 4 items, written `(item1, item2, ..., item4)`.
 type Tuple4[a: +*, b: +*, c: +*, d: +*]
 ```
 
-#### Constructors
+#### Constructors <!-- type-tuple4 -->
 
 - `Tuple4(item1: a, item2: b, item3: c, item4: d)`
 
@@ -1180,7 +1180,7 @@ A tuple of 5 items, written `(item1, item2, ..., item5)`.
 type Tuple5[a: +*, b: +*, c: +*, d: +*, e: +*]
 ```
 
-#### Constructors
+#### Constructors <!-- type-tuple5 -->
 
 - `Tuple5(item1: a, item2: b, item3: c, item4: d, item5: e)`
 
@@ -1194,7 +1194,7 @@ A tuple of 6 items, written `(item1, item2, ..., item6)`.
 type Tuple6[a: +*, b: +*, c: +*, d: +*, e: +*, f: +*]
 ```
 
-#### Constructors
+#### Constructors <!-- type-tuple6 -->
 
 - `Tuple6(item1: a, item2: b, item3: c, item4: d, item5: e, item6: f)`
 
@@ -1208,7 +1208,7 @@ A tuple of 7 items, written `(item1, item2, ..., item7)`.
 type Tuple7[a: +*, b: +*, c: +*, d: +*, e: +*, f: +*, g: +*]
 ```
 
-#### Constructors
+#### Constructors <!-- type-tuple7 -->
 
 - `Tuple7(item1: a, item2: b, item3: c, item4: d, item5: e, item6: f, item7: g)`
 
@@ -1222,7 +1222,7 @@ A tuple of 8 items, written `(item1, item2, ..., item8)`.
 type Tuple8[a: +*, b: +*, c: +*, d: +*, e: +*, f: +*, g: +*, h: +*]
 ```
 
-#### Constructors
+#### Constructors <!-- type-tuple8 -->
 
 - `Tuple8(item1: a, item2: b, item3: c, item4: d, item5: e, item6: f, item7: g, item8: h)`
 
@@ -1236,7 +1236,7 @@ A tuple of 9 items, written `(item1, item2, ..., item9)`.
 type Tuple9[a: +*, b: +*, c: +*, d: +*, e: +*, f: +*, g: +*, h: +*, i: +*]
 ```
 
-#### Constructors
+#### Constructors <!-- type-tuple9 -->
 
 - `Tuple9(item1: a, item2: b, item3: c, item4: d, item5: e, item6: f, item7: g, item8: h, item9: i)`
 
@@ -1250,7 +1250,7 @@ A tuple of 10 items, written `(item1, item2, ..., item10)`.
 type Tuple10[a: +*, b: +*, c: +*, d: +*, e: +*, f: +*, g: +*, h: +*, i: +*, j: +*]
 ```
 
-#### Constructors
+#### Constructors <!-- type-tuple10 -->
 
 - Tuple10(
       item1: a,
@@ -1275,7 +1275,7 @@ A tuple of 11 items, written `(item1, item2, ..., item11)`.
 type Tuple11[a: +*, b: +*, c: +*, d: +*, e: +*, f: +*, g: +*, h: +*, i: +*, j: +*, k: +*]
 ```
 
-#### Constructors
+#### Constructors <!-- type-tuple11 -->
 
 - Tuple11(
       item1: a,
@@ -1301,7 +1301,7 @@ A tuple of 12 items, written `(item1, item2, ..., item12)`.
 type Tuple12[a: +*, b: +*, c: +*, d: +*, e: +*, f: +*, g: +*, h: +*, i: +*, j: +*, k: +*, l: +*]
 ```
 
-#### Constructors
+#### Constructors <!-- type-tuple12 -->
 
 - Tuple12(
       item1: a,
@@ -1340,7 +1340,7 @@ type Tuple13[a: +*,
     m: +*]
 ```
 
-#### Constructors
+#### Constructors <!-- type-tuple13 -->
 
 - Tuple13(
       item1: a,
@@ -1381,7 +1381,7 @@ type Tuple14[a: +*,
     n: +*]
 ```
 
-#### Constructors
+#### Constructors <!-- type-tuple14 -->
 
 - Tuple14(
       item1: a,
@@ -1424,7 +1424,7 @@ type Tuple15[a: +*,
     o: +*]
 ```
 
-#### Constructors
+#### Constructors <!-- type-tuple15 -->
 
 - Tuple15(
       item1: a,
@@ -1469,7 +1469,7 @@ type Tuple16[a: +*,
     p: +*]
 ```
 
-#### Constructors
+#### Constructors <!-- type-tuple16 -->
 
 - Tuple16(
       item1: a,
@@ -1516,7 +1516,7 @@ type Tuple17[a: +*,
     q: +*]
 ```
 
-#### Constructors
+#### Constructors <!-- type-tuple17 -->
 
 - Tuple17(
       item1: a,
@@ -1565,7 +1565,7 @@ type Tuple18[a: +*,
     r: +*]
 ```
 
-#### Constructors
+#### Constructors <!-- type-tuple18 -->
 
 - Tuple18(
       item1: a,
@@ -1616,7 +1616,7 @@ type Tuple19[a: +*,
     s: +*]
 ```
 
-#### Constructors
+#### Constructors <!-- type-tuple19 -->
 
 - Tuple19(
       item1: a,
@@ -1669,7 +1669,7 @@ type Tuple20[a: +*,
     t: +*]
 ```
 
-#### Constructors
+#### Constructors <!-- type-tuple20 -->
 
 - Tuple20(
       item1: a,
@@ -1724,7 +1724,7 @@ type Tuple21[a: +*,
     u: +*]
 ```
 
-#### Constructors
+#### Constructors <!-- type-tuple21 -->
 
 - Tuple21(
       item1: a,
@@ -1781,7 +1781,7 @@ type Tuple22[a: +*,
     v: +*]
 ```
 
-#### Constructors
+#### Constructors <!-- type-tuple22 -->
 
 - Tuple22(
       item1: a,
@@ -1840,7 +1840,7 @@ type Tuple23[a: +*,
     w: +*]
 ```
 
-#### Constructors
+#### Constructors <!-- type-tuple23 -->
 
 - Tuple23(
       item1: a,
@@ -1901,7 +1901,7 @@ type Tuple24[a: +*,
     x: +*]
 ```
 
-#### Constructors
+#### Constructors <!-- type-tuple24 -->
 
 - Tuple24(
       item1: a,
@@ -1964,7 +1964,7 @@ type Tuple25[a: +*,
     y: +*]
 ```
 
-#### Constructors
+#### Constructors <!-- type-tuple25 -->
 
 - Tuple25(
       item1: a,
@@ -2029,7 +2029,7 @@ type Tuple26[a: +*,
     z: +*]
 ```
 
-#### Constructors
+#### Constructors <!-- type-tuple26 -->
 
 - Tuple26(
       item1: a,
@@ -2096,7 +2096,7 @@ type Tuple27[a: +*,
     a0: +*]
 ```
 
-#### Constructors
+#### Constructors <!-- type-tuple27 -->
 
 - Tuple27(
       item1: a,
@@ -2165,7 +2165,7 @@ type Tuple28[a: +*,
     b0: +*]
 ```
 
-#### Constructors
+#### Constructors <!-- type-tuple28 -->
 
 - Tuple28(
       item1: a,
@@ -2236,7 +2236,7 @@ type Tuple29[a: +*,
     c0: +*]
 ```
 
-#### Constructors
+#### Constructors <!-- type-tuple29 -->
 
 - Tuple29(
       item1: a,
@@ -2309,7 +2309,7 @@ type Tuple30[a: +*,
     d0: +*]
 ```
 
-#### Constructors
+#### Constructors <!-- type-tuple30 -->
 
 - Tuple30(
       item1: a,
@@ -2384,7 +2384,7 @@ type Tuple31[a: +*,
     e0: +*]
 ```
 
-#### Constructors
+#### Constructors <!-- type-tuple31 -->
 
 - Tuple31(
       item1: a,
@@ -2461,7 +2461,7 @@ type Tuple32[a: +*,
     f0: +*]
 ```
 
-#### Constructors
+#### Constructors <!-- type-tuple32 -->
 
 - Tuple32(
       item1: a,
@@ -2511,7 +2511,7 @@ argument of a function that needs no input: `() -> a` is the same type as
 type Unit
 ```
 
-#### Constructors
+#### Constructors <!-- type-unit -->
 
 - `Unit`
 
@@ -2527,6 +2527,21 @@ references: [`Int`](#type-int)
 
 ```bosatsu
 def add(a: Int, b: Int) -> Int
+```
+
+<a id="value-add-dict"></a>
+
+### `add_Dict`
+
+Returns `dict` with `key` set to `value`. If `key` was already present,
+the new key and value replace the old ones. Every other entry is
+unchanged, and `get_Dict` with this `key` on the result gives
+`Some(value)`.
+
+references: [`Dict`](#type-dict)
+
+```bosatsu
+def add_Dict[a, b](dict: Dict[a, b], key: a, value: b) -> Dict[a, b]
 ```
 
 <a id="value-add-set"></a>
@@ -2549,15 +2564,15 @@ def add_Set[a](set: Set[a], item: a) -> Set[a]
 ### `add_all_Dict`
 
 Returns `dict` with every `(key, value)` pair of `items` added, in list
-order. It is the same as calling `add_key` once for each pair, so a pair
+order. It is the same as calling `add_Dict` once for each pair, so a pair
 replaces an earlier entry with the same key, whether that entry came from
 `dict` or from earlier in `items`. An empty list gives `dict` back.
 
-`left.add_all_Dict(right.items())` holds the entries of both
+`left.add_all_Dict(right.items_Dict())` holds the entries of both
 dictionaries, with the value from `right` for a key they share.
 
-Each pair costs one `add_key`: time proportional to the logarithm of the
-number of entries. Prefer it to a fold with `add_key` for a whole list,
+Each pair costs one `add_Dict`: time proportional to the logarithm of the
+number of entries. Prefer it to a fold with `add_Dict` for a whole list,
 since it does the same work on the tree without building a `Dict` for
 each step.
 
@@ -2585,21 +2600,6 @@ references: [`List`](#type-list), [`Set`](#type-set)
 
 ```bosatsu
 def add_all_Set[a](set: Set[a], items: List[a]) -> Set[a]
-```
-
-<a id="value-add-key"></a>
-
-### `add_key`
-
-Returns `dict` with `key` set to `value`. If `key` was already present,
-the new key and value replace the old ones. Every other entry is
-unchanged, and `get_key` with this `key` on the result gives
-`Some(value)`.
-
-references: [`Dict`](#type-dict)
-
-```bosatsu
-def add_key[a, b](dict: Dict[a, b], key: a, value: b) -> Dict[a, b]
 ```
 
 <a id="value-addf"></a>
@@ -2805,9 +2805,9 @@ references: [`Comparison`](#type-comparison), [`String`](#type-string)
 def cmp_String(str0: String, str1: String) -> Comparison
 ```
 
-<a id="value-concat"></a>
+<a id="value-concat-list"></a>
 
-### `concat`
+### `concat_List`
 
 Returns the items of `front` followed by the items of `back`, both in
 their original order. `[*front, *back]` means the same. The result shares
@@ -2816,12 +2816,28 @@ their original order. `[*front, *back]` means the same. The result shares
 references: [`List`](#type-list)
 
 ```bosatsu
-def concat[a](front: List[a], back: List[a]) -> List[a]
+def concat_List[a](front: List[a], back: List[a]) -> List[a]
 ```
 
-<a id="value-concat-string"></a>
+<a id="value-concat-all-list"></a>
 
-### `concat_String`
+### `concat_all_List`
+
+Returns the items of every list in `lists` joined in order into one list:
+`concat_all_List([[1, 2], [], [3]])` is `[1, 2, 3]`. Returns `[]` if
+`lists` is empty or every list in it is empty. It takes time proportional
+to the number of lists plus the number of items. Use `concat_List` to join
+two lists.
+
+references: [`List`](#type-list)
+
+```bosatsu
+def concat_all_List[a](lists: List[List[a]]) -> List[a]
+```
+
+<a id="value-concat-all-string"></a>
+
+### `concat_all_String`
 
 Returns the strings in `items` joined in order with nothing between them.
 An empty list gives `""`. Joining a whole list at once is faster than
@@ -2830,7 +2846,7 @@ joining two strings at a time.
 references: [`List`](#type-list), [`String`](#type-string)
 
 ```bosatsu
-def concat_String(items: List[String]) -> String
+def concat_all_String(items: List[String]) -> String
 ```
 
 <a id="value-contains-set"></a>
@@ -2860,20 +2876,6 @@ references: [`Int`](#type-int)
 def div(a: Int, b: Int) -> Int
 ```
 
-<a id="value-div-mod"></a>
-
-### `div_mod`
-
-Returns the pair `(div(a, b), mod_Int(a, b))`, computed together. It is
-total: `div_mod(a, 0) == (0, a)`. If the result is `(q, r)`, then `a`
-equals `b * q + r`.
-
-references: [`Int`](#type-int), [`Tuple2`](#type-tuple2)
-
-```bosatsu
-def div_mod(a: Int, b: Int) -> (Int, Int)
-```
-
 <a id="value-divf"></a>
 
 ### `divf`
@@ -2885,6 +2887,20 @@ references: [`Float64`](#type-float64)
 
 ```bosatsu
 def divf(a: Float64, b: Float64) -> Float64
+```
+
+<a id="value-divmod"></a>
+
+### `divmod`
+
+Returns the pair `(div(a, b), mod_Int(a, b))`, computed together. It is
+total: `divmod(a, 0) == (0, a)`. If the result is `(q, r)`, then `a`
+equals `b * q + r`.
+
+references: [`Int`](#type-int), [`Tuple2`](#type-tuple2)
+
+```bosatsu
+def divmod(a: Int, b: Int) -> (Int, Int)
 ```
 
 <a id="value-empty-dict"></a>
@@ -3020,8 +3036,10 @@ Folds a list from left to right.
   new accumulator.
 
 Returns the last accumulator, `fn(... fn(fn(item, x1), x2) ..., xn)` for
-the list `[x1, x2, ..., xn]`, or `item` if the list is empty. It runs in
-constant stack space.
+the list `[x1, x2, ..., xn]`, or `item` if the list is empty. The helper
+finishes `fn(item, head)` before each self-call. The compiler checks
+this with `loop`, so the traversal uses constant stack space. The stack
+used by `fn` itself depends on its implementation.
 
 references: [`List`](#type-list)
 
@@ -3041,8 +3059,9 @@ Folds a list from right to left.
 - `acc`: the result for the empty list.
 
 Returns `fn(x1, fn(x2, ... fn(xn, acc)))` for the list
-`[x1, x2, ..., xn]`. It uses stack space proportional to the length of the
-list, so prefer `foldl_List` for long lists.
+`[x1, x2, ..., xn]`. The helper uses `recur` because each call to `fn`
+waits for the fold of the tail. That costs one stack frame per item.
+Prefer `foldl_List` for long lists.
 
 references: [`List`](#type-list)
 
@@ -3059,15 +3078,18 @@ integer that divides both. `gcd_Int(a, 0)` is `a`. If neither argument is
 negative, neither is the result. Otherwise the result has the sign of `b`,
 or the sign of `a` if `b` is 0, so `gcd_Int(-4, -3)` is `-1`.
 
+This is Euclid's algorithm. It ends because `mod_Int(a, b)` is closer to 0
+than `b` is, whatever the sign of `b`.
+
 references: [`Int`](#type-int)
 
 ```bosatsu
 def gcd_Int(a: Int, b: Int) -> Int
 ```
 
-<a id="value-get-key"></a>
+<a id="value-get-dict"></a>
 
-### `get_key`
+### `get_Dict`
 
 Returns `Some` of the value stored for `key` in `dict`, or `None` if `key`
 is not present.
@@ -3075,7 +3097,7 @@ is not present.
 references: [`Dict`](#type-dict), [`Option`](#type-option)
 
 ```bosatsu
-def get_key[a, b](dict: Dict[a, b], key: a) -> Option[b]
+def get_Dict[a, b](dict: Dict[a, b], key: a) -> Option[b]
 ```
 
 <a id="value-implies"></a>
@@ -3142,9 +3164,9 @@ references: [`Int`](#type-int), [`String`](#type-string)
 def int_to_String(i: Int) -> String
 ```
 
-<a id="value-items"></a>
+<a id="value-items-dict"></a>
 
-### `items`
+### `items_Dict`
 
 Returns the entries of `dict` as `(key, value)` pairs, from the least key
 to the greatest in the order the dictionary was made with. No key
@@ -3155,7 +3177,7 @@ proportional to that length. `keys_Dict` and `values_Dict` in
 references: [`Dict`](#type-dict), [`List`](#type-list), [`Tuple2`](#type-tuple2)
 
 ```bosatsu
-def items[a, b](dict: Dict[a, b]) -> List[(a, b)]
+def items_Dict[a, b](dict: Dict[a, b]) -> List[(a, b)]
 ```
 
 <a id="value-length-dict"></a>
@@ -3163,7 +3185,7 @@ def items[a, b](dict: Dict[a, b]) -> List[(a, b)]
 ### `length_Dict`
 
 Returns the number of entries in `dict`, which is the length of
-`items(dict)`: `{"a": 1, "b": 2}.length_Dict()` is `2`. Each key counts
+`items_Dict(dict)`: `{"a": 1, "b": 2}.length_Dict()` is `2`. Each key counts
 once, and the result is never negative. The dictionary keeps its length,
 so this takes constant time however large it is.
 
@@ -3325,7 +3347,7 @@ def or_Int(a: Int, b: Int) -> Int
 Splits `arg` around the first place where `sep` occurs. If this returns
 `Some((a, b))`, then:
 
-- `arg` equals `concat_String([a, sep, b])`.
+- `arg` equals `concat_all_String([a, sep, b])`.
 - `a` does not contain `sep`, so `partition_String(a, sep)` is `None`.
 - `a` and `b` are both shorter than `arg`. Either can be empty.
 
@@ -3356,15 +3378,29 @@ def popcount_Int(a: Int) -> Int
 
 ### `range`
 
-Returns the integers from 0 up to but not including `exclusiveUpper`, in
+Returns the integers from 0 up to but not including `exclusive_upper`, in
 increasing order: `range(3)` is `[0, 1, 2]`. Returns `[]` if
-`exclusiveUpper` is zero or negative. Otherwise the length of the result
-is `exclusiveUpper`.
+`exclusive_upper` is zero or negative. Otherwise the length of the result
+is `exclusive_upper`.
 
 references: [`Int`](#type-int), [`List`](#type-list)
 
 ```bosatsu
-def range(exclusiveUpper: Int) -> List[Int]
+def range(exclusive_upper: Int) -> List[Int]
+```
+
+<a id="value-remove-dict"></a>
+
+### `remove_Dict`
+
+Returns `dict` without the entry for `key`. Every other entry is
+unchanged. If `key` is not present, the result has the same entries as
+`dict`.
+
+references: [`Dict`](#type-dict)
+
+```bosatsu
+def remove_Dict[a, b](dict: Dict[a, b], key: a) -> Dict[a, b]
 ```
 
 <a id="value-remove-set"></a>
@@ -3386,9 +3422,9 @@ def remove_Set[a](set: Set[a], item: a) -> Set[a]
 ### `remove_all_Dict`
 
 Returns `dict` without the entries for the keys in `keys`. It is the same
-as calling `remove_key` once for each key. A key with no entry is skipped,
+as calling `remove_Dict` once for each key. A key with no entry is skipped,
 so `keys` may name a key twice or name keys that `dict` never held. Every
-other entry is unchanged. Each key costs one `remove_key`: time
+other entry is unchanged. Each key costs one `remove_Dict`: time
 proportional to the logarithm of the number of entries.
 
 references: [`Dict`](#type-dict), [`List`](#type-list)
@@ -3414,20 +3450,6 @@ references: [`List`](#type-list), [`Set`](#type-set)
 def remove_all_Set[a](set: Set[a], items: List[a]) -> Set[a]
 ```
 
-<a id="value-remove-key"></a>
-
-### `remove_key`
-
-Returns `dict` without the entry for `key`. Every other entry is
-unchanged. If `key` is not present, the result has the same entries as
-`dict`.
-
-references: [`Dict`](#type-dict)
-
-```bosatsu
-def remove_key[a, b](dict: Dict[a, b], key: a) -> Dict[a, b]
-```
-
 <a id="value-replicate-list"></a>
 
 ### `replicate_List`
@@ -3441,30 +3463,30 @@ references: [`Int`](#type-int), [`List`](#type-list)
 def replicate_List[a](item: a, cnt: Int) -> List[a]
 ```
 
-<a id="value-reverse"></a>
+<a id="value-reverse-list"></a>
 
-### `reverse`
+### `reverse_List`
 
 Returns the items of `as` in the opposite order.
 
 references: [`List`](#type-list)
 
 ```bosatsu
-def reverse[a](as: List[a]) -> List[a]
+def reverse_List[a](as: List[a]) -> List[a]
 ```
 
-<a id="value-reverse-concat"></a>
+<a id="value-reverse-concat-list"></a>
 
-### `reverse_concat`
+### `reverse_concat_List`
 
 Returns the items of `front` in reverse order followed by the items of
-`back`: `reverse_concat([1, 2], [3])` is `[2, 1, 3]`. The result shares
+`back`: `reverse_concat_List([1, 2], [3])` is `[2, 1, 3]`. The result shares
 `back`, so the cost depends only on the length of `front`.
 
 references: [`List`](#type-list)
 
 ```bosatsu
-def reverse_concat[a](front: List[a], back: List[a]) -> List[a]
+def reverse_concat_List[a](front: List[a], back: List[a]) -> List[a]
 ```
 
 <a id="value-rpartition-string"></a>
@@ -3474,7 +3496,7 @@ def reverse_concat[a](front: List[a], back: List[a]) -> List[a]
 Splits `arg` around the last place where `sep` occurs. If this returns
 `Some((a, b))`, then:
 
-- `arg` equals `concat_String([a, sep, b])`.
+- `arg` equals `concat_all_String([a, sep, b])`.
 - `b` does not contain `sep`, so `partition_String(b, sep)` is `None`.
 - `a` and `b` are both shorter than `arg`. Either can be empty.
 
@@ -3650,7 +3672,7 @@ def trace[a](prefix: String, item: a) -> a
 Splits off the first character of `arg`. Returns `None` if `arg` is `""`.
 If this returns `Some((h, t))`, then `h` is exactly one code point, `t` is
 the rest of the string and `arg` equals
-`concat_String([char_to_String(h), t])`.
+`concat_all_String([char_to_String(h), t])`.
 
 references: [`Char`](#type-char), [`Option`](#type-option), [`String`](#type-string), [`Tuple2`](#type-tuple2)
 

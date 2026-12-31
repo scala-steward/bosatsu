@@ -45,9 +45,8 @@ bits and wire words, and for Array and Bytes indexes, lengths and bytes.
 A loop should not convert between Int and Int64 in its body. See "Choosing
 Int or Int64" in the naming guide.
 
-There is no Int64 literal. Write int_low_bits_to_Int64(3), usually
-imported as i64. The compiler replaces that call, and int_to_Int64 of a
-literal, with a constant.
+Write a literal as 3i64 or 0xffi64. The compiler also folds
+int_low_bits_to_Int64 and int_to_Int64 of an Int literal.
 
 ```bosatsu
 type Int64
@@ -60,7 +59,7 @@ type Int64
 ### `add_Int64`
 
 Returns the sum of `a` and `b`. It wraps on overflow:
-`add_Int64(max_value_Int64, i64(1))` is `min_value_Int64`.
+`add_Int64(max_value_Int64, 1i64)` is `min_value_Int64`.
 
 references: [`Int64`](#type-int64)
 
@@ -321,7 +320,7 @@ def operator &(a: Int64, b: Int64) -> Int64
 
 <a id="value-operator-2a"></a>
 
-### `operator *`
+### `operator *` <!-- value-operator-2a -->
 
 Returns `mul_Int64(a, b)`.
 
@@ -333,7 +332,7 @@ def operator *(a: Int64, b: Int64) -> Int64
 
 <a id="value-operator-2b"></a>
 
-### `operator +`
+### `operator +` <!-- value-operator-2b -->
 
 Returns `add_Int64(a, b)`.
 
@@ -345,7 +344,7 @@ def operator +(a: Int64, b: Int64) -> Int64
 
 <a id="value-operator-2d"></a>
 
-### `operator -`
+### `operator -` <!-- value-operator-2d -->
 
 Returns `sub_Int64(a, b)`.
 
@@ -357,7 +356,7 @@ def operator -(a: Int64, b: Int64) -> Int64
 
 <a id="value-operator-2f"></a>
 
-### `operator /`
+### `operator /` <!-- value-operator-2f -->
 
 Returns `div_Int64(a, b)`, which rounds toward negative infinity.
 
@@ -369,7 +368,7 @@ def operator /(a: Int64, b: Int64) -> Int64
 
 <a id="value-operator-3c-3c"></a>
 
-### `operator <<`
+### `operator <<` <!-- value-operator-3c-3c -->
 
 Returns `shift_left_Int64(a, b)`.
 
@@ -381,7 +380,7 @@ def operator <<(a: Int64, b: Int64) -> Int64
 
 <a id="value-operator-3e-3e"></a>
 
-### `operator >>`
+### `operator >>` <!-- value-operator-3e-3e -->
 
 Returns `shift_right_Int64(a, b)`, which copies the sign bit.
 
@@ -393,7 +392,7 @@ def operator >>(a: Int64, b: Int64) -> Int64
 
 <a id="value-operator-5e"></a>
 
-### `operator ^`
+### `operator ^` <!-- value-operator-5e -->
 
 Returns `xor_Int64(a, b)`.
 
@@ -405,7 +404,7 @@ def operator ^(a: Int64, b: Int64) -> Int64
 
 <a id="value-operator-7c"></a>
 
-### `operator |`
+### `operator |` <!-- value-operator-7c -->
 
 Returns `or_Int64(a, b)`.
 
